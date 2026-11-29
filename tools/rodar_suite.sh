@@ -8,7 +8,7 @@ GODOT="${GODOT:-godot}"
 SUITE=(teste_missoes teste_cadeia teste_missoes_dados teste_marco3 teste_marco4 teste_marco5 teste_marco6 teste_marco7
 	teste_mundo teste_rio teste_medo teste_sono teste_cartaz teste_queda teste_caca teste_solidos teste_simulacao
 	teste_rotinas teste_animais_obstaculos teste_fagulha teste_fagulha_ambientes teste_pulo teste_casas
-	teste_montaria_dano teste_inventario teste_moveis teste_borda teste_salvar teste_combate
+	teste_montaria_dano teste_inventario teste_moveis teste_borda teste_salvar teste_combate teste_forja
 	auditoria_continua auditoria_cercos auditoria_buracos auditoria_logica)
 [ $# -gt 0 ] && SUITE=("$@")
 OUT=tools/capturas/suite

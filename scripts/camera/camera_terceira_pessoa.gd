@@ -71,7 +71,7 @@ func travar_em(no: Node3D) -> void:
 	_marca.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	_marca.no_depth_test = true
 	var altura := float(no.get("altura_colisao")) if no.get("altura_colisao") != null else 1.8
-	_marca.position = Vector3(0.0, altura + 0.6, 0.0)
+	_marca.position = Vector3(0.0, altura + 1.3, 0.0)   # acima do aviso (!) de ataque
 	no.add_child(_marca)
 
 

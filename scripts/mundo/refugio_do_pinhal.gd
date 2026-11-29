@@ -353,6 +353,14 @@ func _postos_de_trabalho() -> void:
 	solidos.name = "SolidosDosPostos"
 	add_child(solidos)
 	ConstrutorCasa._movel(self, solidos, "Anvil", BIGORNA.x, BIGORNA.z, 90.0, altura_em(BIGORNA.x, BIGORNA.z))
+	var forja := Interagivel.new()   # E na bigorna abre a forja da Brenn (o Jogo escuta `acionado` do grupo "forjas")
+	forja.name = "ForjaDaBrenn"
+	forja.texto = "Forjar com a Brenn"
+	forja.uma_vez = false
+	forja.raio = 2.4
+	forja.position = Vector3(BIGORNA.x, altura_em(BIGORNA.x, BIGORNA.z - 1.6), BIGORNA.z - 1.6)
+	forja.add_to_group("forjas")
+	add_child(forja)
 	ConstrutorCasa._movel(self, solidos, "Cauldron", CALDEIRAO.x, CALDEIRAO.z, 0.0, altura_em(CALDEIRAO.x, CALDEIRAO.z))
 	var cepo := MeshInstance3D.new()   # cepo de cortar lenha: tronco curto de madeira
 	cepo.name = "CepoDoDorn"
@@ -404,11 +412,11 @@ func _npcs() -> void:
 		PackedStringArray(["Torin. Os dragões voltaram a rondar a fronteira, e o Império vem atrás deles.", "Eu prometi a esses homens que ninguém mais seria acorrentado. Enquanto eu respirar, é uma promessa que eu cumpro.", "Às vezes, de noite, penso que se tivéssemos a força que eles têm, ninguém nos tocaria. Esqueça. É o frio falando.", "Quem sobrevive aqui, sobrevive junto. Lembre disso."]), Vector3.ZERO,
 		[{"esperar": 5.0, "anim": "Idle"}, {"ir": Vector3(0, 0, -5.0), "vel": 1.4}, {"esperar": 7.0, "anim": "Idle_Talking", "olhar": Vector3.ZERO},
 		 {"ir": Vector3(0, 0, -19.0), "vel": 1.4}])
-	_npc("Brenn", "Ferreira", "res://scenes/personagens/brenn.tscn", Vector3(-21.3, 0, -1.5), "Idle",
+	_npc("Brenn", "Ferreira", "res://scenes/personagens/brenn.tscn", Vector3(-19.4, 0, -1.5), "Idle",
 		PackedStringArray(["Traga couro, ferro e carvão que eu melhoro essa lâmina.", "Ferro bom não se compra, se arranca da mina. Ferro Negro eu não toco: ele carrega a assinatura do Império e obedece a ela.", "Este braço de metal veio de uma dessas correntes, Torin. Eu sei do que estou falando."]), BIGORNA,
 		[{"fazer": "Sword_Attack", "seg": 9.0, "olhar": BIGORNA}, {"esperar": 3.0, "anim": "Idle_Talking"},
 		 {"fazer": "Sword_Attack", "seg": 9.0, "olhar": BIGORNA}, {"ir": Vector3(-20.0, 0, -5.5)},
-		 {"esperar": 2.5, "anim": "Idle", "olhar": Vector3(-27, 0, -4)}, {"ir": Vector3(-21.3, 0, -1.5)}])
+		 {"esperar": 2.5, "anim": "Idle", "olhar": Vector3(-27, 0, -4)}, {"ir": Vector3(-19.4, 0, -1.5)}])
 	_npc("Halk", "Guarda do portão", "res://scenes/personagens/orin.tscn", Vector3(37.0, 0, 5.5), "Idle",
 		PackedStringArray(["Portão do Refúgio. Ninguém sai sem a minha palavra.", "Pregaram um aviso do Imperador na estrada. Solon manda e o mundo obedece... ou apanha. Já li três vezes e ainda não entendi como alguém assina isso.", "Batedores do Império rondam a estrada. Volte vivo, rapaz. Já enterrei gente demais deste bando."]),
 		Vector3(60, 0, 5.5),

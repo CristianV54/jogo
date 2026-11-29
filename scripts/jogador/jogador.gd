@@ -39,6 +39,7 @@ var correndo_forcado := false
 var animacao_atual := ""
 var vida := 100
 var inventario := {}                   # {id do item: quantidade}
+var forjados: Array[String] = []        # peças já feitas na forja da Brenn (ver Forja)
 var travado := false                   # diálogo aberto ou cena especial: não anda nem golpeia
 var morto := false
 var _golpeando := false

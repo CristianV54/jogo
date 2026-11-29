@@ -133,6 +133,10 @@ func _iniciar_mundo() -> void:
 			a.chefe_vida.connect(_ao_vida_do_chefe)
 		if a.has_signal("chefe_morreu"):
 			a.chefe_morreu.connect(_ao_derrotar_chefe)
+	for f in get_tree().get_nodes_in_group("forjas"):
+		(f as Interagivel).acionado.connect(_abrir_forja)
+	hud.forja.forjar_pedido.connect(_forjar)
+	hud.forja.fechar_pedido.connect(_fechar_forja)
 	jogador.set_physics_process(true)
 	_trocando = false
 	var refugio: AreaBase = mundo.regioes["refugio_do_pinhal"]
@@ -372,6 +376,7 @@ func _acompanhar_lugar(delta: float) -> void:
 	if _t_lugar > 0.0:
 		return
 	_t_lugar = 0.5
+	hud.mapa.explorar(jogador.global_position)   # tira a neblina do mapa por onde o Torin passa
 	var lugar := mundo.nome_do_lugar(jogador.global_position)
 	if lugar != _lugar:
 		_lugar = lugar
@@ -512,7 +517,9 @@ func _unhandled_key_input(evento: InputEvent) -> void:
 		elif evento.physical_keycode == KEY_E and not hud.inventario_aberto and not hud.mapa_aberto:
 			interagir()
 		elif evento.physical_keycode == KEY_ESCAPE and menus.aberto == "" and not jogador.morto and not carregando:
-			if hud.inventario_aberto:
+			if hud.forja.visible:
+				_fechar_forja()
+			elif hud.inventario_aberto:
 				_alternar_inventario()
 			elif hud.mapa_aberto:
 				_alternar_mapa()
@@ -528,6 +535,8 @@ func _alternar_mapa() -> void:
 		hud.mapa.esconder()
 		hud.mapa_aberto = false
 		jogador.travado = false
+		if camera.capturar_mouse:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		return
 	var liberadas := {}
 	var motivos := {}
@@ -548,6 +557,7 @@ func _alternar_mapa() -> void:
 	hud.mapa.mostrar({"atual": area_nome, "alvo": alvo, "liberadas": liberadas, "motivos": motivos, "missao": missao})
 	hud.mapa_aberto = true
 	jogador.travado = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # o mapa usa o mouse: roda dá zoom, arrastar move
 
 
 ## I abre/fecha o inventário: o jogador fica travado e o mouse volta a aparecer enquanto ele está aberto.
@@ -563,6 +573,30 @@ func _alternar_inventario() -> void:
 		hud.abrir_inventario()
 		jogador.travado = true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+## Forja da Brenn (E na bigorna): o painel lista as peças; forjar gasta material e melhora o Torin (ver Forja).
+func _abrir_forja() -> void:
+	if hud.dialogo_aberto or jogador.morto:
+		return
+	jogador.travado = true
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	hud.forja.mostrar(jogador)
+
+
+func _forjar(id: String) -> void:
+	if Forja.forjar(jogador, id):
+		hud.forja.mostrar(jogador, "Brenn bate o metal por um bom tempo... %s pronto!" % Forja.RECEITAS[id]["nome"])
+		_salvar_depois(0.5)
+	else:
+		hud.forja.mostrar(jogador, "Falta material.")
+
+
+func _fechar_forja() -> void:
+	hud.forja.visible = false
+	jogador.travado = false
+	if camera.capturar_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _ao_usar_item(item: String) -> void:

@@ -174,11 +174,10 @@ func _caixa(tamanho: Vector2, cor := COR_FUNDO) -> VBoxContainer:
 	estilo.set_content_margin_all(24)
 	painel.add_theme_stylebox_override("panel", estilo)
 	painel.custom_minimum_size = tamanho
-	painel.set_anchors_preset(Control.PRESET_CENTER)
-	painel.position = -tamanho / 2.0
-	painel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	painel.grow_vertical = Control.GROW_DIRECTION_BOTH
-	_tela.add_child(painel)
+	var centro := CenterContainer.new()   # o painel fica no meio da tela, em qualquer resolução
+	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_tela.add_child(centro)
+	centro.add_child(painel)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
 	v.alignment = BoxContainer.ALIGNMENT_CENTER

@@ -57,7 +57,7 @@ static func pinheiro() -> ArrayMesh:
 		var c: Array = camadas[k]
 		var t := float(k) / (camadas.size() - 1)
 		_cone(st, c[0], c[1], c[2], 8, Color(0.10, 0.27, 0.15).lerp(Color(0.16, 0.36, 0.18), t), Color(0.17, 0.38, 0.2).lerp(Color(0.26, 0.5, 0.26), t))
-	return st.commit()
+	return _nomear(st.commit(), "pinheiro")
 
 
 static func _ruido(i: int, j: int, semente: float) -> float:
@@ -98,18 +98,18 @@ static func _blob(semente: float, raio: float, achatar: float, c_baixo: Color, c
 
 
 static func pedra(semente := 1.0) -> ArrayMesh:
-	return _blob(semente, 1.0, 0.75, Color(0.36, 0.35, 0.34), Color(0.58, 0.57, 0.54))
+	return _nomear(_blob(semente, 1.0, 0.75, Color(0.36, 0.35, 0.34), Color(0.58, 0.57, 0.54)), "pedra")
 
 
 static func arbusto(semente := 2.0) -> ArrayMesh:
-	return _blob(semente, 0.9, 0.8, Color(0.14, 0.28, 0.12), Color(0.26, 0.45, 0.2))
+	return _nomear(_blob(semente, 0.9, 0.8, Color(0.14, 0.28, 0.12), Color(0.26, 0.45, 0.2)), "arbusto")
 
 
 static func toras() -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_cilindro(st, 0.0, 1.6, 0.18, 0.18, 6, Color(0.40, 0.28, 0.17), Color(0.36, 0.25, 0.15))
-	return st.commit()
+	return _nomear(st.commit(), "toras")
 
 
 ## Árvore folhosa: tronco claro e três copas redondas.
@@ -120,7 +120,7 @@ static func folhosa() -> ArrayMesh:
 	for c in [[Vector3(0.0, 1.9, 0.0), 1.75, 3.0], [Vector3(0.95, 2.5, 0.3), 1.25, 5.0], [Vector3(-0.85, 2.4, -0.4), 1.35, 7.0]]:
 		var copa := _blob(c[2], 1.0, 0.9, Color(0.17, 0.37, 0.14), Color(0.36, 0.56, 0.2))
 		st.append_from(copa, 0, Transform3D(Basis().scaled(Vector3.ONE * float(c[1])), c[0]))
-	return st.commit()
+	return _nomear(st.commit(), "folhosa")
 
 
 ## Árvore morta ou queimada: tronco escuro e galhos secos sem folhas.
@@ -135,7 +135,7 @@ static func morta() -> ArrayMesh:
 		var m := ramo.commit()
 		var giro := Basis(Vector3.UP, float(g[1])) * Basis(Vector3.FORWARD, 1.0)
 		st.append_from(m, 0, Transform3D(giro, Vector3(0.0, float(g[0]), 0.0)))
-	return st.commit()
+	return _nomear(st.commit(), "morta")
 
 
 ## Cogumelo vermelho de mata úmida.
@@ -144,4 +144,10 @@ static func cogumelo() -> ArrayMesh:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	_cilindro(st, 0.0, 0.22, 0.05, 0.04, 5, Color(0.85, 0.82, 0.72), Color(0.8, 0.77, 0.68))
 	_cone(st, 0.2, 0.16, 0.16, 6, Color(0.6, 0.12, 0.1), Color(0.78, 0.2, 0.14))
-	return st.commit()
+	return _nomear(st.commit(), "cogumelo")
+
+
+## Nome da malha (aparece no pacote para a Unreal, que lista as árvores e pedras por tipo).
+static func _nomear(malha: ArrayMesh, nome: String) -> ArrayMesh:
+	malha.resource_name = nome
+	return malha

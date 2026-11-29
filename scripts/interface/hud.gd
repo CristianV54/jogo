@@ -32,6 +32,7 @@ var _dialogo_pag: Label
 var _dialogo_prompt: Label
 var _tween_texto: Tween
 var mapa: MapaDoMundo
+var forja: PainelForja
 
 signal usar_item(item: String)
 signal fechar_inventario_pedido
@@ -128,6 +129,8 @@ func _ready() -> void:
 	_painel.fechar_pedido.connect(func() -> void: fechar_inventario_pedido.emit())
 	_raiz.add_child(_painel)
 
+	forja = PainelForja.new()
+	_raiz.add_child(forja)
 	mapa = MapaDoMundo.new()
 	_raiz.add_child(mapa)
 

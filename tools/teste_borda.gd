@@ -42,6 +42,8 @@ func _r() -> void:
 			(p as Portao).abrir()
 	await create_timer(1.5).timeout
 	for e in MundoDados.ESTRADAS:
+		if not MundoDados.REGIOES.has(e["a"]):
+			continue   # estrada só entre povoados: não cruza borda de região
 		var pts: Array = e["pontos"]
 		for ponta in [[pts[0], pts[1]], [pts[pts.size() - 1], pts[pts.size() - 2]]]:
 			var borda: Vector2 = ponta[0]

@@ -33,6 +33,17 @@ const ESTRADAS := [
 		"pontos": [Vector2(584, -995), Vector2(570, -1060), Vector2(598, -1130), Vector2(584, -1205)]},
 	{"id": "imperial", "nome": "Estrada Imperial", "a": "cratera_ignis", "b": "valdoria", "meia": 24.0,
 		"pontos": [Vector2(584, -1515), Vector2(600, -1590), Vector2(570, -1660), Vector2(584, -1725)]},
+	# rede de estradas do oeste (29/11/2026): liga os povoados entre si, com mais de um caminho para cada lugar
+	{"id": "beira_rio", "nome": "Estrada da Beira-Rio", "a": "", "b": "", "meia": 14.0,
+		"pontos": [Vector2(-250, 15), Vector2(-246, 70), Vector2(-243, 95), Vector2(-238, 135), Vector2(-205, 165), Vector2(-150, 182), Vector2(-60, 200), Vector2(60, 205), Vector2(150, 182), Vector2(192, 158), Vector2(228, 126), Vector2(262, 90), Vector2(300, 12)]},   # reta onde cruza o rio (a ponte é reta)
+	{"id": "nevoa", "nome": "Estrada da Névoa", "a": "", "b": "", "meia": 14.0,
+		"pontos": [Vector2(-172, -440), Vector2(-280, -545), Vector2(-400, -660), Vector2(-480, -740), Vector2(-520, -900), Vector2(-530, -1100), Vector2(-555, -1250)]},
+	{"id": "vale", "nome": "Estrada do Vale", "a": "", "b": "", "meia": 14.0,
+		"pontos": [Vector2(-520, -900), Vector2(-400, -930), Vector2(-280, -950), Vector2(-250, -1090), Vector2(-60, -1230), Vector2(60, -1380), Vector2(110, -1420)]},
+	{"id": "velha", "nome": "Trilha da Velha", "a": "", "b": "", "meia": 10.0,
+		"pontos": [Vector2(-555, -1250), Vector2(-500, -1420), Vector2(-380, -1580), Vector2(-400, -1700), Vector2(-330, -1800), Vector2(-230, -1880), Vector2(-150, -2000), Vector2(-95, -2160)]},
+	{"id": "vale_pinhal", "nome": "Caminho do Vale Oculto", "a": "", "b": "", "meia": 10.0,
+		"pontos": [Vector2(110, -1420), Vector2(60, -1580), Vector2(-100, -1660), Vector2(-215, -1690)]},
 ]
 
 ## Rios do mundo (largura do leito, margem, fundo). Ligam-se aos rios que já existem dentro das áreas.
@@ -64,7 +75,29 @@ const POVOADOS := [
 ## Cristas de rocha: muralhas naturais que fecham o mundo por trás de cada passagem de história. Só passa quem usa o vão,
 ## e em cada vão há uma barreira (ver BARREIRAS). Fora delas o mundo é aberto. `altura` limita a colisão (o viaduto passa por cima).
 const CRISTAS := [
-	{"id": "oeste_leste", "de": Vector2(330, 360), "para": Vector2(330, -2650), "altura": 40.0, "vaos": [Vector2(330, -1.0)]},
+	# serra da fronteira entre o oeste selvagem e o Império: recortada (não é uma linha reta), passa por x=330 onde as
+	# outras cristas encostam nela, para não deixar fresta
+	{"id": "fronteira_1", "de": Vector2(325, 360), "para": Vector2(340, 250), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_2", "de": Vector2(340, 250), "para": Vector2(305, 150), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_3", "de": Vector2(305, 150), "para": Vector2(330, 40), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_4", "de": Vector2(330, 40), "para": Vector2(330, -40), "altura": 40.0, "vaos": [Vector2(330, -1.0)]},
+	{"id": "fronteira_5", "de": Vector2(330, -40), "para": Vector2(305, -150), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_6", "de": Vector2(305, -150), "para": Vector2(338, -270), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_7", "de": Vector2(338, -270), "para": Vector2(330, -385), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_8", "de": Vector2(330, -385), "para": Vector2(303, -500), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_9", "de": Vector2(303, -500), "para": Vector2(330, -640), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_10", "de": Vector2(330, -640), "para": Vector2(336, -790), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_11", "de": Vector2(336, -790), "para": Vector2(330, -940), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_12", "de": Vector2(330, -940), "para": Vector2(305, -1080), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_13", "de": Vector2(305, -1080), "para": Vector2(338, -1220), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_14", "de": Vector2(338, -1220), "para": Vector2(306, -1380), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_15", "de": Vector2(306, -1380), "para": Vector2(318, -1540), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_16", "de": Vector2(318, -1540), "para": Vector2(330, -1700), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_17", "de": Vector2(330, -1700), "para": Vector2(306, -1860), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_18", "de": Vector2(306, -1860), "para": Vector2(330, -2035), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_19", "de": Vector2(330, -2035), "para": Vector2(306, -2200), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_20", "de": Vector2(306, -2200), "para": Vector2(338, -2400), "altura": 40.0, "vaos": []},
+	{"id": "fronteira_21", "de": Vector2(338, -2400), "para": Vector2(322, -2650), "altura": 40.0, "vaos": []},
 	{"id": "bosque", "de": Vector2(-760, -385), "para": Vector2(330, -385), "altura": 40.0, "vaos": [Vector2(0.5, -385)]},
 	{"id": "ruptura", "de": Vector2(330, -640), "para": Vector2(880, -640), "altura": 40.0, "vaos": [Vector2(581, -640)]},
 	{"id": "fortaleza_norte_oeste", "de": Vector2(330, -940), "para": Vector2(514, -940), "altura": 40.0, "vaos": []},
@@ -84,17 +117,17 @@ const BARREIRAS := [
 
 ## Mais povoados, espalhados pelo mundo (centro explícito; `dir` é para onde a porta da frente das casas olha ao contrário).
 const POVOADOS_LIVRES := [
-	{"id": "beira_rio", "nome": "Aldeia Beira-Rio", "tipo": "vila", "centro": Vector2(-200, 270), "dir": Vector2(1, 0), "lado": 1.0, "raio": 70.0, "liga": "pomar"},
-	{"id": "rio_claro", "nome": "Fazenda Rio Claro", "tipo": "fazenda", "centro": Vector2(210, 240), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": "campos"},
+	{"id": "beira_rio", "nome": "Aldeia Beira-Rio", "tipo": "vila", "centro": Vector2(-200, 270), "dir": Vector2(1, 0), "lado": 1.0, "raio": 70.0, "liga": "beira_rio"},
+	{"id": "rio_claro", "nome": "Fazenda Rio Claro", "tipo": "fazenda", "centro": Vector2(210, 240), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": "beira_rio"},
 	{"id": "pescador", "nome": "Cabana do Pescador", "tipo": "pescador", "centro": Vector2(-490, 166), "dir": Vector2(1, 0), "lado": -1.0, "raio": 22.0, "liga": "pomar"},
 	{"id": "pedras_altas", "nome": "Vila Pedras Altas", "tipo": "vila", "centro": Vector2(-610, -40), "dir": Vector2(0, 1), "lado": 1.0, "raio": 70.0, "liga": "pomar"},
 	{"id": "posto_de_caca", "nome": "Posto de Caça", "tipo": "posto", "centro": Vector2(160, -270), "dir": Vector2(1, 0), "lado": 1.0, "raio": 40.0, "liga": "bosque"},
-	{"id": "nevoa_azul", "nome": "Aldeia Névoa Azul", "tipo": "vila", "centro": Vector2(-430, -820), "dir": Vector2(1, 0), "lado": 1.0, "raio": 70.0, "liga": ""},
-	{"id": "brumosa", "nome": "Fazenda Brumosa", "tipo": "fazenda", "centro": Vector2(-190, -1010), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": ""},
-	{"id": "mineiros", "nome": "Acampamento dos Mineiros", "tipo": "posto", "centro": Vector2(-560, -1300), "dir": Vector2(1, 0), "lado": 1.0, "raio": 40.0, "liga": ""},
-	{"id": "pinhal_escuro", "nome": "Vila Pinhal Escuro", "tipo": "vila", "centro": Vector2(-300, -1700), "dir": Vector2(1, 0), "lado": -1.0, "raio": 70.0, "liga": ""},
-	{"id": "vale_oculto", "nome": "Fazenda do Vale Oculto", "tipo": "fazenda", "centro": Vector2(150, -1500), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": ""},
-	{"id": "cabana_bruxa", "nome": "Cabana da Velha do Pinhal", "tipo": "cabana", "centro": Vector2(-90, -2200), "dir": Vector2(1, 0), "lado": 1.0, "raio": 40.0, "liga": ""},
+	{"id": "nevoa_azul", "nome": "Aldeia Névoa Azul", "tipo": "vila", "centro": Vector2(-430, -820), "dir": Vector2(1, 0), "lado": 1.0, "raio": 70.0, "liga": "nevoa"},
+	{"id": "brumosa", "nome": "Fazenda Brumosa", "tipo": "fazenda", "centro": Vector2(-190, -1010), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": "vale"},
+	{"id": "mineiros", "nome": "Acampamento dos Mineiros", "tipo": "posto", "centro": Vector2(-560, -1300), "dir": Vector2(1, 0), "lado": 1.0, "raio": 40.0, "liga": "nevoa"},
+	{"id": "pinhal_escuro", "nome": "Vila Pinhal Escuro", "tipo": "vila", "centro": Vector2(-300, -1700), "dir": Vector2(1, 0), "lado": -1.0, "raio": 70.0, "liga": "velha"},
+	{"id": "vale_oculto", "nome": "Fazenda do Vale Oculto", "tipo": "fazenda", "centro": Vector2(150, -1500), "dir": Vector2(1, 0), "lado": 1.0, "raio": 55.0, "liga": "vale"},
+	{"id": "cabana_bruxa", "nome": "Cabana da Velha do Pinhal", "tipo": "cabana", "centro": Vector2(-90, -2200), "dir": Vector2(1, 0), "lado": 1.0, "raio": 40.0, "liga": "velha"},
 	{"id": "ruptura_velha", "nome": "Aldeia Ruptura Velha", "tipo": "vila", "centro": Vector2(800, -250), "dir": Vector2(0, 1), "lado": 1.0, "raio": 70.0, "liga": ""},
 	{"id": "vigia", "nome": "Posto de Vigia Imperial", "tipo": "posto_imperial", "centro": Vector2(385, -790), "dir": Vector2(0, -1), "lado": 1.0, "raio": 40.0, "liga": ""},
 	{"id": "ocre", "nome": "Vila Ocre", "tipo": "vila", "centro": Vector2(805, -1900), "dir": Vector2(0, 1), "lado": 1.0, "raio": 70.0, "liga": ""},

@@ -14,13 +14,13 @@ const DADOS := {
 	},
 	"minerio_bruto": {
 		"nome": "Ferro Negro bruto",
-		"descricao": "Minério com veios azuis que pulsam de leve. A Brenn sabe o que fazer com ele (ainda sem uso).",
+		"descricao": "Minério com veios azuis que pulsam de leve. A Brenn precisa dele para o equipamento reforçado.",
 		"modelo": "res://assets/models/itens/minerio_bruto/minerio_bruto.glb",
 		"cura": 0,
 	},
 	"aco_imperial": {
 		"nome": "Aço Imperial",
-		"descricao": "Barras de aço do depósito de Ferrogris, marcadas com a listra do Império. Brenn dá valor a isso (ainda sem uso).",
+		"descricao": "Barras de aço do depósito de Ferrogris, marcadas com a listra do Império. Na forja da Brenn vira placas de armadura e gume de espada.",
 		"modelo": "res://assets/models/itens/aco_imperial/aco_imperial.glb",
 		"cura": 0,
 	},
@@ -56,19 +56,19 @@ const DADOS := {
 	},
 	"couro": {
 		"nome": "Couro",
-		"descricao": "Pele curtida. Material para a forja da Brenn (ainda sem uso).",
+		"descricao": "Pele curtida. Na forja da Brenn vira gibão, manto e cabo de espada.",
 		"modelo": "res://assets/models/itens/couro/couro.glb",
 		"cura": 0,
 	},
 	"la": {
 		"nome": "Lã",
-		"descricao": "Lã de ovelha. Material de tecelagem (ainda sem uso).",
+		"descricao": "Lã de ovelha. Na forja da Brenn vira o manto de lã e o forro do gibão.",
 		"modelo": "res://assets/models/itens/la/la.glb",
 		"cura": 0,
 	},
 	"presa": {
 		"nome": "Presa",
-		"descricao": "Presa de javali. Material de forja (ainda sem uso).",
+		"descricao": "Presa de javali. Na forja da Brenn vira fio de lâmina.",
 		"modelo": "res://assets/models/itens/presa/presa.glb",
 		"cura": 0,
 	},

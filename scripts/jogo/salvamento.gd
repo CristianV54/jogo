@@ -30,9 +30,13 @@ static func salvar(jogo: Jogo) -> bool:
 		"vida": j.vida,
 		"vida_max": j.vida_max,
 		"dano_golpe": j.dano_golpe,
+		"stamina_max": j.stamina_max,
+		"forjados": Array(j.forjados),
 		"inventario": j.inventario.duplicate(),
 		"posicao": [j.global_position.x, j.global_position.y, j.global_position.z],
 		"hora": jogo.clima.hora,
+		"explorado": jogo.hud.mapa.explorado_texto(),
+		"marca": [jogo.hud.mapa.marca.x, jogo.hud.mapa.marca.y] if jogo.hud.mapa.marca != Vector2.INF else [],
 	}
 	var f := FileAccess.open(ARQUIVO, FileAccess.WRITE)
 	if f == null:
@@ -98,6 +102,11 @@ static func carregar(jogo: Jogo, dados: Dictionary) -> void:
 	j.inventario_mudou.emit(j.inventario)
 	j.vida_max = int(dados.get("vida_max", j.vida_max))
 	j.dano_golpe = int(dados.get("dano_golpe", j.dano_golpe))
+	j.stamina_max = float(dados.get("stamina_max", j.stamina_max))
+	j.stamina = j.stamina_max
+	j.forjados.clear()
+	for f in dados.get("forjados", []):
+		j.forjados.append(String(f))
 	j.vida = clampi(int(dados.get("vida", j.vida_max)), 1, j.vida_max)
 	j.vida_mudou.emit(j.vida, j.vida_max)
 	if bool(dados.get("fagulha_livre", false)) and not jogo.fagulha_livre:
@@ -115,6 +124,10 @@ static func carregar(jogo: Jogo, dados: Dictionary) -> void:
 		if jogo.fagulha_livre:
 			jogo.fagulha.global_position = alvo + Vector3(6.0, 0.0, 6.0)
 	jogo.clima.definir_hora(float(dados.get("hora", 9.0)))
+	jogo.hud.mapa.definir_explorado(String(dados.get("explorado", "")))
+	var marca: Array = dados.get("marca", [])
+	if marca.size() == 2:
+		jogo.hud.mapa.marca = Vector2(float(marca[0]), float(marca[1]))
 	jogo.mundo.atualizar_atividade()
 
 

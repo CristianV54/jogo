@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 			_t_visao -= delta
 			if dist < alcance_visao and not alvo.morto and _t_visao <= 0.0:
 				_t_visao = 0.3
-				if chefe or _sem_parede_ate(alvo):
+				if chefe or projetil or _sem_parede_ate(alvo):   # arqueiro na muralha atira por cima do parapeito
 					estado = Estado.PERSEGUINDO
 		Estado.PERSEGUINDO:
 			if not chefe and (dist > alcance_visao * 2.2 or global_position.distance_to(_casa) > alcance_visao * 3.0):
