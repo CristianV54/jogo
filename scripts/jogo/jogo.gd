@@ -51,6 +51,9 @@ var _lugar := ""
 var _t_lugar := 0.0
 var _ultimo_chao_seguro := Vector3.INF   # último ponto firme em que o Torin pisou (rede de segurança contra queda)
 var _t_chao := 0.0
+var menus: Menus
+var carregando := false                  # refazendo a campanha de um jogo salvo: sem mensagens nem cenas
+var _checkpoint := Vector3.INF            # onde o Torin volta ao cair (último ponto salvo)
 
 @onready var jogador: Jogador = $Jogador
 @onready var fagulha: Fagulha = $Fagulha
@@ -61,9 +64,18 @@ var _t_chao := 0.0
 
 func _ready() -> void:
 	add_to_group("jogo")
-	var admin := Admin.new()   # teclas de teste e Drone de auditoria: não fazem parte do jogo normal
-	admin.name = "Admin"
-	add_child(admin)
+	if OS.is_debug_build():   # teclas de teste e Drone de auditoria: só na versão de desenvolvimento, nunca no jogo exportado
+		var admin := Admin.new()
+		admin.name = "Admin"
+		add_child(admin)
+	menus = Menus.new()
+	menus.name = "Menus"
+	add_child(menus)
+	menus.novo_jogo.connect(_ao_novo_jogo)
+	menus.continuar.connect(_ao_continuar)
+	menus.salvar.connect(salvar)
+	menus.voltar_ao_menu.connect(func() -> void: get_tree().reload_current_scene())
+	menus.opcoes_mudaram.connect(func(o: Dictionary) -> void: camera.sensibilidade = float(o["sensibilidade"]))
 	Clima.registrar_globais()
 	clima = Clima.new()
 	clima.name = "Clima"
@@ -71,6 +83,8 @@ func _ready() -> void:
 	clima.camera = camera
 	jogador.camera = camera
 	jogador.vida_mudou.connect(hud.definir_vida)
+	jogador.stamina_mudou.connect(hud.definir_stamina)
+	jogador.sem_stamina.connect(hud.faltou_stamina)
 	jogador.morreu.connect(_ao_morrer)
 	jogador.item_coletado.connect(hud.item_coletado)
 	jogador.inventario_mudou.connect(hud.inventario_mudou)
@@ -94,7 +108,8 @@ func _ready() -> void:
 		elif id == "C3-M1":
 			_reforcar_equipamento()
 		elif id == "C4-M4":
-			_forjar_lamina_final())
+			_forjar_lamina_final()
+		_salvar_depois(7.0))   # salva sozinho ao fim de cada missão, depois do texto de encerramento
 	fagulha.alvo = null   # a Fagulha começa ferida na clareira do pinhal
 	fagulha.definir_fase(1)
 	fagulha.montaria.ativa = false
@@ -127,6 +142,66 @@ func _iniciar_mundo() -> void:
 	fagulha.global_position = refugio.to_global(refugio.pos_fagulha_ferida())
 	ir_para("refugio_do_pinhal", "Principal")
 	missoes.iniciar("C1-M1")
+	menus.aplicar_opcoes()
+	if _e_a_cena_principal():   # jogando de verdade: o menu principal decide entre jogo novo e salvo
+		menus.mostrar_principal(Salvamento.existe(), true)
+		get_tree().paused = true
+
+
+## Só a cena aberta como jogo mostra o menu principal; os testes automáticos instanciam o Jogo direto e seguem sem menu.
+func _e_a_cena_principal() -> bool:
+	return get_tree().current_scene == self
+
+
+func _ao_novo_jogo() -> void:
+	get_tree().paused = false
+	if camera.capturar_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _ao_continuar() -> void:
+	var dados := Salvamento.ler()
+	get_tree().paused = false
+	if dados.is_empty():
+		hud.mensagem("Não deu para ler o jogo salvo. Começando do início.", 4.0)
+		_ao_novo_jogo()
+		return
+	await carregar_jogo(dados)
+	if camera.capturar_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Refaz a campanha até o ponto salvo (ver Salvamento), atrás da tela de carregamento.
+func carregar_jogo(dados: Dictionary) -> void:
+	menus.mostrar_carregando()
+	carregando = true
+	hud.silencio = true
+	jogador.travado = true
+	await Salvamento.carregar(self, dados)
+	if hud.dialogo_aberto:
+		hud.fechar_dialogo()
+	_cena = []
+	carregando = false
+	hud.silencio = false
+	jogador.travado = false
+	hud.definir_rastreador(missoes.rastreador())
+	_checkpoint = jogador.global_position
+	menus.esconder()
+	hud.mensagem("Jogo carregado.", 2.5)
+
+
+func salvar() -> void:
+	if carregando or jogador.morto:
+		return
+	if Salvamento.salvar(self):
+		_checkpoint = jogador.global_position
+
+
+func _salvar_depois(segundos: float) -> void:
+	await get_tree().create_timer(segundos).timeout
+	if not carregando and not jogador.morto and missoes.ativas.size() <= 1:
+		salvar()
+		hud.mensagem("Jogo salvo.", 1.5)
 
 
 ## O que abre cada barreira de história do mundo.
@@ -193,6 +268,9 @@ func _ao_vida_do_chefe(nome: String, atual: int, maximo: int) -> void:
 func _ao_derrotar_chefe(id: String) -> void:
 	derrotados[id] = true
 	hud.esconder_chefe()
+	if carregando:
+		return
+	_salvar_depois(5.0)
 	var dica := ""
 	match id:
 		"gorath":
@@ -218,12 +296,29 @@ func _ao_derrotar_chefe(id: String) -> void:
 			fim_de_jogo.emit())
 
 
+## Morte: tela de "Torin caiu", volta ao último ponto salvo (ou ao Refúgio) e os chefes feridos voltam com vida cheia.
 func _ao_morrer() -> void:
-	hud.mensagem("Torin caiu...", 0.0)
+	camera.soltar_mira()
+	menus.mostrar_morte()
 	await get_tree().create_timer(2.5).timeout
+	menus.esconder()
+	if camera.capturar_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	jogador.reviver()
-	hud.mensagem("", 0.01)
-	ir_para("refugio_do_pinhal", "Principal")
+	hud.esconder_chefe()
+	for e in get_tree().get_nodes_in_group("inimigos"):
+		var ini := e as Inimigo
+		if ini and ini.chefe and ini.estado != Inimigo.Estado.MORTO:
+			ini.recomecar()
+	if _checkpoint != Vector3.INF:
+		var p := _checkpoint
+		p.y = mundo.chao_em(p.x, p.z) + 0.3
+		jogador.global_position = p
+		jogador.velocity = Vector3.ZERO
+		if fagulha_livre and not fagulha.montaria.montada:
+			fagulha.global_position = p + Vector3(6.0, 0.0, 6.0)
+	else:
+		ir_para("refugio_do_pinhal", "Principal")
 
 
 ## Cair do mundo não mata: se o Torin passar de uma queda de 25 m abaixo do último chão firme, volta para ele.
@@ -353,6 +448,10 @@ static func paginar(texto: String, maximo := 125) -> PackedStringArray:
 
 
 func cena_dialogo(linhas_cruas: Array, ao_fim := Callable()) -> void:
+	if carregando:   # refazendo um jogo salvo: a cena já foi vista
+		if ao_fim.is_valid():
+			ao_fim.call()
+		return
 	var linhas: Array = []
 	for l in linhas_cruas:   # cada fala longa vira mais de uma página, com o mesmo falante
 		for pg in paginar(String(l[1])):
@@ -412,6 +511,13 @@ func _unhandled_key_input(evento: InputEvent) -> void:
 			_alternar_mapa()
 		elif evento.physical_keycode == KEY_E and not hud.inventario_aberto and not hud.mapa_aberto:
 			interagir()
+		elif evento.physical_keycode == KEY_ESCAPE and menus.aberto == "" and not jogador.morto and not carregando:
+			if hud.inventario_aberto:
+				_alternar_inventario()
+			elif hud.mapa_aberto:
+				_alternar_mapa()
+			else:
+				menus.mostrar_pausa()
 
 
 ## M abre/fecha o mapa do mundo (as regiões, o que está liberado e a região da missão ativa).

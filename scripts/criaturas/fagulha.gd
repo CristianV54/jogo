@@ -156,7 +156,8 @@ func _physics_process(delta: float) -> void:
 			modo_voo = false
 			_t_recarga = RECARGA_PLANADO
 	_t_recarga = maxf(0.0, _t_recarga - delta)
-	global_position.y = move_toward(global_position.y, altura, velocidade_subida * delta)
+	var chao := Mundo.instancia.chao_em(global_position.x, global_position.z) if Mundo.ativo and Mundo.instancia else 0.0
+	global_position.y = move_toward(global_position.y, chao + altura, velocidade_subida * delta)   # altura conta a partir do chão (morro e vale)
 	_tocar(nome)
 	_atacar(delta)
 

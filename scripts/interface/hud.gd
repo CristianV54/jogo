@@ -6,10 +6,14 @@ extends CanvasLayer
 const COR_FUNDO := Color(0.05, 0.05, 0.06, 0.78)
 const COR_VIDA := Color(0.78, 0.22, 0.12)
 const COR_CHEFE := Color(0.85, 0.62, 0.15)
+const COR_STAMINA := Color(0.62, 0.78, 0.25)
+const COR_FUNDO_STAMINA := Color(0.05, 0.05, 0.06, 0.6)
 
 var _raiz: Control
 var _vida_fundo: ColorRect
 var _vida_barra: ColorRect
+var _stamina_barra: ColorRect
+var silencio := false                 # carregando um jogo salvo: nenhuma mensagem aparece
 var _vida_texto: Label
 var _chefe_caixa: Control
 var _chefe_barra: ColorRect
@@ -47,7 +51,9 @@ func _ready() -> void:
 
 	_vida_fundo = _retangulo(Vector2(24, 24), Vector2(260, 22), COR_FUNDO)
 	_vida_barra = _retangulo(Vector2(26, 26), Vector2(256, 18), COR_VIDA)
-	_vida_texto = _rotulo("Torin", Vector2(30, 48), 18)
+	_retangulo(Vector2(24, 48), Vector2(200, 10), COR_FUNDO_STAMINA)
+	_stamina_barra = _retangulo(Vector2(25, 49), Vector2(198, 8), COR_STAMINA)
+	_vida_texto = _rotulo("Torin", Vector2(30, 58), 18)
 
 	_chefe_caixa = Control.new()
 	_chefe_caixa.visible = false
@@ -114,7 +120,7 @@ func _ready() -> void:
 	_dialogo_prompt.add_theme_color_override("font_color", COR_CHEFE)
 	_dialogo_caixa.add_child(_dialogo_prompt)
 
-	var legenda := _rotulo("WASD andar    Shift correr    Espaço pular    J golpe    K rolar    I inventário    E falar/montar    F Fagulha voar    M mapa    Esc solta o mouse", Vector2(24, 690), 15)
+	var legenda := _rotulo("WASD andar   Shift correr   Espaço pular   J golpe   L forte   K rolar   Q mira   I inventário   E falar/montar   F Fagulha   M mapa   Esc pausa", Vector2(24, 690), 15)
 	legenda.modulate.a = 0.85
 
 	_painel = PainelInventario.new()
@@ -154,6 +160,16 @@ func _rotulo(texto: String, pos: Vector2, tamanho_fonte: int) -> Label:
 
 func definir_relogio(texto: String) -> void:
 	_relogio.text = texto
+
+
+## Fôlego (stamina): barra verde-amarelada sob a vida. Pisca quando falta fôlego para o golpe ou o rolamento.
+func definir_stamina(atual: float, maximo: float) -> void:
+	_stamina_barra.size.x = 198.0 * clampf(atual / maximo, 0.0, 1.0)
+
+
+func faltou_stamina() -> void:
+	_stamina_barra.color = Color(1.0, 0.3, 0.2)
+	get_tree().create_timer(0.25).timeout.connect(func() -> void: _stamina_barra.color = COR_STAMINA)
 
 
 func definir_vida(atual: int, maximo: int) -> void:
@@ -253,6 +269,8 @@ func fechar_dialogo() -> void:
 
 
 func mensagem(texto: String, segundos := 3.0) -> void:
+	if silencio:
+		return
 	if inventario_aberto:   # com o painel aberto, o aviso vai para o rodapé dele
 		_painel.aviso(texto, segundos)
 		return

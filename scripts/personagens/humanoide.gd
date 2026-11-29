@@ -78,6 +78,16 @@ func tocar(nome: String, mistura := 0.2) -> void:
 		animacoes.play(nome, mistura)
 
 
+## Toca `nome` sempre do começo (mesmo se já estiver tocando), com velocidade e ponto de partida próprios: cada golpe do combo
+## usa a mesma animação de espada com outro ritmo.
+func tocar_golpe(nome: String, velocidade := 1.0, inicio := 0.0) -> void:
+	if not animacoes.has_animation(nome):
+		push_warning("Humanoide: animação inexistente: " + nome)
+		return
+	animacoes.play(nome, 0.05, velocidade)
+	animacoes.seek(inicio, true)
+
+
 func tem(nome: String) -> bool:
 	return animacoes.has_animation(nome)
 

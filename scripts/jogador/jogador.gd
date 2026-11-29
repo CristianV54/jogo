@@ -1,7 +1,8 @@
 class_name Jogador
 extends CharacterBody3D
-## Corpo do jogador (Torin): anda e corre em relação à câmera (WASD, Shift), pula (Espaço), golpeia (J ou clique),
-## rola (K) e leva dano.
+## Corpo do jogador (Torin): anda e corre em relação à câmera (WASD, Shift), pula (Espaço), golpeia (J ou clique: combo de 3),
+## golpe forte (L ou botão direito), rola (K), trava a mira num inimigo (Q ou botão do meio) e leva dano.
+## Golpe, golpe forte e rolamento gastam fôlego (stamina), que volta sozinho quando o Torin para de gastar.
 ## O visual é o Torin real; o modelo olha para +Z, então o nó Visual fica girado 180° para olhar para a frente (-Z).
 ## A entrada pode ser forçada por código, só para os testes automáticos.
 
@@ -9,6 +10,8 @@ signal vida_mudou(atual: int, maximo: int)
 signal morreu
 signal item_coletado(item: String, quantidade: int, inventario: Dictionary)
 signal inventario_mudou(inventario: Dictionary)
+signal stamina_mudou(atual: float, maximo: float)
+signal sem_stamina
 
 @export var camera: CameraTerceiraPessoa
 @export var velocidade_andando := 4.0
@@ -20,6 +23,12 @@ signal inventario_mudou(inventario: Dictionary)
 @export var alcance_golpe := 2.4
 @export var momento_do_golpe := 0.5     # segundos depois do início de Sword_Attack em que a lâmina acerta
 @export var duracao_golpe := 1.0
+@export var stamina_max := 100.0
+@export var custo_golpe := 12.0
+@export var custo_forte := 28.0
+@export var custo_rolar := 25.0
+@export var recuperacao_stamina := 34.0    # por segundo, depois de 0,7 s sem gastar
+@export var invulneravel_rolamento := 0.4  # só o começo do rolamento protege (antes era o rolamento inteiro, e dava para rolar sem parar)
 @export var forca_pulo := 7.5               # com gravidade 20: sobe ~1,4 m
 @export var velocidade_rolamento := 9.0
 @export var duracao_rolamento := 0.65
@@ -33,6 +42,22 @@ var inventario := {}                   # {id do item: quantidade}
 var travado := false                   # diálogo aberto ou cena especial: não anda nem golpeia
 var morto := false
 var _golpeando := false
+var stamina := 100.0
+var _t_gasto := 0.0
+var _combo := 0                        # 1, 2, 3: qual golpe da sequência leve
+var _t_combo := 0.0                    # janela para emendar o próximo golpe leve
+var _pedido_golpe := ""                # golpe apertado durante outro: sai assim que este acabar
+var _avanco := 0.0                     # o golpe dá um passo à frente (m/s) até o impacto
+var _t_avanco := 0.0
+var _em_parada := false
+## Cada golpe: velocidade da animação, ponto onde começa, segundo do impacto, fim, multiplicador de dano, empurrão no
+## inimigo, passo à frente e se quebra a postura de chefe.
+const GOLPES := {
+	"leve1": {"vel": 1.25, "inicio": 0.0, "impacto": 0.40, "fim": 0.78, "mult": 1.0, "empurrao": 3.0, "avanco": 1.6, "quebra": false},
+	"leve2": {"vel": 1.45, "inicio": 0.15, "impacto": 0.27, "fim": 0.62, "mult": 1.15, "empurrao": 3.5, "avanco": 1.6, "quebra": false},
+	"leve3": {"vel": 1.0, "inicio": 0.0, "impacto": 0.50, "fim": 0.95, "mult": 1.7, "empurrao": 7.0, "avanco": 3.5, "quebra": false},
+	"forte": {"vel": 0.75, "inicio": 0.0, "impacto": 0.67, "fim": 1.25, "mult": 2.3, "empurrao": 9.0, "avanco": 2.2, "quebra": true},
+}
 var _rolando := false
 var _dir_rolamento := Vector3.ZERO
 var _sem_dano := 0.0
@@ -67,7 +92,10 @@ func _physics_process(delta: float) -> void:
 	_reacao = maxf(0.0, _reacao - delta)
 	_saindo = maxf(0.0, _saindo - delta)
 	_pouso = maxf(0.0, _pouso - delta)
+	_t_combo = maxf(0.0, _t_combo - delta)
+	_t_avanco = maxf(0.0, _t_avanco - delta)
 	_regenerar(delta)
+	_recuperar_stamina(delta)
 	if montaria != null:
 		_mover_montado(delta)
 		return
@@ -85,6 +113,10 @@ func _physics_process(delta: float) -> void:
 	if _rolando:
 		velocity.x = _dir_rolamento.x * velocidade_rolamento
 		velocity.z = _dir_rolamento.z * velocidade_rolamento
+	elif _golpeando and _t_avanco > 0.0:
+		var frente := -global_transform.basis.z
+		velocity.x = frente.x * _avanco
+		velocity.z = frente.z * _avanco
 	if _pulo_pedido and is_on_floor() and not travado and not morto and not _golpeando and not _rolando:
 		velocity.y = forca_pulo   # pulo para CIMA; o movimento horizontal continua o que o jogador está fazendo
 		_tempo_no_ar = 0.0
@@ -113,6 +145,10 @@ func _unhandled_input(evento: InputEvent) -> void:
 		return
 	if evento is InputEventKey and evento.pressed and not evento.echo and evento.physical_keycode == KEY_J:
 		golpear()
+	elif evento is InputEventKey and evento.pressed and not evento.echo and evento.physical_keycode == KEY_L:
+		golpe_forte()
+	elif evento is InputEventKey and evento.pressed and not evento.echo and evento.physical_keycode == KEY_Q:
+		travar_mira()
 	elif evento is InputEventKey and evento.pressed and not evento.echo and evento.physical_keycode == KEY_SPACE:
 		pular()
 	elif evento is InputEventKey and evento.pressed and not evento.echo and evento.physical_keycode == KEY_K:
@@ -120,6 +156,11 @@ func _unhandled_input(evento: InputEvent) -> void:
 	elif evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_LEFT \
 			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		golpear()
+	elif evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_RIGHT \
+			and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		golpe_forte()
+	elif evento is InputEventMouseButton and evento.pressed and evento.button_index == MOUSE_BUTTON_MIDDLE:
+		travar_mira()
 
 
 func _animar(movimento: float, correndo: bool) -> void:
@@ -141,25 +182,65 @@ func pular() -> void:
 		_pulo_pedido = true
 
 
-## Golpe de espada: toca Sword_Attack e, no momento do impacto, fere os inimigos à frente.
+## Golpe leve (J ou clique). Apertado de novo no meio do golpe, emenda o próximo da sequência de 3 (o 3º é mais forte).
 func golpear() -> void:
-	if _golpeando or morto or travado or montaria != null:
+	_golpe("leve")
+
+
+## Golpe forte (L ou botão direito): lento, gasta mais fôlego, empurra longe e quebra a postura dos chefes.
+func golpe_forte() -> void:
+	_golpe("forte")
+
+
+func _golpe(tipo: String) -> void:
+	if morto or travado or montaria != null or _rolando or _reacao > 0.0:
 		return
+	if _golpeando:
+		_pedido_golpe = tipo
+		return
+	var nome := tipo
+	if tipo == "leve":
+		_combo = (_combo % 3) + 1 if _t_combo > 0.0 else 1
+		nome = "leve%d" % _combo
+	else:
+		_combo = 0
+	var custo := custo_forte if tipo == "forte" else custo_golpe
+	if stamina < custo:
+		_combo = 0
+		sem_stamina.emit()
+		return
+	_gastar(custo)
+	var g: Dictionary = GOLPES[nome]
 	_golpeando = true
+	_mirar_no_travado()
 	animacao_atual = "Sword_Attack"
-	visual.tocar("Sword_Attack", 0.05)
-	await get_tree().create_timer(momento_do_golpe).timeout
-	if not morto:
-		_acertar()
-	await get_tree().create_timer(maxf(0.0, duracao_golpe - momento_do_golpe)).timeout
+	visual.tocar_golpe("Sword_Attack", g["vel"], g["inicio"])
+	_avanco = g["avanco"]
+	_t_avanco = g["impacto"]
+	await get_tree().create_timer(g["impacto"]).timeout
+	if not morto and _golpeando:
+		_acertar(int(round(dano_golpe * float(g["mult"]))), g["empurrao"], g["quebra"])
+	await get_tree().create_timer(float(g["fim"]) - float(g["impacto"])).timeout
 	_golpeando = false
 	animacao_atual = ""
+	_t_combo = 0.0 if nome == "leve3" else 0.45
+	if nome == "leve3":
+		_combo = 0
+	var pedido := _pedido_golpe
+	_pedido_golpe = ""
+	if pedido != "" and not morto and not travado:
+		_golpe(pedido)
 
 
-## Rolamento: desliza por 0,65 s na direção do movimento (ou para onde olha) e fica invulnerável nesse tempo.
+## Rolamento (K): desliza por 0,65 s na direção do movimento (ou para onde olha). Só o começo (0,4 s) protege do dano, e cada
+## rolamento gasta fôlego.
 func rolar() -> void:
-	if _rolando or _golpeando or morto or travado or montaria != null:
+	if _rolando or _golpeando or morto or travado or montaria != null or _reacao > 0.0:
 		return
+	if stamina < custo_rolar:
+		sem_stamina.emit()
+		return
+	_gastar(custo_rolar)
 	var entrada := _ler_entrada()
 	var yaw := camera.yaw if camera else 0.0
 	var dir := Vector3(entrada.x, 0.0, entrada.y).rotated(Vector3.UP, yaw)
@@ -168,12 +249,72 @@ func rolar() -> void:
 	_dir_rolamento = Vector3(dir.x, 0.0, dir.z).normalized()
 	rotation.y = atan2(-_dir_rolamento.x, -_dir_rolamento.z)
 	_rolando = true
-	_invulneravel = maxf(_invulneravel, duracao_rolamento)
+	_invulneravel = maxf(_invulneravel, invulneravel_rolamento)
 	animacao_atual = "Roll"
 	visual.tocar("Roll", 0.05)
 	await get_tree().create_timer(duracao_rolamento).timeout
 	_rolando = false
 	animacao_atual = ""
+
+
+func _gastar(quanto: float) -> void:
+	stamina = maxf(0.0, stamina - quanto)
+	_t_gasto = 0.0
+	stamina_mudou.emit(stamina, stamina_max)
+
+
+func _recuperar_stamina(delta: float) -> void:
+	_t_gasto += delta
+	if stamina >= stamina_max or _t_gasto < 0.7 or _golpeando or _rolando:
+		return
+	stamina = minf(stamina_max, stamina + recuperacao_stamina * delta)
+	stamina_mudou.emit(stamina, stamina_max)
+
+
+## Q ou botão do meio: trava a câmera no inimigo mais perto à frente (até 22 m); de novo, solta.
+func travar_mira() -> void:
+	if camera == null:
+		return
+	if camera.alvo_travado != null:
+		camera.soltar_mira()
+		return
+	var frente := Vector3(-sin(camera.yaw), 0.0, -cos(camera.yaw))
+	var melhor: Inimigo = null
+	var nota := INF
+	for no in get_tree().get_nodes_in_group("inimigos"):
+		var ini := no as Inimigo
+		if ini == null or ini.estado == Inimigo.Estado.MORTO or not ini.is_visible_in_tree():
+			continue
+		var d := ini.global_position - global_position
+		d.y = 0.0
+		if d.length() > 22.0 or (d.length() > 2.0 and frente.dot(d.normalized()) < 0.3):
+			continue
+		var n := d.length() * (2.0 - frente.dot(d.normalized()))
+		if n < nota:
+			nota = n
+			melhor = ini
+	if melhor:
+		camera.travar_em(melhor)
+
+
+func _mirar_no_travado() -> void:
+	if camera == null or camera.alvo_travado == null:
+		return
+	var d := camera.alvo_travado.global_position - global_position
+	if Vector2(d.x, d.z).length() > 0.3:
+		rotation.y = atan2(-d.x, -d.z)
+
+
+## Uma fração de segundo de câmera lenta no acerto: o golpe "pesa".
+func _parada_de_impacto(duracao: float) -> void:
+	if _em_parada or Engine.time_scale <= 0.0:
+		return
+	_em_parada = true
+	var antes := Engine.time_scale
+	Engine.time_scale = antes * 0.08
+	await get_tree().create_timer(duracao, true, false, true).timeout
+	Engine.time_scale = antes
+	_em_parada = false
 
 
 func _regenerar(delta: float) -> void:
@@ -187,26 +328,48 @@ func _regenerar(delta: float) -> void:
 		vida_mudou.emit(vida, vida_max)
 
 
-func _acertar() -> void:
-	var frente := -global_transform.basis.z
+## O golpe acerta quem está à frente (~84 graus), no alcance, quase na mesma altura e sem parede no meio.
+func _acertar(dano: int = -1, empurrao := 4.0, quebra := false) -> void:
+	if dano < 0:
+		dano = dano_golpe
+	var acertou := false
 	for no in get_tree().get_nodes_in_group("inimigos"):
 		var ini: Inimigo = no as Inimigo
 		if ini == null or ini.estado == Inimigo.Estado.MORTO:
 			continue
-		var d := ini.global_position - global_position
-		d.y = 0.0
-		var raio := alcance_golpe + ini.raio_colisao
-		if d.length() <= raio and (d.length() < 0.5 or frente.dot(d.normalized()) > 0.1):
-			ini.receber_dano(dano_golpe, self)
+		if _no_alcance(ini, ini.raio_colisao, ini.altura_colisao):
+			ini.receber_dano(dano, self, empurrao, quebra)
+			acertou = true
 	for no in get_tree().get_nodes_in_group("atingiveis"):   # animais e pessoas: reagem ao golpe
 		var alvo := no as Node3D
 		if alvo == null or no.get("morto") == true:
 			continue
-		var d2 := alvo.global_position - global_position
-		d2.y = 0.0
-		var raio2 := alcance_golpe + float(no.get("raio_colisao"))
-		if d2.length() <= raio2 and (d2.length() < 0.5 or frente.dot(d2.normalized()) > 0.1):
-			no.receber_dano(dano_golpe, self)
+		if _no_alcance(alvo, float(no.get("raio_colisao")), 1.8):
+			no.receber_dano(dano, self)
+			acertou = true
+	if acertou:
+		_parada_de_impacto(0.09 if quebra else 0.05)
+		if camera:
+			camera.tremer(0.35 if quebra else 0.15)
+
+
+func _no_alcance(alvo: Node3D, raio_alvo: float, altura_alvo: float) -> bool:
+	var d := alvo.global_position - global_position
+	if d.y > 2.0 or d.y < -(altura_alvo + 0.5):
+		return false   # muito acima ou abaixo (outro andar, muralha)
+	d.y = 0.0
+	if d.length() > alcance_golpe + raio_alvo:
+		return false
+	var frente := -global_transform.basis.z
+	if d.length() >= 0.5 and frente.dot(d.normalized()) <= 0.1:
+		return false
+	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0.0, 1.1, 0.0), alvo.global_position + Vector3(0.0, minf(1.1, altura_alvo * 0.6), 0.0), 1)
+	var fora: Array[RID] = [get_rid()]
+	if alvo is CollisionObject3D:
+		fora.append((alvo as CollisionObject3D).get_rid())
+	q.exclude = fora
+	var h := get_world_3d().direct_space_state.intersect_ray(q)
+	return h.is_empty() or String((h.collider as Node).name) == "Colisao" or h.collider == alvo or (h.collider as Node).is_ancestor_of(alvo) or alvo.is_ancestor_of(h.collider as Node)
 
 
 func receber_dano(quantidade: int, _de: Node3D = null) -> void:

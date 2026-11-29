@@ -35,12 +35,24 @@ func _dentro_de_casa(a: Node3D) -> bool:
 	return false
 
 
+## As três saídas da paliçada (estradas do Bosque ao norte, do Pomar a oeste e dos Campos a leste): ali o bicho pode sair.
+func _na_saida(p: Vector3) -> bool:
+	return (p.z < 0.0 and absf(p.x) < 8.0) or absf(p.z) < 8.0
+
+
 func _rodar() -> void:
 	await create_timer(1.0).timeout
-	# colados na cerca (lados oeste e sul, sem as saídas norte e leste) e nas paredes de casas
-	for k in 6:
+	# colados na cerca (lados oeste e sul, fora das saídas) e nas paredes de casas
+	for k in 6:   # vacas coladas na cerca, sem nascer dentro de casa (o depósito encosta na cerca a sudoeste)
 		var ang := deg_to_rad(100.0 + k * 28.0)
-		_novo("vaca", Vector3(cos(ang), 0.0, sin(ang)) * (RAIO_CERCA - 2.6))
+		var pos := Vector3(cos(ang), 0.0, sin(ang)) * (RAIO_CERCA - 2.6)
+		var marcador := Node3D.new()
+		area.add_child(marcador)
+		marcador.global_position = pos
+		var dentro := _dentro_de_casa(marcador)
+		marcador.free()
+		if not dentro:
+			_novo("vaca", pos)
 	var casa3: Node3D = area.get_node("Cabana3")   # ovelhas a 1,2 m da fachada (a porta fechada fica no meio)
 	var casa1: Node3D = area.get_node("Cabana1")   # porcos a 1,2 m da lateral
 	for k in 4:
@@ -55,12 +67,12 @@ func _rodar() -> void:
 			var a := no as AnimalVila
 			amostras += 1
 			var r := Vector2(a.global_position.x, a.global_position.z).length()
-			if r > RAIO_CERCA - 0.2 and not (a.global_position.z < 0.0 and absf(a.global_position.x) < 8.0):
+			if r > RAIO_CERCA - 0.2 and not _na_saida(a.global_position):
 				violacoes += 1
-				print("VIOLACAO cerca: ", a.name, " r=", snapped(r, 0.1))
+				print("VIOLACAO cerca: ", a.especie, " ", a.name, " em ", a.global_position.snapped(Vector3(0.1, 0.1, 0.1)), " r=", snapped(r, 0.1))
 			elif _dentro_de_casa(a):
 				violacoes += 1
-				print("VIOLACAO casa: ", a.name, " em ", a.global_position)
+				print("VIOLACAO casa: ", a.especie, " ", a.name, " em ", a.global_position)
 	print("AMOSTRAS ", amostras, " | VIOLACOES ", violacoes)
 	print("RESULTADO_ANIMAIS ", "OK" if violacoes == 0 and amostras > 0 else "FALHOU")
 	quit(0 if violacoes == 0 and amostras > 0 else 1)

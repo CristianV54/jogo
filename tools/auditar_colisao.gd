@@ -50,7 +50,8 @@ func _rodar() -> void:
 						achou = true
 						break
 				if not achou:
-					var chave := "%s (%s)" % [m.get_parent().name if m.get_parent() else "?", m.name]
+					var malha := m.mesh.resource_name if m.mesh.resource_name != "" else m.mesh.get_class()
+					var chave := "%s/%s [%s] em %s tam %s" % [m.get_parent().name if m.get_parent() else "?", m.name, malha, str(c.snapped(Vector3.ONE)), str(a.size.snapped(Vector3(0.1, 0.1, 0.1)))]
 					sem[chave] = sem.get(chave, 0) + 1
 		print("AREA ", id, " | malhas grandes: ", grandes, " | sem colisão: ", sem.size())
 		for k in sem:

@@ -2,6 +2,12 @@
 
 Regra: só entra em `assets/models/` o que foi validado. Todo asset tem origem, licença, estilo conferido e o que tem de rig/animação. O que faltar fica listado como pendência.
 
+## PENDÊNCIAS DE MODELO (lista única, atualizada em 29/11/2026)
+- **PLACEHOLDER_Flecha** (`scripts/mundo/efeitos.gd`, função `flecha`): haste de caixa marrom. Falta o modelo da flecha (haste, ponta de ferro, penas).
+- **Chefes sem silhueta própria:** Gorath, Kaelor e Solon são corpos humanos do pacote com outra escala e cor. Falta modelo de cada um.
+- **Animações de combate:** só existe um golpe de espada (`Sword_Attack`). O combo de 3 golpes e o golpe forte usam a mesma animação em ritmos diferentes; faltam golpes próprios, bloqueio e golpe no ar.
+- **Licença dos dragões** (Fagulha, Filhote de Asa, Ignis-Maw): autor e termos não confirmados. Bloqueia publicar o jogo.
+
 ## criaturas/fagulha/fagulha.glb
 
 - **O que é:** Fagulha, dragão jovem aliado do Torin. Corpo de dragão adulto em escala grande (21/11/2026, a pedido: dragão é grande): envergadura 10,7 m, altura 2,1 m, comprimento 7,6 m (Torin tem 1,8 m).

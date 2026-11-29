@@ -56,22 +56,44 @@ static func desintegrar(no: Node3D, visual: Node3D, duracao := 1.2) -> void:
 	tw.tween_callback(no.queue_free)
 
 
-## Flecha visual do arqueiro até o alvo (o dano é aplicado pelo inimigo; isto é só o desenho).
-static func flecha(origem: Node3D, alvo: Node3D) -> void:
+## Flecha do arqueiro: voa até onde o alvo ESTAVA quando ela saiu (28 m/s). Se o alvo ainda estiver ali (a menos de 1,1 m)
+## quando ela chega, leva `dano`; quem anda para o lado ou rola escapa.
+## O desenho é PLACEHOLDER_Flecha (haste fina): falta o modelo da flecha (ver assets/ASSETS.md, pendências).
+static func flecha(origem: Node3D, alvo: Node3D, dano := 0) -> void:
 	var flecha_mesh := MeshInstance3D.new()
+	flecha_mesh.name = "PLACEHOLDER_Flecha"
 	var b := BoxMesh.new()
 	b.size = Vector3(0.05, 0.05, 1.0)
 	var m := StandardMaterial3D.new()
 	m.albedo_color = Color(0.45, 0.32, 0.18)
-	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	b.material = m
 	flecha_mesh.mesh = b
 	var pai := origem.get_parent()
 	pai.add_child(flecha_mesh)
 	var de := origem.global_position + Vector3(0.0, 1.4, 0.0)
-	var para := alvo.global_position + Vector3(0.0, 1.1, 0.0)
+	var mira := alvo.global_position
+	var para := mira + Vector3(0.0, 1.1, 0.0)
 	flecha_mesh.global_position = de
 	flecha_mesh.look_at(para, Vector3.UP)
 	var tw := flecha_mesh.create_tween()
-	tw.tween_property(flecha_mesh, "global_position", para, maxf(0.12, de.distance_to(para) / 60.0))
-	tw.tween_callback(flecha_mesh.queue_free)
+	tw.tween_property(flecha_mesh, "global_position", para, maxf(0.12, de.distance_to(para) / 28.0))
+	tw.tween_callback(func() -> void:
+		if dano > 0 and is_instance_valid(alvo) and Vector2(alvo.global_position.x - mira.x, alvo.global_position.z - mira.z).length() < 1.1:
+			alvo.receber_dano(dano, origem if is_instance_valid(origem) else null)
+		flecha_mesh.queue_free())
+
+
+## Aviso de ataque: um "!" vermelho sobre a cabeça por `duracao` segundos (dá tempo de rolar ou se afastar).
+static func aviso(no: Node3D, altura: float, duracao: float) -> void:
+	var l := Label3D.new()
+	l.text = "!"
+	l.font_size = 96
+	l.modulate = Color(1.0, 0.2, 0.1)
+	l.outline_size = 14
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	l.no_depth_test = true
+	l.position = Vector3(0.0, altura, 0.0)
+	no.add_child(l)
+	no.get_tree().create_timer(maxf(0.25, duracao)).timeout.connect(func() -> void:
+		if is_instance_valid(l):
+			l.queue_free())
