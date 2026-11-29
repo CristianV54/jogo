@@ -1,0 +1,68 @@
+{
+	"aco_imperial": {
+		"cura": 0,
+		"descricao": "Barras de aço do depósito de Ferrogris, marcadas com a listra do Império. Na forja da Brenn vira placas de armadura e gume de espada.",
+		"modelo": "res://assets/models/itens/aco_imperial/aco_imperial.glb",
+		"nome": "Aço Imperial"
+	},
+	"carne": {
+		"cura": 20,
+		"descricao": "Carne fresca de caça ou de criação. Comer recupera 20 de vida.",
+		"modelo": "res://assets/models/itens/carne/carne.glb",
+		"nome": "Carne"
+	},
+	"chave": {
+		"cura": 0,
+		"descricao": "Chave de ferro tirada de um guarda da mina. Abre uma jaula de Filhote de Asa.",
+		"modelo": "res://assets/models/itens/chave/chave.glb",
+		"nome": "Chave de jaula"
+	},
+	"couro": {
+		"cura": 0,
+		"descricao": "Pele curtida. Na forja da Brenn vira gibão, manto e cabo de espada.",
+		"modelo": "res://assets/models/itens/couro/couro.glb",
+		"nome": "Couro"
+	},
+	"escama_ancestral": {
+		"cura": 0,
+		"descricao": "Escama que Ignis-Maw soltou ao se libertar. Ainda está morna. A Brenn sabe forjar com ela.",
+		"modelo": "res://assets/models/itens/escama_ancestral/escama_ancestral.glb",
+		"nome": "Escama ancestral"
+	},
+	"la": {
+		"cura": 0,
+		"descricao": "Lã de ovelha. Na forja da Brenn vira o manto de lã e o forro do gibão.",
+		"modelo": "res://assets/models/itens/la/la.glb",
+		"nome": "Lã"
+	},
+	"maca": {
+		"cura": 8,
+		"descricao": "Maçã do Pomar Alto, a despensa do Refúgio. Comer recupera 8 de vida.",
+		"modelo": "res://assets/models/itens/maca/maca.glb",
+		"nome": "Maçã"
+	},
+	"minerio_bruto": {
+		"cura": 0,
+		"descricao": "Minério com veios azuis que pulsam de leve. A Brenn precisa dele para o equipamento reforçado.",
+		"modelo": "res://assets/models/itens/minerio_bruto/minerio_bruto.glb",
+		"nome": "Ferro Negro bruto"
+	},
+	"minerio_vulcanico": {
+		"cura": 0,
+		"descricao": "Basalto com veios de brasa, tirado da Cratera de Ignis. A Brenn precisa de quatro para a lâmina final.",
+		"modelo": "res://assets/models/itens/minerio_vulcanico/minerio_vulcanico.glb",
+		"nome": "Minério vulcânico"
+	},
+	"presa": {
+		"cura": 0,
+		"descricao": "Presa de javali. Na forja da Brenn vira fio de lâmina.",
+		"modelo": "res://assets/models/itens/presa/presa.glb",
+		"nome": "Presa"
+	},
+	"raiz": {
+		"cura": 12,
+		"descricao": "Raiz amarga do Riacho da Névoa. Mascada, recupera 12 de vida.",
+		"modelo": "res://assets/models/itens/raiz/raiz.glb",
+		"nome": "Raiz medicinal"
+	}
+}

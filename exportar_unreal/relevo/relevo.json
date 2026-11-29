@@ -1,0 +1,12 @@
+{
+	"altura_max_m": 12.5702805384994,
+	"altura_min_m": -4.99128297975967,
+	"altura_px": 1506,
+	"canto_noroeste_m": [
+		-760.0,
+		-2650.0
+	],
+	"formato": "RAW 16 bits sem sinal, little-endian, linha a linha de norte a sul",
+	"largura_px": 821,
+	"metros_por_px": 2.0
+}

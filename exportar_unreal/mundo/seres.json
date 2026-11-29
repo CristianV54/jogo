@@ -1,0 +1,6516 @@
+[
+	{
+		"falas": [
+			"Torin. Os dragões voltaram a rondar a fronteira, e o Império vem atrás deles.",
+			"Eu prometi a esses homens que ninguém mais seria acorrentado. Enquanto eu respirar, é uma promessa que eu cumpro.",
+			"Às vezes, de noite, penso que se tivéssemos a força que eles têm, ninguém nos tocaria. Esqueça. É o frio falando.",
+			"Quem sobrevive aqui, sobrevive junto. Lembre disso."
+		],
+		"nome": "Vane",
+		"papel": "Líder do bando",
+		"posicao": [
+			0.0,
+			0.0,
+			-19.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Traga couro, ferro e carvão que eu melhoro essa lâmina.",
+			"Ferro bom não se compra, se arranca da mina. Ferro Negro eu não toco: ele carrega a assinatura do Império e obedece a ela.",
+			"Este braço de metal veio de uma dessas correntes, Torin. Eu sei do que estou falando."
+		],
+		"nome": "Brenn",
+		"papel": "Ferreira",
+		"posicao": [
+			-19.4,
+			0.0,
+			-1.5
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Portão do Refúgio. Ninguém sai sem a minha palavra.",
+			"Pregaram um aviso do Imperador na estrada. Solon manda e o mundo obedece... ou apanha. Já li três vezes e ainda não entendi como alguém assina isso.",
+			"Batedores do Império rondam a estrada. Volte vivo, rapaz. Já enterrei gente demais deste bando."
+		],
+		"nome": "Halk",
+		"papel": "Guarda do portão",
+		"posicao": [
+			37.0,
+			0.0,
+			5.5
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Sem o pomar, o Refúgio passa fome. Cada maçã conta.",
+			"Plantei aquelas mudas com meu pai. Ele não viu a primeira colheita, mas comeu a promessa.",
+			"Se passar pelo pomar, traga cestos cheios."
+		],
+		"nome": "Oren",
+		"papel": "Agricultor",
+		"posicao": [
+			12.8,
+			0.0,
+			-12.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Os animais sentem o medo da gente. Calma, e o cavalo vem.",
+			"Reparei numa coisa: quando o Vane fala manso, os bichos se aquietam. Quando ele fica calado demais, se agitam.",
+			"Mantenha as ovelhas longe da cerca: os lobos rondam."
+		],
+		"nome": "Mara",
+		"papel": "Cuidadora do curral",
+		"posicao": [
+			-0.51,
+			0.0,
+			30.07
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Vi rastros de botas imperiais perto da estrada. Avise o Vane.",
+			"Dizem que o Imperador Solon nunca saiu de Valdoria, que manda em tudo de dentro de uma sala. Eu não confio em quem manda de longe.",
+			"Corro mais do que qualquer um aqui. Foi assim que sobrevivi."
+		],
+		"nome": "Tessa",
+		"papel": "Mensageira",
+		"posicao": [
+			5.5,
+			0.0,
+			-17.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Você tem um dragão! Posso ver de perto?",
+			"O Vane disse que dragão é arma. A Mira disse que é gente. Quem tem razão?",
+			"Quando crescer, vou ser caçador como a Mira."
+		],
+		"nome": "Nilo",
+		"papel": "Menino curioso",
+		"posicao": [
+			-1.52,
+			0.0,
+			-5.68
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esses pinheiros seguram o telhado do mundo.",
+			"A trilha do norte leva à mina. Dizem que o capataz Gorath come soldado cru no almoço. Acho que é exagero. Acho.",
+			"Se o Império derrubar o pinhal, o Refúgio perde o abrigo e o vento perde o freio."
+		],
+		"nome": "Dorn",
+		"papel": "Lenhador",
+		"posicao": [
+			22.4,
+			0.0,
+			-24.2
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Rastros frescos no Bosque Velado. Algo grande passou por lá.",
+			"Já vi dragão agonizando numa corrente, Torin. Quem faz aquilo não é caçador. É criador de dor.",
+			"Fale baixo."
+		],
+		"nome": "Mira",
+		"papel": "Caçadora",
+		"posicao": [
+			-15.43,
+			0.0,
+			15.56
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cada árvore aqui foi plantada por alguém que não chegou a ver a primeira colheita.",
+			"Se o Império tomar este pomar, o Refúgio não perde só maçãs: perde o direito de alimentar a própria gente.",
+			"O moinho está parado há três dias. O moleiro sumiu com a chave quando os soldados chegaram, e eu não o culpo."
+		],
+		"nome": "Ilsa",
+		"papel": "Colhedora",
+		"posicao": [
+			-434.0,
+			0.08,
+			-252.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Eu cuido dos cestos. Quando o vento derruba um, a Ilsa me olha como se eu tivesse derrubado a árvore.",
+			"Soldado do Império passou aqui semana passada e levou duas sacas. Disseram que era imposto. Eu só vi ladrão de uniforme."
+		],
+		"nome": "Teo",
+		"papel": "Ajudante do pomar",
+		"posicao": [
+			-410.0,
+			-1.12,
+			-222.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Sou a Elda. Caço neste bosque há vinte anos e conheço cada trilha. Hoje o bosque está mais quieto do que eu me lembro.",
+			"Os pássaros foram embora quando acenderam aquela coisa na mina. Eu os chamo de volta toda manhã e eles não respondem.",
+			"Vejo que você sabe andar. Quer aprender a seguir rastro de verdade? Fale comigo de novo."
+		],
+		"nome": "Elda",
+		"papel": "Caçadora",
+		"posicao": [
+			4.0,
+			6.85,
+			-441.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Fale baixo. Os guardas do Império vasculham a mata atrás de mim.",
+			"Fugi da mina. Foi ali que vi o que o Império faz com um dragão, e com quem cava para ele.",
+			"Se eu fechar os olhos, ainda ouço o som das correntes. Por favor, me deixe contar o resto."
+		],
+		"nome": "Borin",
+		"papel": "Mineiro fugitivo",
+		"posicao": [
+			-49.0,
+			3.16,
+			-520.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Eu cuido dos filhotes que o Império prende. Cada jaula tem um guarda com a chave.",
+			"Se você puder libertá-los, fale comigo de novo."
+		],
+		"nome": "Sava",
+		"papel": "Prisioneira",
+		"posicao": [
+			-6.0,
+			3.93,
+			-624.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Você demorou, Torin.",
+			"Eu só quero poder para proteger o bando. Você ainda vai entender."
+		],
+		"nome": "Vane",
+		"papel": "Líder do bando",
+		"posicao": [
+			560.0,
+			3.66,
+			-281.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"O Vane é o único que não tem medo do Império.",
+			"Dizem que ele quer domar os dragões. Eu não sei, não."
+		],
+		"nome": "Soldado do Vane",
+		"papel": "Seguidor",
+		"posicao": [
+			556.0,
+			3.66,
+			-279.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferrogris fica ao norte, depois do vau. Quem entra lá não sai com facilidade."
+		],
+		"nome": "Rebelde da Guarda",
+		"papel": "Vigia do vau",
+		"posicao": [
+			579.0,
+			2.0,
+			-332.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pegaram a minha aldeia inteira. Ainda ouço as correntes. Não abra a cela ao lado sem olhar: tem gente lá dentro que já esqueceu o próprio nome."
+		],
+		"nome": "Cativo da Aldeia",
+		"papel": "Civil",
+		"posicao": [
+			549.2,
+			3.71,
+			-840.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu filho levaram para a mina. Por favor, abra. Prometo não correr: só quero ir atrás dele."
+		],
+		"nome": "Cativa da Aldeia",
+		"papel": "Civil",
+		"posicao": [
+			550.8,
+			3.71,
+			-840.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Lutei contra o Império até me renderem. Kaelor não luta pelo Solon: luta porque acredita que ordem é melhor que liberdade. É isso que o torna perigoso. Tire-nos daqui."
+		],
+		"nome": "Soldado Rebelde",
+		"papel": "Soldado preso",
+		"posicao": [
+			549.2,
+			3.71,
+			-854.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Estou ferido, mas ainda seguro uma espada. Tire-nos daqui e eu sigo você até onde der."
+		],
+		"nome": "Soldado Ferido",
+		"papel": "Soldado preso",
+		"posicao": [
+			550.8,
+			3.71,
+			-854.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Não bata nas jaulas. Eles já não sabem diferenciar uma ameaça de uma tentativa de ajuda.",
+			"Eu era tratadora de cavalos. Me deram um uniforme e uma ordem: manter vivo o que eles chamam de matéria-prima. Eu mantenho vivo e peço perdão todos os dias."
+		],
+		"nome": "Cuidadora dos Dragões",
+		"papel": "Cuidadora",
+		"posicao": [
+			612.0,
+			3.71,
+			-841.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Larguei a lança quando vi o que eles fazem com os dragões. Não sou herói. Só não aguentei mais.",
+			"Se vai ao pátio central, cuidado: o Kaelor sempre chama reforço quando a luta aperta."
+		],
+		"nome": "Soldado Rendido",
+		"papel": "Soldado",
+		"posicao": [
+			564.0,
+			3.42,
+			-810.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Estou há anos aqui. O calor não perdoa. Eu cheguei por dívida e fiquei por medo.",
+			"Se vai mexer nas forjas, cuidado com a lava. E com o capataz: ele vigia mais do que respira."
+		],
+		"nome": "Tarn",
+		"papel": "Trabalhador da forja",
+		"posicao": [
+			546.0,
+			0.0,
+			-1340.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Dizem que o dragão acorda quando as forjas apagam.",
+			"Quando isso acontecer, corra para longe da arena."
+		],
+		"nome": "Trabalhador Cansado",
+		"papel": "Trabalhador",
+		"posicao": [
+			554.0,
+			0.0,
+			-1356.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cada fornalha tem o seu truque. A das runas pede ordem, a dos canos pede força, a do sopro pede pressa."
+		],
+		"nome": "Operário da Fornalha",
+		"papel": "Trabalhador",
+		"posicao": [
+			614.0,
+			0.0,
+			-1366.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Poções para tudo, de tosse a ferida de espada. Dizem que a do castelo anda cara.",
+			"Sou o único aqui que troca raiz por caldo forte e maçã por poção da casa. Quem traz raiz do Riacho da Névoa sai daqui mais forte.",
+			"Quando a guarda cair, eu abro o estoque inteiro. Sem cobrar. Eu só preciso saber que vai valer a pena."
+		],
+		"nome": "Miro",
+		"papel": "Vendedor de poções",
+		"posicao": [
+			614.0,
+			0.0,
+			-1849.6
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, carne e maçã. Com a guarda de olho, o preço sobe.",
+			"Se você trouxer carne, eu troco por couro ou por maçã: carne boa vale mais que moeda nesta cidade.",
+			"Rumor: o Imperador não sai do salão do trono desde que o obelisco foi aceso. Eu acho que ele tem medo do que criou."
+		],
+		"nome": "Lena",
+		"papel": "Comerciante de alimentos",
+		"posicao": [
+			632.0,
+			0.0,
+			-1849.6
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Espadas de soldados que não voltaram. Barato, pouca pergunta.",
+			"Troco presa por maçã e lã por carne. Couro e lã de fora valem ouro aqui, onde só entra o que o Império deixa.",
+			"O Vane treina todo dia no pátio do duelo. Não ri mais. Cuidado com ele."
+		],
+		"nome": "Darrik",
+		"papel": "Vendedor de armas usadas",
+		"posicao": [
+			650.0,
+			0.0,
+			-1849.6
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Chaves e mapas, só por troca. Fale baixo.",
+			"Dou uma chave por um Ferro Negro bruto: o que eu faço com o metal, é problema meu. Você precisa abrir portas, eu preciso saber onde elas estão.",
+			"O castelo tem estábulos reais, sala de armas, galeria de estandartes e prisão subterrânea. Eu desenhei cada corredor. Dois guardas me deixaram viva pelo mapa."
+		],
+		"nome": "Suri",
+		"papel": "Contrabandista de chaves e mapas",
+		"posicao": [
+			614.0,
+			0.0,
+			-1872.4
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Está tudo caro hoje. Sempre está."
+		],
+		"nome": "Freguês Apressado",
+		"papel": "Comprador",
+		"posicao": [
+			624.54,
+			0.0,
+			-1861.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Forjo para a guarda. Não pergunto para quem é a lâmina."
+		],
+		"nome": "Hobb",
+		"papel": "Ferreiro",
+		"posicao": [
+			560.0,
+			0.0,
+			-1790.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Madeira para as barracas do mercado. Metade já está podre.",
+			"Fiz a cadeira do Imperador quando eu era jovem. Ninguém me contou que ele nunca mais sairia dela."
+		],
+		"nome": "Rurik",
+		"papel": "Carpinteiro",
+		"posicao": [
+			560.0,
+			0.0,
+			-1814.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Couro de tudo que corre. O Império paga pouco e atrasado."
+		],
+		"nome": "Yara",
+		"papel": "Curtidora",
+		"posicao": [
+			608.0,
+			0.0,
+			-1792.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Fiando bandeiras de Drakkar o dia inteiro. Eu preferia fiar cobertores.",
+			"Já bordei o rosto do Imperador mais de mil vezes. Ele nunca tem a mesma expressão duas vezes. Eu nunca consegui lembrar a de verdade."
+		],
+		"nome": "Pim",
+		"papel": "Tecelão",
+		"posicao": [
+			608.0,
+			0.0,
+			-1814.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Varro a praça todo dia. A fonte seca não ajuda.",
+			"A estátua do Imperador na escadaria ganhou uma pichação ontem. Eu limpei antes de a guarda ver. Não me peça para explicar por quê."
+		],
+		"nome": "Jessa",
+		"papel": "Varredora",
+		"posicao": [
+			590.0,
+			0.0,
+			-1868.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Caixas para o mercado, sempre. As costas não perdoam."
+		],
+		"nome": "Bram",
+		"papel": "Carregador",
+		"posicao": [
+			635.94,
+			0.0,
+			-1919.34
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"O cavalo da cidade come mais que eu. Não me queixo."
+		],
+		"nome": "Ollo",
+		"papel": "Tratador de animais",
+		"posicao": [
+			623.0,
+			0.0,
+			-1904.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Dobrou o preço do pão! Você vê isso?"
+		],
+		"nome": "Corretor Ágil",
+		"papel": "Discutindo preços",
+		"posicao": [
+			580.0,
+			0.0,
+			-1850.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pago o que sempre paguei, nem um tostão a mais."
+		],
+		"nome": "Comprador Zangado",
+		"papel": "Discutindo preços",
+		"posicao": [
+			588.0,
+			0.0,
+			-1850.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Você veio no dragão? Posso ver de perto?"
+		],
+		"nome": "Tico",
+		"papel": "Menino curioso",
+		"posicao": [
+			579.53,
+			0.0,
+			-1778.57
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"O Imperador manda prender quem pergunta demais. Se tiver a chave, abra."
+		],
+		"nome": "Prisioneiro de Valdoria",
+		"papel": "Preso",
+		"posicao": [
+			618.0,
+			3.0,
+			-2286.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Treino a guarda real há vinte anos. Hoje ninguém mais quer lutar.",
+			"O Vane chegou aqui pedindo emprego e eu o testei. Lutava como quem tem uma dor que não larga. Falei para o Imperador que era perigoso. Ele sorriu."
+		],
+		"nome": "Garth",
+		"papel": "Mestre de Armas",
+		"posicao": [
+			628.0,
+			3.0,
+			-2228.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Os cavalos reais não gostam do cheiro de dragão. Fique longe deles."
+		],
+		"nome": "Tom",
+		"papel": "Estribeiro",
+		"posicao": [
+			544.0,
+			3.0,
+			-2230.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"O Império de Drakkar é eterno! ...ou era, até hoje cedo.",
+			"Eu li as ordens do Imperador por trinta anos. Nunca ouvi a voz dele: só o papel. Hoje desconfio que ele também esqueceu como se fala."
+		],
+		"nome": "Arauto",
+		"papel": "Arauto do Império",
+		"posicao": [
+			584.0,
+			3.0,
+			-2270.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Levo toalhas para a ala do Imperador. Ele não sai de lá."
+		],
+		"nome": "Lis",
+		"papel": "Criada do castelo",
+		"posicao": [
+			564.0,
+			3.0,
+			-2260.4
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			-234.77,
+			1.68,
+			-59.29
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			-244.6,
+			1.68,
+			-61.12
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			-224.85,
+			1.68,
+			-36.08
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Corto pinho para a Brenn e para o Refúgio. Cuidado na trilha: lobos, e coisa pior perto da mina."
+		],
+		"nome": "Rolf",
+		"papel": "Lenhador",
+		"posicao": [
+			-35.11,
+			2.94,
+			-276.95
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			401.05,
+			6.67,
+			70.23
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			458.69,
+			6.67,
+			42.13
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			420.55,
+			6.67,
+			23.53
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			413.31,
+			6.67,
+			39.14
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			431.95,
+			6.67,
+			27.41
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			430.73,
+			6.67,
+			21.21
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Parado. Ah, é você, Torin. O Vane espera mais gente, mas ninguém vem."
+		],
+		"nome": "Rebelde Sentinela",
+		"papel": "Sentinela do Vane",
+		"posicao": [
+			560.46,
+			1.59,
+			-545.88
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Sopa de raiz e o que a caça dá. Sirva-se."
+		],
+		"nome": "Cozinheira Isa",
+		"papel": "Cozinheira",
+		"posicao": [
+			545.65,
+			1.59,
+			-556.87
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Escapei de Ferrogris. Lá é pior do que dizem."
+		],
+		"nome": "Rebelde Ferido",
+		"papel": "Soldado ferido",
+		"posicao": [
+			540.42,
+			1.59,
+			-561.83
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Quarto, comida e conversa. Valdoria fecha a estrada ao primeiro sinal de rebelião."
+		],
+		"nome": "Estalajadeiro Brum",
+		"papel": "Estalajadeiro",
+		"posicao": [
+			638.08,
+			1.11,
+			-1595.68
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Levo trigo à cidade. Os soldados revistam tudo, até o que não existe."
+		],
+		"nome": "Carroceiro Edu",
+		"papel": "Carroceiro",
+		"posicao": [
+			641.03,
+			1.1,
+			-1610.25
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			519.86,
+			1.49,
+			-1586.68
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			514.8,
+			1.49,
+			-1595.3
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			545.05,
+			1.49,
+			-1585.22
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			-240.0,
+			2.42,
+			312.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			-176.0,
+			2.42,
+			316.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			-200.0,
+			2.42,
+			281.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			-214.0,
+			2.42,
+			291.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			-192.0,
+			2.42,
+			290.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			-190.0,
+			2.42,
+			284.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			204.0,
+			1.77,
+			283.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			214.0,
+			1.77,
+			283.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			190.0,
+			1.77,
+			262.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"O rio dá o que come, desde que a gente não tire demais.",
+			"Os soldados vieram pedir tributo de peixe. Eu disse que o peixe é do rio, não do Imperador. Eles não riram."
+		],
+		"nome": "Pescador Edu",
+		"papel": "Pescador",
+		"posicao": [
+			-487.0,
+			5.81,
+			154.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			-652.0,
+			2.11,
+			-80.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			-656.0,
+			2.11,
+			-16.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			-621.0,
+			2.11,
+			-40.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			-631.0,
+			2.11,
+			-54.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			-630.0,
+			2.11,
+			-32.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			-624.0,
+			2.11,
+			-30.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Parado. Ah, é você, Torin. O Vane espera mais gente, mas ninguém vem."
+		],
+		"nome": "Rebelde Sentinela",
+		"papel": "Sentinela do Vane",
+		"posicao": [
+			148.0,
+			1.18,
+			-268.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Sopa de raiz e o que a caça dá. Sirva-se."
+		],
+		"nome": "Cozinheira Isa",
+		"papel": "Cozinheira",
+		"posicao": [
+			162.0,
+			1.18,
+			-256.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Escapei de Ferrogris. Lá é pior do que dizem."
+		],
+		"nome": "Rebelde Ferido",
+		"papel": "Soldado ferido",
+		"posicao": [
+			168.0,
+			1.18,
+			-252.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			-470.0,
+			4.88,
+			-778.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			-406.0,
+			4.88,
+			-774.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			-430.0,
+			4.88,
+			-809.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			-444.0,
+			4.88,
+			-799.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			-422.0,
+			4.88,
+			-800.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			-420.0,
+			4.88,
+			-806.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			-196.0,
+			5.88,
+			-967.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			-186.0,
+			5.88,
+			-967.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			-210.0,
+			5.88,
+			-988.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Parado. Ah, é você, Torin. O Vane espera mais gente, mas ninguém vem."
+		],
+		"nome": "Rebelde Sentinela",
+		"papel": "Sentinela do Vane",
+		"posicao": [
+			-572.0,
+			2.98,
+			-1298.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Sopa de raiz e o que a caça dá. Sirva-se."
+		],
+		"nome": "Cozinheira Isa",
+		"papel": "Cozinheira",
+		"posicao": [
+			-558.0,
+			2.98,
+			-1286.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Escapei de Ferrogris. Lá é pior do que dizem."
+		],
+		"nome": "Rebelde Ferido",
+		"papel": "Soldado ferido",
+		"posicao": [
+			-552.0,
+			2.98,
+			-1282.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			-340.0,
+			4.92,
+			-1742.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			-276.0,
+			4.92,
+			-1746.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			-300.0,
+			4.92,
+			-1711.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			-314.0,
+			4.92,
+			-1721.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			-292.0,
+			4.92,
+			-1720.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			-290.0,
+			4.92,
+			-1714.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			144.0,
+			3.77,
+			-1457.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			154.0,
+			3.77,
+			-1457.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			130.0,
+			3.77,
+			-1478.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Corto pinho para a Brenn e para o Refúgio. Cuidado na trilha: lobos, e coisa pior perto da mina."
+		],
+		"nome": "Rolf",
+		"papel": "Lenhador",
+		"posicao": [
+			-95.0,
+			4.83,
+			-2187.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			758.0,
+			2.63,
+			-290.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			754.0,
+			2.63,
+			-226.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			789.0,
+			2.63,
+			-250.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			779.0,
+			2.63,
+			-264.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			780.0,
+			2.63,
+			-242.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			786.0,
+			2.63,
+			-240.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Quarto, comida e conversa. Valdoria fecha a estrada ao primeiro sinal de rebelião."
+		],
+		"nome": "Estalajadeiro Brum",
+		"papel": "Estalajadeiro",
+		"posicao": [
+			396.0,
+			0.11,
+			-790.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Levo trigo à cidade. Os soldados revistam tudo, até o que não existe."
+		],
+		"nome": "Carroceiro Edu",
+		"papel": "Carroceiro",
+		"posicao": [
+			401.0,
+			0.11,
+			-804.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."
+		],
+		"nome": "Tomás",
+		"papel": "Lavrador",
+		"posicao": [
+			763.0,
+			0.44,
+			-1940.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Colhemos antes da tempestade. O trovão assusta as ovelhas."
+		],
+		"nome": "Ana",
+		"papel": "Lavrador",
+		"posicao": [
+			759.0,
+			0.44,
+			-1876.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."
+		],
+		"nome": "Bento",
+		"papel": "Taverneiro",
+		"posicao": [
+			794.0,
+			0.44,
+			-1900.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Ferradura, enxada, foice. Espada só para quem prova que não é do Império."
+		],
+		"nome": "Ferreiro Orlo",
+		"papel": "Ferreiro",
+		"posicao": [
+			784.0,
+			0.44,
+			-1914.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Meu pai disse que tem um dragão no Refúgio. É verdade?"
+		],
+		"nome": "Lia",
+		"papel": "Moleca",
+		"posicao": [
+			785.0,
+			0.44,
+			-1892.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Compro peles e lã. Vendo sal e notícias."
+		],
+		"nome": "Mercador Davi",
+		"papel": "Mercador de feira",
+		"posicao": [
+			791.0,
+			0.44,
+			-1890.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Planto trigo e milho desde menino. O Império leva metade, e eu agradeço quando levam só metade.",
+			"Chuva boa essa semana. Pena que o céu anda carregado."
+		],
+		"nome": "Hugo",
+		"papel": "Lavrador",
+		"posicao": [
+			428.0,
+			2.93,
+			-1614.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"As abóboras estão no ponto. Quer uma? Não posso dar de graça, o patrão conta tudo."
+		],
+		"nome": "Marta",
+		"papel": "Lavrador",
+		"posicao": [
+			428.0,
+			2.93,
+			-1624.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"falas": [
+			"Cuido das vacas e das ovelhas. O lobo ronda à noite, por isso as recolho cedo."
+		],
+		"nome": "Caio",
+		"papel": "Pastor",
+		"posicao": [
+			407.0,
+			2.93,
+			-1600.0
+		],
+		"tipo": "npc"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			-2.01,
+			0.0,
+			31.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			4.0,
+			0.0,
+			32.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			0.0,
+			0.0,
+			28.5
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-3.71,
+			0.0,
+			33.15
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			6.51,
+			0.0,
+			30.38
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-15.57,
+			0.0,
+			-27.44
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-14.0,
+			0.0,
+			-29.5
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-31.33,
+			0.0,
+			12.51
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-29.39,
+			0.0,
+			14.82
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			10.48,
+			0.0,
+			20.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			11.1,
+			0.0,
+			22.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			12.18,
+			0.0,
+			19.73
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			12.3,
+			0.0,
+			22.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			12.68,
+			0.0,
+			20.59
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			13.71,
+			0.0,
+			21.53
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			36.12,
+			0.0,
+			-2.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			34.0,
+			0.0,
+			-7.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-17.0,
+			0.0,
+			-6.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-36.0,
+			3.19,
+			-476.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			40.0,
+			3.28,
+			-478.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-12.0,
+			3.11,
+			-472.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			14.0,
+			3.11,
+			-484.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-5.0,
+			6.85,
+			-432.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			10.0,
+			6.52,
+			-428.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-18.0,
+			5.21,
+			-454.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			22.0,
+			5.85,
+			-450.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-24.0,
+			3.11,
+			-500.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			26.0,
+			3.0,
+			-504.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			612.0,
+			0.0,
+			-1908.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			616.5,
+			0.0,
+			-1906.5
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			547.0,
+			3.0,
+			-2238.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			550.0,
+			3.0,
+			-2238.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			553.0,
+			3.0,
+			-2238.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			-212.96,
+			1.68,
+			-38.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			-211.95,
+			1.68,
+			-38.28
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-210.9,
+			1.68,
+			-42.2
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-240.23,
+			1.68,
+			-13.52
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-243.18,
+			1.68,
+			-14.06
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-246.13,
+			1.68,
+			-14.61
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-249.08,
+			1.68,
+			-15.16
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-30.84,
+			2.94,
+			-283.25
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			441.99,
+			6.67,
+			53.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			436.78,
+			6.67,
+			58.34
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			437.24,
+			6.67,
+			58.32
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			658.82,
+			1.09,
+			-1572.75
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			657.04,
+			1.09,
+			-1570.1
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			543.34,
+			1.49,
+			-1571.45
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			545.52,
+			1.49,
+			-1574.97
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			542.61,
+			1.49,
+			-1575.58
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			561.05,
+			1.49,
+			-1607.36
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			559.54,
+			1.49,
+			-1609.95
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			558.02,
+			1.49,
+			-1612.53
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			556.5,
+			1.49,
+			-1615.12
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-199.51,
+			2.42,
+			315.34
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-195.71,
+			2.42,
+			317.1
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-196.91,
+			2.42,
+			316.14
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			181.49,
+			1.77,
+			267.84
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			180.66,
+			1.77,
+			268.53
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			181.74,
+			1.77,
+			270.8
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			201.0,
+			1.77,
+			237.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			204.0,
+			1.77,
+			237.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			207.0,
+			1.77,
+			237.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			210.0,
+			1.77,
+			237.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-493.0,
+			5.81,
+			156.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-654.22,
+			2.11,
+			-39.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-661.07,
+			2.11,
+			-40.2
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-657.04,
+			2.11,
+			-40.59
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-432.17,
+			4.88,
+			-771.82
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-432.29,
+			4.88,
+			-769.35
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-431.87,
+			4.88,
+			-769.9
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			-215.2,
+			5.88,
+			-981.07
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			-220.32,
+			5.88,
+			-980.48
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-215.53,
+			5.88,
+			-980.2
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-199.0,
+			5.88,
+			-1013.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-196.0,
+			5.88,
+			-1013.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-193.0,
+			5.88,
+			-1013.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			-190.0,
+			5.88,
+			-1013.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-302.37,
+			4.92,
+			-1746.49
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			-297.48,
+			4.92,
+			-1748.72
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-300.3,
+			4.92,
+			-1746.46
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			122.34,
+			3.77,
+			-1471.98
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			123.54,
+			3.77,
+			-1470.38
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			117.03,
+			3.77,
+			-1471.07
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			141.0,
+			3.77,
+			-1503.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			144.0,
+			3.77,
+			-1503.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			147.0,
+			3.77,
+			-1503.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			150.0,
+			3.77,
+			-1503.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-88.0,
+			4.83,
+			-2190.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			755.28,
+			2.63,
+			-252.25
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			748.93,
+			2.63,
+			-249.89
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			751.43,
+			2.63,
+			-250.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			414.04,
+			0.11,
+			-762.46
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			412.08,
+			0.11,
+			-765.88
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			758.74,
+			0.44,
+			-1899.24
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "porco",
+		"modelo": "res://assets/models/criaturas/porco/porco.glb",
+		"posicao": [
+			762.98,
+			0.44,
+			-1899.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			761.34,
+			0.44,
+			-1901.1
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			416.36,
+			2.93,
+			-1592.32
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			416.86,
+			2.93,
+			-1587.88
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			410.81,
+			2.93,
+			-1591.09
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			382.0,
+			2.93,
+			-1611.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			382.0,
+			2.93,
+			-1614.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			382.0,
+			2.93,
+			-1617.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			382.0,
+			2.93,
+			-1620.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-462.7,
+			1.36,
+			-283.99
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-458.21,
+			-0.6,
+			-235.08
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-417.98,
+			-3.26,
+			-167.72
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-493.47,
+			-0.52,
+			-237.03
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-504.09,
+			2.41,
+			-300.66
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-489.36,
+			-1.79,
+			-205.17
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-466.41,
+			-2.58,
+			-160.71
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-465.07,
+			1.3,
+			-282.57
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-461.06,
+			0.92,
+			-273.08
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-380.88,
+			0.02,
+			-250.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-343.34,
+			-0.42,
+			-239.43
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-428.4,
+			1.99,
+			-299.69
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-395.58,
+			1.03,
+			-275.66
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-423.65,
+			3.08,
+			-326.9
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-417.09,
+			2.92,
+			-322.92
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-389.9,
+			-2.36,
+			-191.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			579.36,
+			3.66,
+			-262.32
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			588.98,
+			1.5,
+			-371.18
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			519.82,
+			3.51,
+			-356.25
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			639.5,
+			4.51,
+			-387.67
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			597.93,
+			4.16,
+			-295.4
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			588.92,
+			3.08,
+			-315.43
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			554.82,
+			0.0,
+			-1928.16
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			583.86,
+			0.0,
+			-1828.46
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			606.52,
+			0.0,
+			-1895.65
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			616.21,
+			0.0,
+			-1840.95
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-250.69,
+			1.68,
+			15.32
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-350.63,
+			1.54,
+			-39.52
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-288.01,
+			1.68,
+			22.46
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-332.31,
+			1.76,
+			-33.75
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-313.11,
+			1.67,
+			-40.23
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-372.15,
+			0.86,
+			-48.19
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-193.28,
+			0.58,
+			37.17
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-276.19,
+			1.68,
+			-1.63
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-341.01,
+			2.86,
+			1.21
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-320.79,
+			2.02,
+			-13.48
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-364.13,
+			1.04,
+			-48.65
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-205.61,
+			1.68,
+			-6.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "ovelha",
+		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
+		"posicao": [
+			-218.09,
+			1.67,
+			35.93
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			27.87,
+			0.1,
+			-345.35
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-11.22,
+			1.71,
+			-334.22
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			6.92,
+			0.03,
+			-198.6
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			9.82,
+			0.14,
+			-206.95
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-19.01,
+			0.29,
+			-343.67
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			4.63,
+			2.32,
+			-233.09
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			28.6,
+			2.81,
+			-282.84
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			369.98,
+			6.67,
+			-15.27
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			495.93,
+			0.44,
+			-130.66
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			312.6,
+			4.8,
+			1.65
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			485.67,
+			0.72,
+			-117.55
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			519.67,
+			0.88,
+			-104.75
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			444.13,
+			6.67,
+			-33.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			411.03,
+			6.67,
+			-19.17
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			288.38,
+			2.85,
+			38.38
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			409.56,
+			6.67,
+			-54.82
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			455.72,
+			6.67,
+			-51.28
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			463.96,
+			6.67,
+			-36.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			290.7,
+			3.11,
+			-8.03
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			582.54,
+			1.49,
+			-1569.41
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			603.79,
+			1.48,
+			-1574.43
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			546.61,
+			1.49,
+			-1674.21
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			573.44,
+			1.49,
+			-1660.78
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			614.17,
+			1.41,
+			-1580.59
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			574.33,
+			1.48,
+			-1555.27
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			624.01,
+			1.09,
+			-1545.08
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			585.4,
+			1.3,
+			-1672.77
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-642.61,
+			1.56,
+			262.35
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			243.2,
+			0.68,
+			-187.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-152.86,
+			2.42,
+			310.98
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			288.39,
+			2.17,
+			252.99
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-42.28,
+			0.04,
+			197.15
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-530.61,
+			6.41,
+			226.98
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-93.29,
+			0.0,
+			-184.68
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-319.78,
+			1.85,
+			-26.29
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-170.16,
+			0.0,
+			41.72
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			180.87,
+			0.01,
+			-191.56
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			171.88,
+			1.77,
+			263.45
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			97.39,
+			0.4,
+			-326.2
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-620.44,
+			4.9,
+			87.52
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			189.41,
+			1.77,
+			260.75
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-461.61,
+			5.87,
+			109.33
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-103.94,
+			0.04,
+			-198.08
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-592.85,
+			2.11,
+			-59.06
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-679.47,
+			1.97,
+			-94.43
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-659.38,
+			4.21,
+			73.61
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-548.09,
+			5.85,
+			112.82
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-199.34,
+			1.68,
+			8.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-188.88,
+			0.27,
+			-336.32
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			264.23,
+			1.22,
+			-175.39
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-522.12,
+			1.3,
+			268.48
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-106.81,
+			0.0,
+			-187.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			233.91,
+			1.16,
+			-287.69
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-327.2,
+			1.05,
+			-53.85
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-118.08,
+			2.75,
+			287.07
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-401.14,
+			0.33,
+			-67.3
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-594.05,
+			2.11,
+			-1.33
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-571.19,
+			5.63,
+			178.16
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			123.41,
+			0.16,
+			-217.06
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-694.92,
+			2.62,
+			-62.17
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-725.64,
+			0.6,
+			-76.09
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-75.67,
+			-0.07,
+			159.17
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-538.88,
+			6.92,
+			195.39
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			274.63,
+			1.62,
+			-53.46
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-538.35,
+			0.03,
+			-330.6
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-56.0,
+			1.78,
+			-232.88
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-647.64,
+			3.77,
+			37.47
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-166.04,
+			1.2,
+			-252.99
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-539.08,
+			4.88,
+			-1511.93
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-198.59,
+			6.81,
+			-1557.64
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-538.2,
+			6.19,
+			-2306.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			259.4,
+			6.25,
+			-2150.09
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-569.83,
+			2.98,
+			-1314.85
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			50.48,
+			3.86,
+			-2296.27
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-542.78,
+			5.88,
+			-705.61
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			276.24,
+			2.09,
+			-595.1
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			279.09,
+			0.6,
+			-2571.53
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-293.18,
+			4.92,
+			-1755.65
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-322.14,
+			8.19,
+			-1942.69
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-559.26,
+			6.65,
+			-933.85
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-246.65,
+			4.06,
+			-1058.59
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			7.46,
+			6.77,
+			-2026.38
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-36.04,
+			4.29,
+			-1528.95
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			183.57,
+			6.16,
+			-2194.79
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-141.58,
+			3.56,
+			-1879.62
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			205.92,
+			4.05,
+			-1628.41
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-113.62,
+			6.19,
+			-1525.45
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-225.4,
+			2.7,
+			-2088.6
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-127.42,
+			7.92,
+			-1561.83
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-389.52,
+			4.4,
+			-1050.53
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			-62.41,
+			5.47,
+			-1830.55
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-336.3,
+			5.65,
+			-775.33
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			103.79,
+			2.6,
+			-1622.37
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-265.45,
+			2.96,
+			-2145.88
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			40.39,
+			5.51,
+			-1287.54
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			95.76,
+			3.93,
+			-970.26
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-28.14,
+			5.11,
+			-2497.91
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			254.89,
+			6.21,
+			-1433.61
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-673.17,
+			0.79,
+			-1644.24
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-578.78,
+			6.55,
+			-2100.96
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			260.63,
+			4.93,
+			-2321.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			36.71,
+			4.49,
+			-1012.06
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			292.12,
+			3.85,
+			-845.71
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-389.29,
+			4.08,
+			-1508.0
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			50.34,
+			0.6,
+			-2557.41
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			140.75,
+			3.82,
+			-1572.39
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			31.4,
+			6.38,
+			-1164.33
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-417.02,
+			6.44,
+			-2133.41
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-393.32,
+			3.68,
+			-1649.76
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			120.91,
+			2.91,
+			-2177.5
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-47.78,
+			3.46,
+			-975.07
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			249.88,
+			5.99,
+			-1500.11
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-287.48,
+			3.04,
+			-1057.31
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			-403.36,
+			2.81,
+			-1697.56
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			43.15,
+			6.78,
+			-1778.35
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			760.16,
+			2.36,
+			69.4
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			701.53,
+			0.0,
+			-419.43
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			415.86,
+			6.67,
+			30.8
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			785.42,
+			2.63,
+			-258.42
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			780.24,
+			2.28,
+			-127.36
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			555.56,
+			5.0,
+			233.55
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cervo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			502.08,
+			1.84,
+			274.81
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			796.83,
+			2.63,
+			-184.58
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			798.4,
+			0.53,
+			-793.51
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			730.12,
+			2.98,
+			-71.22
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			595.49,
+			5.9,
+			101.95
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			730.97,
+			5.43,
+			98.57
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			747.74,
+			0.0,
+			-833.9
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			376.43,
+			0.19,
+			-370.59
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "coelho",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			384.01,
+			0.11,
+			-429.71
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			766.56,
+			0.0,
+			-2393.77
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			359.15,
+			1.34,
+			-2560.85
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			601.16,
+			1.17,
+			-2572.9
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			391.34,
+			0.06,
+			-2218.79
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			803.09,
+			0.58,
+			-1808.84
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			587.54,
+			0.81,
+			-2535.94
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
+		"posicao": [
+			352.34,
+			0.89,
+			-2126.29
+		],
+		"tipo": "animal"
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "batedor",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			-73.0,
+			10.7,
+			-99.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "batedor",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			-57.0,
+			10.7,
+			-100.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "batedor",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			-65.0,
+			10.7,
+			-94.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			-14.0,
+			6.02,
+			-557.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			-4.0,
+			2.19,
+			-616.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			7.0,
+			4.41,
+			-635.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			-8.0,
+			4.41,
+			-650.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			8.0,
+			4.41,
+			-650.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			-11.95,
+			4.41,
+			-667.61
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_mina",
+		"nome": "Guarda da Mina",
+		"posicao": [
+			11.95,
+			4.41,
+			-667.61
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			24.0,
+			3.16,
+			-496.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-26.0,
+			3.16,
+			-520.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			34.0,
+			3.16,
+			-528.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-32.0,
+			3.26,
+			-494.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			30.0,
+			3.26,
+			-522.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			16.0,
+			3.21,
+			-520.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Imperial",
+		"posicao": [
+			571.0,
+			12.31,
+			-745.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Imperial",
+		"posicao": [
+			597.0,
+			12.31,
+			-745.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Imperial",
+		"posicao": [
+			514.0,
+			12.75,
+			-745.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Imperial",
+		"posicao": [
+			654.0,
+			13.6,
+			-745.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			539.0,
+			3.42,
+			-804.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			545.0,
+			3.37,
+			-803.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Guarda de Ferrogris",
+		"posicao": [
+			562.0,
+			3.01,
+			-764.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Guarda de Ferrogris",
+		"posicao": [
+			606.0,
+			3.01,
+			-764.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Guarda de Ferrogris",
+		"posicao": [
+			558.0,
+			3.27,
+			-790.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Guarda de Ferrogris",
+		"posicao": [
+			610.0,
+			3.27,
+			-790.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Carcereiro",
+		"posicao": [
+			557.0,
+			3.75,
+			-847.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Domador Imperial",
+		"posicao": [
+			611.0,
+			3.75,
+			-847.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Oficial de Comando",
+		"posicao": [
+			574.0,
+			3.27,
+			-896.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_ferrogris",
+		"nome": "Guarda de Ferrogris",
+		"posicao": [
+			594.0,
+			3.27,
+			-896.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_cratera",
+		"nome": "Guarda da Cratera",
+		"posicao": [
+			576.0,
+			0.2,
+			-1292.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_cratera",
+		"nome": "Guarda da Cratera",
+		"posicao": [
+			596.0,
+			0.2,
+			-1308.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			584.0,
+			0.3,
+			-1298.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Imperial",
+		"posicao": [
+			524.0,
+			6.6,
+			-1316.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_cratera",
+		"nome": "Guarda da Cratera",
+		"posicao": [
+			578.0,
+			0.2,
+			-1352.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_cratera",
+		"nome": "Guarda da Cratera",
+		"posicao": [
+			592.0,
+			0.2,
+			-1368.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_valdoria",
+		"nome": "Guarda de Valdoria",
+		"posicao": [
+			576.0,
+			0.0,
+			-1776.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_valdoria",
+		"nome": "Guarda de Valdoria",
+		"posicao": [
+			592.0,
+			0.0,
+			-1776.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_valdoria",
+		"nome": "Guarda de Valdoria",
+		"posicao": [
+			534.0,
+			0.0,
+			-1924.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_valdoria",
+		"nome": "Guarda de Valdoria",
+		"posicao": [
+			534.0,
+			0.0,
+			-1936.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 14,
+		"especie": "guarda_elite",
+		"nome": "Guarda de Elite",
+		"posicao": [
+			574.0,
+			0.0,
+			-1910.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.0,
+		"vida": 160
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 14,
+		"especie": "guarda_elite",
+		"nome": "Guarda de Elite",
+		"posicao": [
+			594.0,
+			0.0,
+			-1910.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.0,
+		"vida": 160
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 14,
+		"especie": "guarda_elite",
+		"nome": "Guarda de Elite",
+		"posicao": [
+			576.0,
+			0.0,
+			-1946.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.0,
+		"vida": 160
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 14,
+		"especie": "guarda_elite",
+		"nome": "Guarda de Elite",
+		"posicao": [
+			592.0,
+			0.0,
+			-1946.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.0,
+		"vida": 160
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_real",
+		"nome": "Guarda Real",
+		"posicao": [
+			572.0,
+			3.0,
+			-2210.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_real",
+		"nome": "Guarda Real",
+		"posicao": [
+			596.0,
+			3.0,
+			-2210.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_real",
+		"nome": "Guarda Real",
+		"posicao": [
+			570.0,
+			3.0,
+			-2234.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_real",
+		"nome": "Guarda Real",
+		"posicao": [
+			598.0,
+			3.0,
+			-2234.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Real",
+		"posicao": [
+			564.0,
+			10.3,
+			-2250.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 26.0,
+		"alcance_visao": 30.0,
+		"dano": 6,
+		"especie": "arqueiro",
+		"nome": "Arqueiro Real",
+		"posicao": [
+			604.0,
+			10.3,
+			-2250.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 0.0,
+		"vida": 50
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_real",
+		"nome": "Carcereiro Real",
+		"posicao": [
+			624.0,
+			3.0,
+			-2280.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 0.0,
+		"dano": 14,
+		"especie": "vane_duelo",
+		"nome": "Vane",
+		"posicao": [
+			584.0,
+			3.0,
+			-2308.0
+		],
+		"tipo": "chefe",
+		"velocidade": 4.4,
+		"vida": 380
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_posto",
+		"nome": "Guarda do Posto",
+		"posicao": [
+			628.05,
+			1.22,
+			-1588.17
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_posto",
+		"nome": "Guarda do Posto",
+		"posicao": [
+			626.05,
+			1.33,
+			-1602.02
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_posto",
+		"nome": "Guarda do Posto",
+		"posicao": [
+			385.0,
+			0.11,
+			-784.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_posto",
+		"nome": "Guarda do Posto",
+		"posicao": [
+			385.0,
+			0.11,
+			-798.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			619.81,
+			4.05,
+			-381.71
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			613.64,
+			4.16,
+			-286.45
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			10.06,
+			0.43,
+			-206.9
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-31.06,
+			1.1,
+			-218.2
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-3.48,
+			3.24,
+			-247.38
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			3.77,
+			0.51,
+			-210.38
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			29.61,
+			0.43,
+			-343.12
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			441.49,
+			3.12,
+			-90.91
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			616.2,
+			1.68,
+			-545.47
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			579.21,
+			1.89,
+			-520.39
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			608.54,
+			1.67,
+			-535.27
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			578.66,
+			1.89,
+			-548.28
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			607.15,
+			0.31,
+			-1175.55
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			568.69,
+			0.76,
+			-1143.33
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			595.06,
+			1.07,
+			-1128.92
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			598.26,
+			0.6,
+			-1149.15
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			594.67,
+			1.62,
+			-1082.81
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			588.72,
+			1.32,
+			-1546.22
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			578.44,
+			1.79,
+			-1639.58
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-344.74,
+			2.84,
+			183.01
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-391.52,
+			0.3,
+			-115.23
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-443.29,
+			2.93,
+			39.45
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-79.18,
+			2.12,
+			-253.1
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-351.86,
+			2.07,
+			64.43
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-96.69,
+			3.66,
+			-1871.67
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-386.51,
+			6.62,
+			-1288.29
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-317.19,
+			8.4,
+			-1939.32
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-342.74,
+			8.09,
+			-1249.31
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-621.55,
+			5.38,
+			-2455.44
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-490.49,
+			4.27,
+			-1112.35
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			95.8,
+			0.69,
+			-772.01
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-117.37,
+			6.27,
+			-2435.11
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-298.73,
+			5.66,
+			-2412.34
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-647.62,
+			5.56,
+			-2098.31
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-317.92,
+			3.89,
+			-1063.0
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-45.78,
+			6.14,
+			-1396.97
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-398.37,
+			5.82,
+			-2336.73
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			177.46,
+			3.01,
+			-2447.26
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			273.66,
+			5.47,
+			-1502.07
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			111.44,
+			5.24,
+			-1424.52
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-183.9,
+			0.3,
+			-674.82
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			-371.3,
+			4.87,
+			-2198.15
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			218.86,
+			7.67,
+			-2101.94
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			266.41,
+			3.41,
+			-1923.33
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-513.12,
+			4.39,
+			-1041.67
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-438.32,
+			3.44,
+			-1902.52
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-605.93,
+			4.87,
+			-1231.33
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-188.93,
+			1.18,
+			-2541.16
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			281.78,
+			2.14,
+			-628.82
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-332.05,
+			6.39,
+			-1284.93
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 9,
+		"especie": "javali",
+		"nome": "Javali Couraçado",
+		"posicao": [
+			-437.42,
+			2.48,
+			-537.89
+		],
+		"tipo": "inimigo",
+		"velocidade": 4.2,
+		"vida": 70
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-241.81,
+			7.27,
+			-1326.26
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-575.35,
+			3.98,
+			-483.31
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-368.22,
+			5.07,
+			-2323.35
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-251.15,
+			7.84,
+			-1317.22
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-361.29,
+			4.8,
+			-1443.72
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 2.2,
+		"alcance_visao": 11.0,
+		"dano": 14,
+		"especie": "urso",
+		"nome": "Urso-pardo",
+		"posicao": [
+			-128.43,
+			1.02,
+			-2534.55
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.8,
+		"vida": 150
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			642.41,
+			6.51,
+			75.27
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			402.31,
+			0.3,
+			-401.4
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			767.54,
+			0.31,
+			-883.72
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			356.68,
+			4.32,
+			-582.68
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			837.32,
+			0.9,
+			-361.72
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			520.36,
+			0.9,
+			-512.4
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			417.78,
+			0.3,
+			-262.41
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 20.0,
+		"dano": 6,
+		"especie": "lobo",
+		"nome": "Lobo-cinza",
+		"posicao": [
+			387.52,
+			4.29,
+			170.08
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.4,
+		"vida": 40
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			797.25,
+			0.74,
+			-1468.92
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			606.45,
+			0.36,
+			-1525.84
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			561.75,
+			1.0,
+			-1130.66
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			746.13,
+			0.3,
+			-1194.38
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
+		"posicao": [
+			427.94,
+			0.55,
+			-1049.82
+		],
+		"tipo": "inimigo",
+		"velocidade": 5.6,
+		"vida": 55
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			756.56,
+			1.0,
+			-1573.77
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			507.56,
+			1.15,
+			-1111.64
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			459.37,
+			0.81,
+			-1668.19
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			428.06,
+			0.3,
+			-1537.17
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			394.31,
+			0.34,
+			-1410.68
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			565.52,
+			1.39,
+			-1111.89
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			566.94,
+			0.82,
+			-1139.45
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			353.15,
+			1.41,
+			-970.83
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			352.16,
+			1.33,
+			-2209.62
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			551.54,
+			0.3,
+			-2461.06
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			358.15,
+			0.85,
+			-2437.78
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			481.86,
+			0.48,
+			-2097.63
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			479.59,
+			1.19,
+			-2554.64
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	}
+]

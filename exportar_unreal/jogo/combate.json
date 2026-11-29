@@ -1,0 +1,90 @@
+{
+	"fagulha_fases": {
+		"alcance": {
+			"1": 3.0,
+			"2": 4.5,
+			"3": 9.0
+		},
+		"dano": {
+			"1": 4,
+			"2": 9,
+			"3": 16
+		},
+		"escala": {
+			"1": 0.7,
+			"2": 0.85,
+			"3": 1.0
+		},
+		"intervalo": {
+			"1": 2.2,
+			"2": 1.8,
+			"3": 4.0
+		}
+	},
+	"golpes": {
+		"forte": {
+			"avanco": 2.2,
+			"empurrao": 9.0,
+			"fim": 1.25,
+			"impacto": 0.67,
+			"inicio": 0.0,
+			"mult": 2.3,
+			"quebra": true,
+			"vel": 0.75
+		},
+		"leve1": {
+			"avanco": 1.6,
+			"empurrao": 3.0,
+			"fim": 0.78,
+			"impacto": 0.4,
+			"inicio": 0.0,
+			"mult": 1.0,
+			"quebra": false,
+			"vel": 1.25
+		},
+		"leve2": {
+			"avanco": 1.6,
+			"empurrao": 3.5,
+			"fim": 0.62,
+			"impacto": 0.27,
+			"inicio": 0.15,
+			"mult": 1.15,
+			"quebra": false,
+			"vel": 1.45
+		},
+		"leve3": {
+			"avanco": 3.5,
+			"empurrao": 7.0,
+			"fim": 0.95,
+			"impacto": 0.5,
+			"inicio": 0.0,
+			"mult": 1.7,
+			"quebra": false,
+			"vel": 1.0
+		}
+	},
+	"melhorias": {
+		"C3-M1": {
+			"dano_golpe": 8,
+			"vida_max": 20
+		},
+		"C4-M4": {
+			"dano_golpe": 14
+		}
+	},
+	"torin": {
+		"alcance_golpe_m": 2.4,
+		"custo_forte": 28.0,
+		"custo_golpe": 12.0,
+		"custo_rolar": 25.0,
+		"dano_golpe": 22,
+		"invulneravel_no_rolamento_s": 0.4,
+		"pulo": 7.5,
+		"recuperacao_stamina_por_s": 34.0,
+		"rolamento_s": 0.65,
+		"stamina": 100.0,
+		"velocidade_andando": 4.0,
+		"velocidade_correndo": 7.0,
+		"vida": 100
+	}
+}

@@ -1,0 +1,212 @@
+[
+	{
+		"centro": [
+			-248.53,
+			-18.11
+		],
+		"id": "campina",
+		"nome": "Fazenda Campina",
+		"raio_m": 60.0,
+		"tipo": "fazenda"
+	},
+	{
+		"centro": [
+			-21.4,
+			-279.4
+		],
+		"id": "lenhador",
+		"nome": "Cabana do Lenhador",
+		"raio_m": 45.0,
+		"tipo": "cabana"
+	},
+	{
+		"centro": [
+			415.12,
+			13.96
+		],
+		"id": "campos_altos",
+		"nome": "Vila Campos Altos",
+		"raio_m": 80.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			559.75,
+			-558.02
+		],
+		"id": "posto_rebelde",
+		"nome": "Posto Rebelde",
+		"raio_m": 45.0,
+		"tipo": "posto"
+	},
+	{
+		"centro": [
+			627.19,
+			-1594.1
+		],
+		"id": "posto_imperial",
+		"nome": "Posto da Estrada Imperial",
+		"raio_m": 50.0,
+		"tipo": "posto_imperial"
+	},
+	{
+		"centro": [
+			553.91,
+			-1613.6
+		],
+		"id": "fazenda_imperial",
+		"nome": "Fazenda Imperial",
+		"raio_m": 60.0,
+		"tipo": "fazenda"
+	},
+	{
+		"centro": [
+			-200.0,
+			270.0
+		],
+		"id": "beira_rio",
+		"nome": "Aldeia Beira-Rio",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			210.0,
+			240.0
+		],
+		"id": "rio_claro",
+		"nome": "Fazenda Rio Claro",
+		"raio_m": 55.0,
+		"tipo": "fazenda"
+	},
+	{
+		"centro": [
+			-490.0,
+			166.0
+		],
+		"id": "pescador",
+		"nome": "Cabana do Pescador",
+		"raio_m": 22.0,
+		"tipo": "pescador"
+	},
+	{
+		"centro": [
+			-610.0,
+			-40.0
+		],
+		"id": "pedras_altas",
+		"nome": "Vila Pedras Altas",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			160.0,
+			-270.0
+		],
+		"id": "posto_de_caca",
+		"nome": "Posto de Caça",
+		"raio_m": 40.0,
+		"tipo": "posto"
+	},
+	{
+		"centro": [
+			-430.0,
+			-820.0
+		],
+		"id": "nevoa_azul",
+		"nome": "Aldeia Névoa Azul",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			-190.0,
+			-1010.0
+		],
+		"id": "brumosa",
+		"nome": "Fazenda Brumosa",
+		"raio_m": 55.0,
+		"tipo": "fazenda"
+	},
+	{
+		"centro": [
+			-560.0,
+			-1300.0
+		],
+		"id": "mineiros",
+		"nome": "Acampamento dos Mineiros",
+		"raio_m": 40.0,
+		"tipo": "posto"
+	},
+	{
+		"centro": [
+			-300.0,
+			-1700.0
+		],
+		"id": "pinhal_escuro",
+		"nome": "Vila Pinhal Escuro",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			150.0,
+			-1500.0
+		],
+		"id": "vale_oculto",
+		"nome": "Fazenda do Vale Oculto",
+		"raio_m": 55.0,
+		"tipo": "fazenda"
+	},
+	{
+		"centro": [
+			-90.0,
+			-2200.0
+		],
+		"id": "cabana_bruxa",
+		"nome": "Cabana da Velha do Pinhal",
+		"raio_m": 40.0,
+		"tipo": "cabana"
+	},
+	{
+		"centro": [
+			800.0,
+			-250.0
+		],
+		"id": "ruptura_velha",
+		"nome": "Aldeia Ruptura Velha",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			385.0,
+			-790.0
+		],
+		"id": "vigia",
+		"nome": "Posto de Vigia Imperial",
+		"raio_m": 40.0,
+		"tipo": "posto_imperial"
+	},
+	{
+		"centro": [
+			805.0,
+			-1900.0
+		],
+		"id": "ocre",
+		"nome": "Vila Ocre",
+		"raio_m": 70.0,
+		"tipo": "vila"
+	},
+	{
+		"centro": [
+			385.0,
+			-1620.0
+		],
+		"id": "cinzas",
+		"nome": "Fazenda das Cinzas",
+		"raio_m": 55.0,
+		"tipo": "fazenda"
+	}
+]

@@ -1,0 +1,72 @@
+[
+	{
+		"direcao": [
+			0.0,
+			-1.0
+		],
+		"id": "bosque",
+		"largura_m": 20.0,
+		"posicao": [
+			0.5,
+			-385.0
+		],
+		"texto": "O portão da trilha está fechado: Halk só deixa passar quem terminou os serviços do Refúgio (Resgate nas Sombras do Pinhal).",
+		"tipo": "portao"
+	},
+	{
+		"direcao": [
+			1.0,
+			0.0
+		],
+		"id": "ruptura",
+		"largura_m": 20.0,
+		"posicao": [
+			330.0,
+			-1.0
+		],
+		"texto": "A estrada para o leste está bloqueada por uma barricada do capataz. Derrote o Brutamontes Gorath na mina.",
+		"tipo": "entulho"
+	},
+	{
+		"direcao": [
+			0.0,
+			-1.0
+		],
+		"id": "ferrogris",
+		"largura_m": 20.0,
+		"posicao": [
+			581.0,
+			-640.0
+		],
+		"texto": "O vau é vigiado e a passagem está fechada. Resolva o que ficou pendente com o Vane e a Brenn (A Quebra do Juramento).",
+		"tipo": "portao"
+	},
+	{
+		"direcao": [
+			0.0,
+			-1.0
+		],
+		"id": "valdoria",
+		"largura_m": 20.0,
+		"posicao": [
+			578.0,
+			-1700.0
+		],
+		"texto": "Uma barricada de carroças imperiais fecha a estrada. Só passa quem tiver a lâmina final (A Lâmina Forjada no Fogo).",
+		"tipo": "carroca"
+	},
+	{
+		"direcao": [
+			0.0,
+			-1.0
+		],
+		"id": "castelo",
+		"largura_m": 34.0,
+		"posicao": [
+			584.0,
+			-2008.0
+		],
+		"texto": "O portão do castelo está fechado: a elite imperial guarda a escadaria. Cumpra Portões e Ruas de Valdoria.",
+		"tipo": "portao"
+	}
+]

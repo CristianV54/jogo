@@ -1,0 +1,74 @@
+[
+	{
+		"centro": [
+			0.0,
+			0.0
+		],
+		"id": "refugio_do_pinhal",
+		"meia_largura_m": 160.0,
+		"nome": "Refúgio do Pinhal"
+	},
+	{
+		"centro": [
+			-420.0,
+			-250.0
+		],
+		"id": "pomar_alto",
+		"meia_largura_m": 120.0,
+		"nome": "Pomar Alto das Macieiras"
+	},
+	{
+		"centro": [
+			0.0,
+			-550.0
+		],
+		"id": "bosque_velado",
+		"meia_largura_m": 160.0,
+		"nome": "Bosque Velado"
+	},
+	{
+		"centro": [
+			560.0,
+			-330.0
+		],
+		"id": "acampamento_ruptura",
+		"meia_largura_m": 130.0,
+		"nome": "Acampamento da Ruptura"
+	},
+	{
+		"centro": [
+			584.0,
+			-840.0
+		],
+		"id": "fronteira_ferrogris",
+		"meia_largura_m": 150.0,
+		"nome": "Fortaleza de Ferrogris"
+	},
+	{
+		"centro": [
+			584.0,
+			-1360.0
+		],
+		"id": "cratera_ignis",
+		"meia_largura_m": 150.0,
+		"nome": "Cratera de Ignis"
+	},
+	{
+		"centro": [
+			584.0,
+			-1880.0
+		],
+		"id": "valdoria",
+		"meia_largura_m": 150.0,
+		"nome": "Valdoria"
+	},
+	{
+		"centro": [
+			584.0,
+			-2300.0
+		],
+		"id": "castelo_imperial",
+		"meia_largura_m": 150.0,
+		"nome": "Castelo Imperial"
+	}
+]

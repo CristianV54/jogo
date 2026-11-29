@@ -1,0 +1,699 @@
+{
+	"C1-M1": {
+		"capitulo": 1,
+		"dialogos": {
+			"brenn": [
+				"Então o Vane mandou você testar a lâmina. Dê uma boa olhada nela: ferro bom aguenta, ferro ruim quebra no primeiro golpe.",
+				"O pátio de treino fica ali, perto da casa dele. Bata no boneco sem dó. E nunca confie em arma que brilha demais."
+			],
+			"vane": [
+				"Torin. Antes de qualquer trabalho, quero ver como você se vira.",
+				"Eu prometi proteger este bando, e proteger dá trabalho. Preciso saber que você aguenta o básico antes que o Império apareça de novo.",
+				"Fale com a Brenn, teste a espada no boneco do pátio e acenda as três tochas. Depois conversamos."
+			]
+		},
+		"encerramento": "Vane: \"Você aguenta o básico. Veja o quadro de avisos na praça: sempre falta alguém para algum serviço. E obrigado por não perguntar por que eu preciso saber.\"",
+		"objetivos": [
+			{
+				"alvo": "vane",
+				"id": "vane",
+				"qtd": 1,
+				"texto": "Falar com Vane",
+				"tipo": "falar"
+			},
+			{
+				"alvo": "brenn",
+				"id": "brenn",
+				"qtd": 1,
+				"texto": "Visitar Brenn na forja",
+				"tipo": "falar"
+			},
+			{
+				"alvo": "boneco_treino",
+				"id": "espada",
+				"qtd": 3,
+				"texto": "Testar a espada no boneco de treino",
+				"tipo": "golpear"
+			},
+			{
+				"alvo": "tocha_treino",
+				"id": "tochas",
+				"qtd": 3,
+				"texto": "Acender as tochas de treinamento",
+				"tipo": "interagir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "Quadro de avisos liberado"
+		},
+		"titulo": "Rotina do Exílio"
+	},
+	"C1-M2": {
+		"auto_apos": "C1-M1",
+		"capitulo": 1,
+		"dialogos": {
+			"oren": [
+				"O pomar é a nossa despensa e a nossa teimosia. Se o Império tomar isso, o Refúgio perde o direito de alimentar a própria gente.",
+				"Colha seis maçãs, endireite o cesto que o vento derrubou e leve três à Mara. Os animais também precisam de ânimo."
+			]
+		},
+		"encerramento": "Mara: \"Olha como eles comem! Obrigada, Torin. O pomar vai abastecer o Refúgio mais um inverno.\"",
+		"objetivos": [
+			{
+				"alvo": "macieira",
+				"id": "macas",
+				"qtd": 6,
+				"texto": "Colher maçãs nas macieiras do pomar",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "cesto_virado",
+				"id": "cesto",
+				"qtd": 1,
+				"texto": "Endireitar o cesto virado",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "oren",
+				"id": "oren",
+				"qtd": 1,
+				"texto": "Conversar com Oren",
+				"tipo": "falar"
+			},
+			{
+				"alvo": "mara",
+				"id": "mara",
+				"item": "maca",
+				"qtd": 3,
+				"texto": "Levar 3 maçãs à Mara, no curral",
+				"tipo": "entregar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "O pomar volta a abastecer o Refúgio"
+		},
+		"requer": "C1-M1",
+		"titulo": "Colheita no Pomar Alto"
+	},
+	"C1-M3": {
+		"auto_apos": "C1-M2",
+		"capitulo": 1,
+		"dialogos": {
+			"mara": [
+				"Lobos nas ovelhas e um cavalo fugido pela estrada leste! Eu cuido deles como família. Proteja o cercado e traga o cavalo de volta, por favor.",
+				"Para trazê-lo, monte nele: ele só obedece a quem tem calma."
+			]
+		},
+		"encerramento": "Mara: \"Ele voltou inteiro! A Tessa viu pegadas estranhas no pinhal, a trilha escondida ao norte. Vá com cuidado.\"",
+		"objetivos": [
+			{
+				"alvo": "lobo",
+				"id": "lobos",
+				"qtd": 3,
+				"texto": "Afastar os lobos que rondam o cercado",
+				"tipo": "derrotar"
+			},
+			{
+				"alvo": "cavalo_perdido",
+				"id": "cavalo",
+				"qtd": 1,
+				"texto": "Encontrar o cavalo fugido, na estrada leste",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "curral_cavalo",
+				"id": "devolver",
+				"qtd": 1,
+				"texto": "Levar o cavalo de volta ao curral",
+				"tipo": "visitar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"couro": 2
+			},
+			"texto": "Trilha do Pinhal revelada"
+		},
+		"requer": "C1-M2",
+		"titulo": "Guardião do Cercado e da Estrada"
+	},
+	"C1-M4": {
+		"auto_apos": "C1-M3",
+		"capitulo": 1,
+		"dialogos": {
+			"tessa": [
+				"Vi rastros de botas imperiais na trilha escondida do pinhal, ao norte. Eles prendem algo lá, e ouvi um som que não era de homem nem de lobo. Leve carne: pelo que ouvi, é um dragão.",
+				"Batedores do Império costumam andar em três. E Torin: se for mesmo um dragão, não conte ao Vane antes de ver com os próprios olhos."
+			]
+		},
+		"encerramento": "Um dragãozinho ferido ergue a cabeça e solta uma faísca. Ele não foge de você: confia, mesmo ferido. Fagulha agora acompanha você. Halk abrirá o portão norte.",
+		"objetivos": [
+			{
+				"alvo": "clareira_pinhal",
+				"id": "clareira",
+				"qtd": 1,
+				"texto": "Encontrar a clareira no pinhal (trilha norte)",
+				"tipo": "visitar"
+			},
+			{
+				"alvo": "batedor",
+				"id": "batedores",
+				"qtd": 3,
+				"texto": "Derrotar os batedores imperiais",
+				"tipo": "derrotar"
+			},
+			{
+				"alvo": "estaca_ferro",
+				"id": "estaca",
+				"qtd": 3,
+				"texto": "Arrancar a estaca de Ferro Negro",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "fagulha",
+				"id": "fagulha",
+				"item": "carne",
+				"qtd": 1,
+				"texto": "Alimentar o dragão ferido com carne",
+				"tipo": "entregar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "Fagulha passa a acompanhar Torin; o portão norte abre"
+		},
+		"requer": "C1-M3",
+		"titulo": "Resgate nas Sombras do Pinhal"
+	},
+	"C2-M1": {
+		"auto_apos": "C1-M4",
+		"capitulo": 2,
+		"dialogos": {
+			"elda": [
+				"Rastro bom a gente segue com calma. Há dois conjuntos de pegadas saindo do acampamento: as de lobo levam à toca, as de bota levam a um beco sem saída.",
+				"Não mate por diversão, Torin. O bosque já perdeu bicho demais para o Ferro Negro. Traga quatro couros ou presas e quatro raízes do riacho.",
+				"E fique longe do urso da margem norte: ele não defende território. Está enlouquecido."
+			]
+		},
+		"encerramento": "Elda: \"Você lê rastro melhor que muito veterano. Fale com a Sava, na mina: ela cuida dos filhotes de dragão que o Império prendeu.\"",
+		"objetivos": [
+			{
+				"alvo": "toca_do_lobo",
+				"id": "pegadas",
+				"qtd": 1,
+				"texto": "Seguir as pegadas de lobo até a toca (não as botas)",
+				"tipo": "visitar"
+			},
+			{
+				"alvo": [
+					"couro",
+					"presa"
+				],
+				"id": "couros",
+				"qtd": 4,
+				"texto": "Coletar couros ou presas da caça",
+				"tipo": "coletar"
+			},
+			{
+				"alvo": "raiz",
+				"id": "raizes",
+				"qtd": 4,
+				"texto": "Colher raízes medicinais no Riacho da Névoa",
+				"tipo": "coletar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "Elda confia em você"
+		},
+		"requer": "C1-M4",
+		"titulo": "Caçada e Rastreamento"
+	},
+	"C2-M2": {
+		"auto_apos": "C2-M1",
+		"capitulo": 2,
+		"dialogos": {
+			"sava": [
+				"Eles não comem, não dormem: o Ferro Negro os deixa tontos. São filhotes, Torin. Perto do que os pais foram, são crianças.",
+				"Há três jaulas: na encosta, na triagem e no depósito. Cada guarda tem a chave. Tire a chave dele e abra. E fale baixo: eles aprenderam a ter medo de voz de homem."
+			]
+		},
+		"encerramento": "Sava: \"Olha eles voando! Procure o Borin, o mineiro fugido, perto do riacho. Ele sabe o que prende os dragões.\"",
+		"objetivos": [
+			{
+				"alvo": "chave",
+				"id": "chaves",
+				"qtd": 3,
+				"texto": "Tirar as chaves dos guardas da mina",
+				"tipo": "coletar"
+			},
+			{
+				"alvo": "jaula",
+				"id": "jaulas",
+				"qtd": 3,
+				"texto": "Libertar os Filhotes de Asa nas jaulas",
+				"tipo": "interagir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 2
+			},
+			"texto": "Os filhotes voltam ao céu"
+		},
+		"requer": "C2-M1",
+		"titulo": "Asas nas Gaiolas"
+	},
+	"C2-M3": {
+		"auto_apos": "C2-M2",
+		"capitulo": 2,
+		"dialogos": {
+			"borin": [
+				"Eu cavei sete meses naquele buraco. O obelisco no meio da mina é o que deixa os dragões loucos: ele os prende por correntes que ninguém vê.",
+				"Achei uma carta do Imperador Solon na mesa do capataz. Dizia que o medo é preferível ao caos. Passei a noite sem dormir, pensando em que tipo de gente escreve uma frase dessas.",
+				"Não adianta bater no corpo dele. Quebre as três âncoras ao redor e a pedra cai sozinha. Os guardas vão tentar impedir."
+			]
+		},
+		"encerramento": "O obelisco desaba. A névoa recua, os animais correm para longe e Fagulha estremece, sentindo as correntes do mundo afrouxarem. Mas o capataz da mina ouviu o estrondo.",
+		"objetivos": [
+			{
+				"alvo": "borin",
+				"id": "borin",
+				"qtd": 1,
+				"texto": "Ouvir o mineiro Borin, perto do riacho",
+				"tipo": "falar"
+			},
+			{
+				"alvo": "ancora",
+				"id": "ancoras",
+				"qtd": 3,
+				"texto": "Destruir as âncoras do obelisco",
+				"tipo": "destruir"
+			},
+			{
+				"alvo": "minerio_bruto",
+				"id": "minerio",
+				"qtd": 3,
+				"texto": "Coletar o Ferro Negro bruto que sobra",
+				"tipo": "coletar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 2
+			},
+			"texto": "A névoa do bosque recua"
+		},
+		"requer": "C2-M2",
+		"titulo": "Queda do Primeiro Obelisco"
+	},
+	"C2-M4": {
+		"auto_apos": "C2-M3",
+		"capitulo": 2,
+		"dialogos": {
+			"borin": [
+				"O Gorath não é louco: é obediente. Isso é pior. Ele tem filhos na vila do Império e vive apavorado de falhar com o Solon.",
+				"Mesmo assim, ele vai tentar esmagar você. Não confunda explicação com perdão."
+			]
+		},
+		"encerramento": "Gorath tomba, e entre os escombros ficam fragmentos do obelisco. A estrada leste para a Fortaleza de Ferrogris está livre.",
+		"objetivos": [
+			{
+				"alvo": "gorath",
+				"id": "gorath",
+				"qtd": 1,
+				"texto": "Derrotar o capataz Gorath na praça da mina",
+				"tipo": "derrotar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"couro": 2
+			},
+			"texto": "A estrada para Ferrogris se abre"
+		},
+		"requer": "C2-M3",
+		"titulo": "O Capataz da Mina"
+	},
+	"C3-M1": {
+		"auto_apos": "C2-M4",
+		"capitulo": 3,
+		"dialogos": {
+			"brenn": [
+				"Eu avisei que o Vane ia acabar assim. Ele não perdeu o juízo de uma vez: foi perdendo aos poucos, a cada vitória que o Ferro Negro lhe deu.",
+				"Traga o Ferro Negro bruto que você tirou do obelisco. Se eu bater direito, serve para reforçar sua espada e sua armadura. Bruto, ele ainda obedece às runas: eu preciso de fogo para tirar isso dele."
+			]
+		},
+		"encerramento": "Brenn: \"Pronto. Ferro Negro bem batido não serve ao Império, serve contra ele. Mas é só um escudo, Torin: a lâmina de verdade vem depois. A ponte quebrada tem vau a norte, e Ferrogris é por ali.\"",
+		"objetivos": [
+			{
+				"alvo": "confronto_visto",
+				"id": "confronto",
+				"qtd": 1,
+				"texto": "Chegar ao Acampamento da Ruptura e ouvir o Vane",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "brenn",
+				"id": "forja",
+				"item": "minerio_bruto",
+				"qtd": 3,
+				"texto": "Levar 3 Ferro Negro bruto à Brenn para o equipamento reforçado",
+				"tipo": "entregar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 2
+			},
+			"texto": "Equipamento reforçado: golpe +8 e vida máxima +20"
+		},
+		"requer": "C2-M4",
+		"titulo": "A Quebra do Juramento"
+	},
+	"C3-M2": {
+		"auto_apos": "C3-M1",
+		"capitulo": 3,
+		"encerramento": "As muralhas externas já não protegem o pátio. Os presos devem estar na prisão do lado oeste e nas jaulas do lado leste.",
+		"objetivos": [
+			{
+				"alvo": "guarda_ferrogris",
+				"id": "guardas",
+				"qtd": 4,
+				"texto": "Derrotar os guardas de Ferrogris",
+				"tipo": "derrotar"
+			},
+			{
+				"alvo": "cao_guerra",
+				"id": "caes",
+				"qtd": 2,
+				"texto": "Derrotar os cães de guerra do canil",
+				"tipo": "derrotar"
+			},
+			{
+				"alvo": "aco_imperial",
+				"id": "aco",
+				"qtd": 3,
+				"texto": "Pegar 3 Aços Imperiais no depósito",
+				"tipo": "coletar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "Brecha aberta nas muralhas"
+		},
+		"requer": "C3-M1",
+		"titulo": "Brecha nas Muralhas"
+	},
+	"C3-M3": {
+		"auto_apos": "C3-M2",
+		"capitulo": 3,
+		"encerramento": "Civis, soldados e um dragão jovem fogem pelo portão. Fagulha ruge baixo, reconhecendo um dos seus. Uma voz seca ordena das muralhas: o General Kaelor sai da sala de comando.",
+		"objetivos": [
+			{
+				"alvo": "chave",
+				"id": "chaves",
+				"qtd": 3,
+				"texto": "Tirar as chaves dos guardas da prisão, das jaulas e da sala de comando",
+				"tipo": "coletar"
+			},
+			{
+				"alvo": "setor_prisao",
+				"id": "setores",
+				"qtd": 3,
+				"texto": "Abrir os 3 setores: cela dos civis, cela dos soldados e jaula do dragão",
+				"tipo": "interagir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "Os cativos estão livres"
+		},
+		"requer": "C3-M2",
+		"titulo": "Libertação dos Cativos"
+	},
+	"C3-M4": {
+		"auto_apos": "C3-M3",
+		"capitulo": 3,
+		"encerramento": "Kaelor tomba sem gritar. O portão dos fundos da fortaleza se abre: o caminho segue para a Cratera de Ignis.",
+		"objetivos": [
+			{
+				"alvo": "kaelor",
+				"id": "kaelor",
+				"qtd": 1,
+				"texto": "Derrotar o General Kaelor no pátio central",
+				"tipo": "derrotar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"couro": 2
+			},
+			"texto": "O portão dos fundos se abre para a Cratera de Ignis"
+		},
+		"requer": "C3-M3",
+		"titulo": "O Comandante de Ferrogris"
+	},
+	"C4-M1": {
+		"auto_apos": "C3-M4",
+		"capitulo": 4,
+		"dialogos": {
+			"tarn": [
+				"Você veio pela ponte de basalto? Então já viu o que o Império construiu sobre o vulcão. Eu ajudei a levantar cada tijolo e me arrependo de cada um.",
+				"Três forjas negras alimentam as correntes de Ignis-Maw. Desligue as três, uma de cada vez, e as correntes enfraquecem."
+			]
+		},
+		"encerramento": "O calor aperta, mas o alojamento está de pé. Os trabalhadores sabem como as forjas negras mantêm Ignis-Maw acorrentado.",
+		"objetivos": [
+			{
+				"alvo": "minerio_vulcanico",
+				"id": "minerios",
+				"qtd": 4,
+				"texto": "Coletar 4 minérios vulcânicos (calor e fumaça no caminho)",
+				"tipo": "coletar"
+			},
+			{
+				"alvo": "alojamento_ignis",
+				"id": "alojamento",
+				"qtd": 1,
+				"texto": "Chegar ao alojamento dos trabalhadores",
+				"tipo": "visitar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 2
+			},
+			"texto": "Você atravessou a Cratera"
+		},
+		"requer": "C3-M4",
+		"titulo": "Travessia da Brasa"
+	},
+	"C4-M2": {
+		"auto_apos": "C4-M1",
+		"capitulo": 4,
+		"dialogos": {
+			"tarn": [
+				"Cada fornalha tem o seu truque: válvulas de vapor, canos de lava e runas que pedem ordem.",
+				"Quando as três apagarem, Ignis-Maw acorda de vez. Esteja pronto."
+			]
+		},
+		"encerramento": "As três forjas apagam e as correntes afrouxam. Algo enorme se mexe na caldeira ancestral, ao norte.",
+		"objetivos": [
+			{
+				"alvo": "fornalha_apagada",
+				"id": "fornalhas",
+				"qtd": 3,
+				"texto": "Desligar as 3 fornalhas (válvulas, canos, runas)",
+				"tipo": "interagir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "As forjas negras se apagaram"
+		},
+		"requer": "C4-M1",
+		"titulo": "Desativar as Forjas Negras"
+	},
+	"C4-M3": {
+		"auto_apos": "C4-M2",
+		"capitulo": 4,
+		"encerramento": "A última âncora cai. Ignis-Maw ruge, ergue-se e voa para longe, derrubando parte das forjas. Torin: \"Ele não era um monstro. Só tentava sobreviver à dor.\" Fagulha responde com um rugido baixo. Uma escama ancestral ficou na arena.",
+		"objetivos": [
+			{
+				"alvo": "ancora",
+				"id": "ancoras",
+				"qtd": 4,
+				"texto": "Quebrar as 4 âncoras do Ignis-Maw (cuidado com fogo, cauda e ondas de calor)",
+				"tipo": "destruir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "Ignis-Maw está livre"
+		},
+		"requer": "C4-M2",
+		"titulo": "O Colosso Acorrentado"
+	},
+	"C4-M4": {
+		"auto_apos": "C4-M3",
+		"capitulo": 4,
+		"dialogos": {
+			"brenn": [
+				"Trouxe tudo? Quatro minérios vulcânicos e a escama. Dá cá, vou acender a forja de campo.",
+				"O Ferro Negro bruto obedece às runas do obelisco: ainda carrega a marca do Império. Mas misturado à brasa vulcânica e à escama de um dragão livre, ele perde a obediência. Não é o metal que resiste, Torin. É a liga."
+			]
+		},
+		"encerramento": "Brenn: \"Ferro Negro, brasa do vulcão e escama de dragão livre. Essa liga não obedece mais a runa nenhuma. Essa lâmina não foi feita para o Império, Torin: foi feita para acabar com ele. Valdoria espera ao norte.\"",
+		"objetivos": [
+			{
+				"alvo": "brenn",
+				"id": "minerios",
+				"item": "minerio_vulcanico",
+				"qtd": 4,
+				"texto": "Entregar 4 minérios vulcânicos à Brenn",
+				"tipo": "entregar"
+			},
+			{
+				"alvo": "brenn",
+				"id": "escama",
+				"item": "escama_ancestral",
+				"qtd": 1,
+				"texto": "Entregar a escama ancestral à Brenn",
+				"tipo": "entregar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "Lâmina final: golpe +14"
+		},
+		"requer": "C4-M3",
+		"titulo": "A Lâmina Forjada no Fogo"
+	},
+	"C5-M1": {
+		"auto_apos": "C4-M4",
+		"capitulo": 5,
+		"dialogos": {
+			"suri": [
+				"Psiu. Chaves e mapas, só para quem sabe perguntar. O castelo tem pátio, salão do trono e um obelisco enorme atrás do trono.",
+				"Dizem que o Vane espera no pátio do duelo. E que ele já não é o mesmo: ri pouco, e quando ri, ninguém por perto ri junto."
+			]
+		},
+		"encerramento": "A elite imperial cai. Os moradores espiam das janelas: a escadaria do castelo está livre.",
+		"objetivos": [
+			{
+				"alvo": "mercado_valdoria",
+				"id": "mercado",
+				"qtd": 1,
+				"texto": "Atravessar o Distrito do Comerciante",
+				"tipo": "visitar"
+			},
+			{
+				"alvo": "suprimento",
+				"id": "suprimento",
+				"qtd": 1,
+				"texto": "Obter suprimentos (fazer uma troca com um mercador)",
+				"tipo": "interagir"
+			},
+			{
+				"alvo": "guarda_elite",
+				"id": "elite",
+				"qtd": 4,
+				"texto": "Derrotar 4 guardas de elite",
+				"tipo": "derrotar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "A escadaria do castelo está livre"
+		},
+		"requer": "C4-M4",
+		"titulo": "Portões e Ruas de Valdoria"
+	},
+	"C5-M2": {
+		"auto_apos": "C5-M1",
+		"capitulo": 5,
+		"encerramento": "Vane cai de joelhos, o Ferro Negro apagando em suas mãos. O portão do salão do trono se abre.",
+		"objetivos": [
+			{
+				"alvo": "vane_duelo",
+				"id": "vane",
+				"qtd": 1,
+				"texto": "Derrotar o Vane no pátio do duelo",
+				"tipo": "derrotar"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"carne": 2
+			},
+			"texto": "O portão do salão do trono se abre"
+		},
+		"requer": "C5-M1",
+		"titulo": "O Duelo de Vane"
+	},
+	"C5-M3": {
+		"auto_apos": "C5-M2",
+		"capitulo": 5,
+		"encerramento": "Os quatro focos caem e a luz negra do Grande Obelisco se apaga. No trono, o Imperador Solon se levanta.",
+		"objetivos": [
+			{
+				"alvo": "ancora",
+				"id": "focos",
+				"qtd": 4,
+				"texto": "Desativar os 4 focos de energia do salão",
+				"tipo": "destruir"
+			}
+		],
+		"recompensa": {
+			"itens": {
+				"maca": 3
+			},
+			"texto": "O obelisco se apagou"
+		},
+		"requer": "C5-M2",
+		"titulo": "Quebrar o Grande Obelisco"
+	},
+	"C5-M4": {
+		"auto_apos": "C5-M3",
+		"capitulo": 5,
+		"encerramento": "O Imperador Solon cai. O Império de Drakkar acabou.",
+		"objetivos": [
+			{
+				"alvo": "solon",
+				"id": "solon",
+				"qtd": 1,
+				"texto": "Derrotar o Imperador Solon (com a ajuda do Fagulha)",
+				"tipo": "derrotar"
+			}
+		],
+		"recompensa": {
+			"itens": {},
+			"texto": "O Império caiu"
+		},
+		"requer": "C5-M3",
+		"titulo": "A Queda do Imperador Solon"
+	}
+}

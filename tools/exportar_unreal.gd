@@ -154,13 +154,23 @@ func _vegetacao(m: Mundo) -> int:
 		var mm := (mmi as MultiMeshInstance3D).multimesh
 		if mm == null or mm.mesh == null:
 			continue
-		var tipo: String = mm.mesh.resource_name if mm.mesh.resource_name != "" else "malha_%d" % mm.mesh.get_instance_id()
-		nomes[tipo] = true
+		var tipo: String = mm.mesh.resource_name
+		if tipo == "":   # nó sem nome (@MultiMeshInstance3D@123) usa o nome do pai; blocos de capim (capim_0_1) viram um tipo só
+			var no := mmi as Node
+			while String(no.name).begins_with("@") and no.get_parent():
+				no = no.get_parent()
+			tipo = String(no.name).validate_filename().to_snake_case().rstrip("_0123456789")
+			if mm.mesh.get_surface_count() > 0:
+				tipo += "_%d" % mm.mesh.get_faces().size() if String(mmi.name).begins_with("@") else ""
+		if not nomes.has(tipo):
+			nomes[tipo] = mm.mesh   # plantações (trigo, milho, repolho...) também viram .glb em modelos_gerados/
 		var base := (mmi as Node3D).global_transform
 		for i in mm.instance_count:
 			var t := base * mm.get_instance_transform(i)
 			lista.append([tipo, snappedf(t.origin.x, 0.01), snappedf(t.origin.y, 0.01), snappedf(t.origin.z, 0.01), snappedf(rad_to_deg(t.basis.get_euler().y), 0.1), snappedf(t.basis.get_scale().y, 0.01)])
-	_json("mundo/vegetacao.json", {"colunas": ["tipo", "x", "y", "z", "giro_y_graus", "escala"], "tipos": nomes.keys(), "itens": lista})
+	_json("mundo/vegetacao.json", {"colunas": ["tipo", "x", "y", "z", "giro_y_graus", "escala"], "tipos": nomes.keys(), "itens": lista}, false)
+	for tipo in nomes:
+		_gravar_glb(tipo, nomes[tipo])
 	return lista.size()
 
 
@@ -202,19 +212,23 @@ func _modelos_gerados() -> void:
 	var malhas := {"pinheiro": FabricaNatureza.pinheiro(), "folhosa": FabricaNatureza.folhosa(), "morta": FabricaNatureza.morta(), "toras": FabricaNatureza.toras(),
 		"arbusto": FabricaNatureza.arbusto(2.0), "pedra": FabricaNatureza.pedra(5.0), "cogumelo": FabricaNatureza.cogumelo()}
 	for nome in malhas:
-		var raiz := Node3D.new()
-		raiz.name = nome
-		var mi := MeshInstance3D.new()
-		mi.name = nome
-		mi.mesh = malhas[nome]
-		if mi.mesh.get_surface_count() > 0 and mi.mesh.surface_get_material(0) == null:
-			mi.material_override = FabricaNatureza.material()
-		raiz.add_child(mi)
-		var doc := GLTFDocument.new()
-		var estado := GLTFState.new()
-		if doc.append_from_scene(raiz, estado) == OK:
-			doc.write_to_filesystem(estado, ProjectSettings.globalize_path(SAIDA + "modelos_gerados/%s.glb" % nome))
-		raiz.free()
+		_gravar_glb(nome, malhas[nome])
+
+
+func _gravar_glb(nome: String, malha: Mesh) -> void:
+	var raiz := Node3D.new()
+	raiz.name = nome
+	var mi := MeshInstance3D.new()
+	mi.name = nome
+	mi.mesh = malha
+	if malha.get_surface_count() > 0 and malha.surface_get_material(0) == null:
+		mi.material_override = FabricaNatureza.material()
+	raiz.add_child(mi)
+	var doc := GLTFDocument.new()
+	var estado := GLTFState.new()
+	if doc.append_from_scene(raiz, estado) == OK:
+		doc.write_to_filesystem(estado, ProjectSettings.globalize_path(SAIDA + "modelos_gerados/%s.glb" % nome))
+	raiz.free()
 
 
 func _leia_me(relevo: Dictionary, n_obj: int, n_veg: int, n_seres: int) -> void:
@@ -258,8 +272,8 @@ Tudo aqui sai do jogo do Godot como ele está. O código (GDScript) não vai: os
 
 # ---------------------------------------------------------------- ajudas
 
-func _json(caminho: String, dados: Variant) -> void:
-	FileAccess.open(SAIDA + caminho, FileAccess.WRITE).store_string(JSON.stringify(dados, "\t"))
+func _json(caminho: String, dados: Variant, legivel := true) -> void:
+	FileAccess.open(SAIDA + caminho, FileAccess.WRITE).store_string(JSON.stringify(dados, "\t" if legivel else ""))
 
 
 func _v2(v: Vector2) -> Array:
