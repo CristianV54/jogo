@@ -308,3 +308,18 @@ Estão em `docs/auditoria/fotos_2026-11-29/`. Foram tiradas com o renderizador d
 - `jogo_inicio.jpg`: o início do jogo no Refúgio.
 - `folha_regioes.jpg`: a entrada de cada região, da esquerda para a direita e de cima para baixo: Ruptura, Bosque, Castelo, Cratera, Ferrogris, Pomar, Refúgio e Valdoria.
 - `folha_aereo_mapa.jpg`: as vistas aéreas pelo Drone (Bosque e Valdoria saem cobertos de neblina) e o mapa M, que mostra o corredor.
+
+## 7. Atualização no mesmo dia: o destino é a Unreal
+
+O Cristian confirmou: depois daqui, o jogo vai para a **Unreal Engine** e será terminado lá. O código (GDScript) **não vai junto**: será refeito em Blueprint ou C++. Daqui vai o jogo **decidido, testado e exportável**: modelos, animações, mapa, dados das missões, números do combate e o documento de cada sistema.
+
+Mudanças no plano:
+- **Menus continuam no plano**, simples e funcionando: menu principal, pausa, opções, salvar/carregar e tela de morte. Servem para jogar e testar aqui e viram o desenho das telas que serão refeitas na Unreal. Só não vale gastar tempo com arte final de interface no Godot.
+- **Sai do plano:** desempenho específico do Godot, reorganização interna do código só por limpeza, e a "sensação" fina do combate (pausa de impacto, tremor). No combate vale decidir os golpes, o combo, os padrões dos chefes e registrar os números.
+- **Fase nova, "Pacote para a Unreal":**
+  - relevo em PNG de 16 bits;
+  - tabelas de posição de casas, árvores, povoados, NPCs, bichos, estradas e rios;
+  - missões, diálogos e itens em tabela;
+  - modelos conferidos e com licença;
+  - um documento de cada sistema.
+- **Mapa:** a proposta está em `docs/mapa/PROPOSTA-MAPA-ABERTO.md` e espera aprovação.
