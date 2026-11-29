@@ -36,4 +36,4 @@ func _r() -> void:
 				break
 	_m("o Solon aparece em cartazes de 6 regiões antes do Castelo", solon_no_mundo == 6, str(solon_no_mundo))
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

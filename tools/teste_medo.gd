@@ -78,4 +78,4 @@ func _rodar() -> void:
 			camas_presas += 1
 	_marcar("passado o susto de dia, nenhuma cama fica reservada", camas_presas == 0, "%d camas presas" % camas_presas)
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

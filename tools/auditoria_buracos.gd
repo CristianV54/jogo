@@ -63,4 +63,4 @@ func _rodar() -> void:
 		if h.is_empty():
 			saidas += 1
 	print("AUDITORIA_BURACOS_PROBLEMAS ", total + saidas)
-	quit(0)
+	quit(0 if total + saidas == 0 else 1)

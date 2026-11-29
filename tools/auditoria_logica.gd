@@ -218,4 +218,4 @@ func _rodar() -> void:
 			if MundoDados.retangulo(id, 4.0).intersects(Rect2(cp - Vector2(raio, raio) * 0.8, Vector2(raio, raio) * 1.6)):
 				_ruim("povoado na região", "%s invade %s" % [pid, id])
 	print("AUDITORIA_LOGICA_PROBLEMAS ", problemas)
-	quit(0)
+	quit(0 if problemas == 0 else 1)

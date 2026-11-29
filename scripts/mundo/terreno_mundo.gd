@@ -198,7 +198,7 @@ func _malha() -> ArrayMesh:
 			var dz := (alturas[i * lz + j1] - alturas[i * lz + j0]) / ((j1 - j0) * passo)
 			var normal := Vector3(-dx, 1.0, -dz).normalized()
 			var k := i * lz + j
-			vertices[k] = Vector3(x, alturas[k] - (0.2 if _dentro_de_area(Vector2(x, z)) else 0.0), z)   # a parte da célula que cai dentro da área fica logo abaixo do chão dela
+			vertices[k] = Vector3(x, alturas[k] - (0.2 if _dentro_de_area(Vector2(x, z), -0.05) else 0.0), z)   # a parte da célula que cai dentro da área fica logo abaixo do chão dela; o vértice EM CIMA da borda não desce (descer abria um degrau de 0,2 m que travava o jogador em x=-160)
 			normais[k] = normal
 			cores[k] = _cor_vertice(x, z, normal).srgb_to_linear()
 	var indices := PackedInt32Array()

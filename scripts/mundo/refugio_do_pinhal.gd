@@ -337,7 +337,7 @@ func _npc(nome_npc: String, papel: String, cena: String, pos: Vector3, anim: Str
 
 
 ## Onde cada um trabalha: bigorna do Brenn (ao lado da forja), cepo do Dorn (perto da lenha), caldeirão da Tessa (perto da fogueira).
-const BIGORNA := Vector3(-22.5, 0.0, -1.5)
+const BIGORNA := Vector3(-21.0, 0.0, -1.5)   # fora da parede leste da forja (a pegada da forja vai até x=-22,35)
 const CEPO := Vector3(23.6, 0.0, -24.2)
 const CALDEIRAO := Vector3(2.6, 0.0, 2.2)
 
@@ -499,9 +499,6 @@ func _saidas() -> void:
 	_novo_spawn("DoBosque", Vector3(0, 0, -43), Vector3(0, 0, 0))
 	_novo_spawn("DaFronteira", Vector3(43, 0, 0), Vector3(0, 0, 0))
 	_novo_spawn("DoPomar", Vector3(-43, 0, 0), Vector3(0, 0, 0))
-	_portal(Vector3(-150, terreno.altura_em(-150, 0), 0), "pomar_alto", "Entrada").rotation.y = deg_to_rad(90.0)
-	_portal(Vector3(0, terreno.altura_em(0, -150), -150), "bosque_velado", "Entrada")
-	_portal(Vector3(150, terreno.altura_em(150, -1), -1), "acampamento_ruptura", "Entrada").rotation.y = deg_to_rad(90.0)
 
 
 ## Onde a Fagulha ferida fica deitada até o resgate (C1-M4).

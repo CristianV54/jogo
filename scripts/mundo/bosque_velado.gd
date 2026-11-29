@@ -49,7 +49,6 @@ func _ready() -> void:
 	VegetacaoRasteira.decorar_zonas(self, terreno, _rng, [[ACAMPAMENTO, 22.0, 1.0], [VALE, 48.0, 1.6], [ENCOSTA, 28.0, 0.8], [Vector2(0.0, 125.0), 24.0, 1.0]], [[ACAMPAMENTO, 3.0], [Vector2(0.0, VALE.y), 7.0]])
 	_novo_spawn("Entrada", Vector3(0, altura_em(0, 135), 135), Vector3(0, 0, 100))
 	_novo_spawn("Principal", Vector3(0, altura_em(0, 135), 135), Vector3(0, 0, 100))
-	_portal(Vector3(0, altura_em(0, 152), 152), "refugio_do_pinhal", "DoBosque", 16.0)
 	var m := GerenciadorMissoes.instancia
 	if m:
 		m.missao_concluida.connect(_ao_missao_concluida)

@@ -28,6 +28,10 @@ func _r() -> void:
 			vaca = a
 	for n in area.npcs:
 		n.visible = false   # só a vaca é vítima possível neste trecho do teste
+	for g in ["npcs", "animais"]:   # gente e bicho do mundo todo (povoados vizinhos, outros bichos do curral) também saem
+		for o in jogo.get_tree().get_nodes_in_group(g):
+			if o != vaca and o is Node3D:
+				(o as Node3D).visible = false
 	var vida0 := vaca.vida
 	var lobo := (load("res://scenes/inimigos/lobo.tscn") as PackedScene).instantiate() as Inimigo
 	jogo.mundo.add_child(lobo)
@@ -38,10 +42,10 @@ func _r() -> void:
 			break
 	_m("o lobo ataca a vaca (ela perde vida ou morre)", vaca.vida < vida0 or vaca.morto, "vida %d -> %d, morta=%s" % [vida0, vaca.vida, str(vaca.morto)])
 	lobo.queue_free()
-	for n in area.npcs:
-		n.visible = true
-	for a in area.find_children("*", "AnimalVila", false, false):
-		(a as Node3D).visible = false   # agora só o Oren pode ser vítima
+	for n in jogo.get_tree().get_nodes_in_group("npcs"):
+		(n as Node3D).visible = (n as Npc).nome == "Oren" if n is Npc else false   # agora só o Oren pode ser vítima
+	for a in jogo.get_tree().get_nodes_in_group("animais"):
+		(a as Node3D).visible = false
 	await create_timer(0.3).timeout
 	# --- NPC
 	var npc: Npc = null
@@ -70,4 +74,4 @@ func _r() -> void:
 			break
 	_m("sem o lobo o NPC volta ao trabalho", not npc._dentro_de_casa and not npc._recolhido and not npc._medo and npc.visible)
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

@@ -57,7 +57,6 @@ func _ready() -> void:
 	_gente()
 	_novo_spawn("Entrada", Vector3(0, 0, 138), Vector3(0, 0, 100))
 	_novo_spawn("Principal", Vector3(0, 0, 138), Vector3(0, 0, 100))
-	_portal(Vector3(0, 0, 146), "valdoria", "DoCastelo", 16.0)
 	var m := GerenciadorMissoes.instancia
 	if m:
 		m.missao_concluida.connect(_ao_missao_concluida)

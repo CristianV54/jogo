@@ -118,7 +118,7 @@ func _rodar() -> void:
 	for id in m.regioes:
 		problemas += await _auditar_regiao(id, m)
 	print("AUDITORIA_CONTINUA_PROBLEMAS ", problemas)
-	quit(0)
+	quit(0 if problemas == 0 else 1)
 
 
 func _bloqueia(centro: Vector3, b: Barreira) -> bool:

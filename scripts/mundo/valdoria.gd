@@ -41,8 +41,6 @@ func _ready() -> void:
 	_novo_spawn("Entrada", Vector3(0, altura_em(0, 138), 138), Vector3(0, 0, 100))
 	_novo_spawn("Principal", Vector3(0, altura_em(0, 138), 138), Vector3(0, 0, 100))
 	_novo_spawn("DoCastelo", Vector3(0, TOPO_Y + 0.6, -122.0), Vector3(0, TOPO_Y, 0))
-	_portal(Vector3(0, altura_em(0, 146), 146), "cratera_ignis", "DeValdoria", 16.0)
-	_portal(Vector3(0, TOPO_Y, -130.0), "castelo_imperial", "Entrada", 14.0)
 
 
 func _ambiente() -> void:

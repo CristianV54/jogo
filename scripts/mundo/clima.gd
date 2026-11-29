@@ -217,10 +217,6 @@ func hora_texto() -> String:
 	return "%02d:%02d" % [int(hora), int((hora - int(hora)) * 60.0)]
 
 
-func eh_noite() -> bool:
-	return sol_dir().y < 0.0
-
-
 ## Hora de recolher: das 19h30 às 5h30 (e quando chove forte) o povo vai para casa.
 func hora_de_dormir() -> bool:
 	return hora >= 19.5 or hora < 5.5

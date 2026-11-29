@@ -32,8 +32,6 @@ func _ready() -> void:
 	_novo_spawn("Entrada", Vector3(0, altura_em(0, 122), 122), Vector3(0, 0, 90))
 	_novo_spawn("Principal", Vector3(0, altura_em(0, 122), 122), Vector3(0, 0, 90))
 	_novo_spawn("DaFortaleza", Vector3(24, altura_em(24, -104), -104), Vector3(24, 0, -60))
-	_portal(Vector3(0, altura_em(0, 126), 126), "refugio_do_pinhal", "DaFronteira", 16.0)
-	_portal(Vector3(24, altura_em(24, -120), -120), "fronteira_ferrogris", "Entrada", 12.0)
 	_gente()
 
 

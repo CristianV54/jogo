@@ -63,4 +63,4 @@ func _rodar() -> void:
 				print("VIOLACAO casa: ", a.name, " em ", a.global_position)
 	print("AMOSTRAS ", amostras, " | VIOLACOES ", violacoes)
 	print("RESULTADO_ANIMAIS ", "OK" if violacoes == 0 and amostras > 0 else "FALHOU")
-	quit(0)
+	quit(0 if violacoes == 0 and amostras > 0 else 1)

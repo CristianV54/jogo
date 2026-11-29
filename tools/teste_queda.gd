@@ -25,4 +25,4 @@ func _rodar() -> void:
 			break
 	print("  ", "PASSOU " if voltou else "FALHOU ", "caiu do mundo e voltou ao último chão firme  [", jogo.jogador.global_position, "]")
 	print("RESULTADO ", "TUDO PASSOU" if voltou else "HA 1 FALHAS")
-	quit(0)
+	quit(0 if voltou else 1)

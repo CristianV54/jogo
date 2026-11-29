@@ -198,9 +198,9 @@ func _ao_derrotar_chefe(id: String) -> void:
 		"gorath":
 			dica = "\nO Acampamento da Ruptura, a leste do Refúgio, está liberado."
 		"kaelor":
-			dica = "\nO portal para a Cratera de Ignis se abriu."
+			dica = "\nA Estrada Queimada para a Cratera de Ignis está livre."
 		"ignis_maw":
-			dica = "\nO portal para Valdoria se abriu."
+			dica = "\nA Estrada Imperial para Valdoria está livre."
 	if id == "ignis_maw":
 		hud.mensagem("Ignis-Maw está livre!\nAs correntes caíram. Pegue a escama e leve à Brenn.", 4.5)
 	else:

@@ -119,7 +119,7 @@ func _rodar() -> void:
 		fino += "%.1f " % (h.position.y if not h.is_empty() else -99.0)
 	print("PERFIL_FINO z -1982 a -1990: ", fino)
 	print("AUDITORIA_CERCOS_PROBLEMAS ", problemas)
-	quit(0)
+	quit(0 if problemas == 0 else 1)
 
 
 func _regrade(espaco: PhysicsDirectSpaceState3D, gy: PackedFloat32Array, nx: int, nz: int, lim: Rect2) -> PackedByteArray:

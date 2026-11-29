@@ -44,8 +44,6 @@ func _ready() -> void:
 	_novo_spawn("Entrada", Vector3(0, altura_em(0, 128), 128), Vector3(0, 0, 90))
 	_novo_spawn("Principal", Vector3(0, altura_em(0, 128), 128), Vector3(0, 0, 90))
 	_novo_spawn("DaCratera", Vector3(0, altura_em(0, NORTE_Z - 6.0), NORTE_Z - 6.0), Vector3(0, 0, 0))
-	_portal(Vector3(0, altura_em(0, 136), 136), "acampamento_ruptura", "DaFortaleza", 16.0)
-	_portal(Vector3(0, altura_em(0, NORTE_Z - 14.0), NORTE_Z - 14.0), "cratera_ignis", "Entrada", 10.0)
 	var m := GerenciadorMissoes.instancia
 	if m:
 		m.missao_concluida.connect(_ao_missao_concluida)

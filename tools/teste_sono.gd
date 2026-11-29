@@ -114,4 +114,4 @@ func _rodar() -> void:
 				print("    [de pé à noite, Valdoria] ", npc.nome, " ", npc.papel)
 	_marcar("Valdoria: de noite quem pernoita está deitado", cid > 0 and cid_de_pe == 0, "%d de %d de pé" % [cid_de_pe, cid])
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

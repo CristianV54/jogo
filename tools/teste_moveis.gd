@@ -53,4 +53,4 @@ func _rodar() -> void:
 	print("  ", "PASSOU" if mesa else "FALHOU", " mesa barrou o jogador")
 	ok = ok and mesa
 	print("RESULTADO_MOVEIS ", "OK" if ok else "FALHOU")
-	quit(0)
+	quit(0 if ok else 1)

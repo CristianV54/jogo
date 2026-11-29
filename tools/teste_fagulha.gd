@@ -92,4 +92,4 @@ func _r() -> void:
 	await create_timer(2.5).timeout
 	_m("fase 3: cospe fogo (dano 16) e o fogo aparece", v3 - l3.vida >= 16 and m.find_children("*", "Fogo", true, false).size() > 0, "dano %d" % (v3 - l3.vida))
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

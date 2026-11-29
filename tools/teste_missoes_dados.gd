@@ -142,4 +142,4 @@ func _r() -> void:
 	_m("barreira ruptura só abre com o Gorath derrotado", not ant and bool(cond["ruptura"].call()))
 	jogo.derrotados.clear()
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

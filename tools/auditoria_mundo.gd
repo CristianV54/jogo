@@ -1,7 +1,7 @@
 extends SceneTree
 # Auditoria do mundo, sem janela: para cada área confere
 #   1) casas: todas têm telhado?  2) alcance: de cada spawn dá para ANDAR (cápsula do jogador, grade de 1 m) até
-#   cada portal, NPC, objeto interativo e o centro de cada casa (porta funciona)?
+#   cada NPC, objeto interativo e o centro de cada casa (porta funciona)?
 #   godot --headless --path . --script res://tools/auditoria_mundo.gd [-- id_da_area]
 const AREAS := ["refugio_do_pinhal", "pomar_alto", "bosque_velado", "acampamento_ruptura", "fronteira_ferrogris", "cratera_ignis", "valdoria", "castelo_imperial"]
 const PASSO := 1.0
@@ -22,7 +22,7 @@ func _rodar() -> void:
 			continue
 		total += await _auditar(id)
 	print("AUDITORIA_TOTAL_PROBLEMAS ", total)
-	quit(0)
+	quit(0 if total == 0 else 1)
 
 
 func _tem_telhado(casa: Node3D) -> bool:
@@ -117,8 +117,6 @@ func _auditar(id: String) -> int:
 		var xp: float = c.get_meta("x_porta")
 		var mz := float(c.get_meta("linhas"))   # meia profundidade = linhas (módulo 2 m, dividido por 2)
 		alvos.append(["entrada da casa " + String(c.name), c.to_global(Vector3(xp, 0.0, mz - 1.4))])
-	for p in area.find_children("*", "Portal", true, false):
-		alvos.append(["portal " + String((p as Portal).destino), (p as Node3D).global_position])
 	for p in area.find_children("*", "Npc", true, false):
 		alvos.append(["npc " + String((p as Npc).nome), (p as Node3D).global_position])
 	for p in get_nodes_in_group("interagiveis"):

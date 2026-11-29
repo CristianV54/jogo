@@ -69,4 +69,4 @@ func _r() -> void:
 			if amb[0] == "campo aberto" or amb[0] == "mata fechada":
 				_m("fase %d, %s: fica perto do Torin" % [fase, amb[0]], longe_max < 16.0, "%.1f m no máximo" % longe_max)
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

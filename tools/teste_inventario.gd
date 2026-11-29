@@ -34,6 +34,8 @@ func tecla(k: Key) -> void:
 
 
 func foto(nome: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return   # sem janela não existe imagem da tela
 	for i in 4:
 		await process_frame
 	root.get_viewport().get_texture().get_image().save_png("tools/capturas/inv_" + nome + ".png")
@@ -119,4 +121,4 @@ func _rodar() -> void:
 		if not checks[k]:
 			falhas += 1
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

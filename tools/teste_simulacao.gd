@@ -106,4 +106,4 @@ func _r() -> void:
 	await physics_frame
 	_m("parede entre o lobo e o alvo bloqueia o golpe", not l2._acerta_o_alvo())
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

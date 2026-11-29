@@ -51,4 +51,4 @@ func _rodar() -> void:
 			falhas += 1
 	Engine.time_scale = 1.0
 	print("RESULTADO ", "TUDO PASSOU" if falhas == 0 else "HA %d FALHAS" % falhas)
-	quit(0)
+	quit(0 if falhas == 0 else 1)

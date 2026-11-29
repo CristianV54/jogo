@@ -246,7 +246,6 @@ func _figurante(nome_n: String, papel: String, cena: String, pos: Vector3, falas
 func _saidas() -> void:
 	_novo_spawn("Principal", Vector3(0, altura_em(0, 62), 62), Vector3(0, 0, 0))
 	_novo_spawn("Entrada", Vector3(0, altura_em(0, 98), 98), Vector3(0, 0, 0))
-	_portal(Vector3(0, altura_em(0, 105), 105), "refugio_do_pinhal", "DoPomar", 14.0)
 
 
 ## Rastros de botas imperiais aparecem junto à cerca quando a colheita passa da metade (evento da C1-M2).
