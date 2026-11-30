@@ -100,14 +100,15 @@ func _rodar() -> void:
 					acordados += 1
 					print("    [de pé à noite] ", npc.nome, " ", npc.global_position)
 		_marcar("%s: de noite todos deitados ao chegar" % alvo[0], perto > 0 and acordados == 0, "%d de %d de pé" % [acordados, perto])
-	jogo.jogador.global_position = Vector3(584, 10, -1880 + 40)
+	var valdoria := MundoDados.centro("valdoria")
+	jogo.jogador.global_position = Vector3(valdoria.x, 10, valdoria.y + 40)
 	jogo.mundo.atualizar_atividade()
 	await create_timer(1.5).timeout
 	var cid := 0
 	var cid_de_pe := 0
 	for n in get_nodes_in_group("npcs"):
 		var npc := n as Npc
-		if npc and npc.pernoita and not npc.segue_jogador and Vector2(npc.global_position.x, npc.global_position.z).distance_to(Vector2(584, -1880)) < 150.0:
+		if npc and npc.pernoita and not npc.segue_jogador and Vector2(npc.global_position.x, npc.global_position.z).distance_to(valdoria) < 150.0:
 			cid += 1
 			if not npc._deitado:
 				cid_de_pe += 1

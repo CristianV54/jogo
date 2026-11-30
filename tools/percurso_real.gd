@@ -259,9 +259,9 @@ func _r() -> void:
 		["Bosque -> volta ao Refúgio", Vector2(0, -160)], ["Refúgio (centro) 2", Vector2(20, 5)],
 		["Refúgio -> Campos Altos", Vector2(160, 0)], ["Campos Altos (meio)", Vector2(420, -40)], ["Ruptura (entrada)", Vector2(560, -195)], ["Acampamento da Ruptura (centro)", Vector2(560, -330)],
 		["Ruptura -> Caminho da Ruptura", Vector2(584, -465)], ["Ferrogris (entrada)", Vector2(584, -685)], ["Fortaleza de Ferrogris (centro)", Vector2(584, -840)],
-		["Ferrogris -> Estrada Queimada", Vector2(584, -995)], ["Cratera (entrada)", Vector2(584, -1205)], ["Cratera de Ignis (centro)", Vector2(584, -1360)],
-		["Cratera -> Estrada Imperial", Vector2(584, -1515)], ["Valdoria (entrada)", Vector2(584, -1725)], ["Valdoria (centro)", Vector2(584, -1880)],
-		["Valdoria -> Castelo Imperial (centro)", Vector2(584, -2300)],
+		["Ferrogris -> Estrada Queimada", Vector2(584, -995)], ["Estrada Queimada (curva)", Vector2(625, -1110)], ["Cratera (entrada)", Vector2(680, -1205)], ["Cratera de Ignis (centro)", Vector2(680, -1360)],
+		["Cratera -> Estrada Imperial", Vector2(680, -1515)], ["Estrada Imperial (curva)", Vector2(565, -1650)], ["Valdoria (entrada)", Vector2(500, -1725)], ["Valdoria (centro)", Vector2(500, -1880)],
+		["Valdoria -> Castelo Imperial (centro)", Vector2(500, -2300)],
 	]
 	var inicio_idx := 0
 	if OS.get_cmdline_user_args().has("retomar") and FileAccess.file_exists(CHECK):

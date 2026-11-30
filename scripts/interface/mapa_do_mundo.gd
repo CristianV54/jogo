@@ -204,7 +204,7 @@ func _atualizar_neblina() -> void:
 		_neblina_img = Image.create(gw, gh, false, Image.FORMAT_RGBA8)
 	for gz in gh:
 		for gx in gw:   # onde não andou, o mapa é papel em branco
-			_neblina_img.set_pixel(gx, gz, Color(PAPEL.r, PAPEL.g, PAPEL.b, 0.0 if _explorado[gz * gw + gx] == 1 else 0.93))
+			_neblina_img.set_pixel(gx, gz, Color(PAPEL.r, PAPEL.g, PAPEL.b, 0.0 if _explorado[gz * gw + gx] == 1 else 1.0))
 	if _neblina == null:
 		_neblina = ImageTexture.create_from_image(_neblina_img)
 	else:

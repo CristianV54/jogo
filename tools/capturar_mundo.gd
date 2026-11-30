@@ -52,7 +52,7 @@ func _rodar() -> void:
 	cam.fov = 60
 	root.add_child(cam)
 	cam.current = true
-	for v in [["aerea_sul", Vector3(150, 700, 600), Vector3(300, 0, -500)], ["aerea_norte", Vector3(900, 900, -400), Vector3(584, 0, -1500)]]:
+	for v in [["aerea_sul", Vector3(150, 700, 600), Vector3(300, 0, -500)], ["aerea_norte", Vector3(900, 900, -400), Vector3(590, 0, -1500)]]:
 		cam.global_position = v[1]
 		cam.look_at(v[2])
 		await _foto(v[0], 3.0)

@@ -10,9 +10,9 @@ const REGIOES := {
 	"bosque_velado": {"cena": "res://scenes/areas/bosque_velado.tscn", "centro": Vector2(0, -550), "meia": 160.0, "nome": "Bosque Velado"},
 	"acampamento_ruptura": {"cena": "res://scenes/areas/acampamento_ruptura.tscn", "centro": Vector2(560, -330), "meia": 130.0, "nome": "Acampamento da Ruptura"},
 	"fronteira_ferrogris": {"cena": "res://scenes/areas/fronteira_ferrogris.tscn", "centro": Vector2(584, -840), "meia": 150.0, "nome": "Fortaleza de Ferrogris"},
-	"cratera_ignis": {"cena": "res://scenes/areas/cratera_ignis.tscn", "centro": Vector2(584, -1360), "meia": 150.0, "nome": "Cratera de Ignis"},
-	"valdoria": {"cena": "res://scenes/areas/valdoria.tscn", "centro": Vector2(584, -1880), "meia": 150.0, "nome": "Valdoria"},
-	"castelo_imperial": {"cena": "res://scenes/areas/castelo_imperial.tscn", "centro": Vector2(584, -2300), "meia": 150.0, "nome": "Castelo Imperial"},
+	"cratera_ignis": {"cena": "res://scenes/areas/cratera_ignis.tscn", "centro": Vector2(680, -1360), "meia": 150.0, "nome": "Cratera de Ignis"},
+	"valdoria": {"cena": "res://scenes/areas/valdoria.tscn", "centro": Vector2(500, -1880), "meia": 150.0, "nome": "Valdoria"},
+	"castelo_imperial": {"cena": "res://scenes/areas/castelo_imperial.tscn", "centro": Vector2(500, -2300), "meia": 150.0, "nome": "Castelo Imperial"},
 }
 
 ## Limites do chão do mundo.
@@ -30,9 +30,9 @@ const ESTRADAS := [
 	{"id": "ruptura", "nome": "Caminho da Ruptura", "a": "acampamento_ruptura", "b": "fronteira_ferrogris", "meia": 20.0,
 		"pontos": [Vector2(584, -465), Vector2(592, -520), Vector2(578, -600), Vector2(584, -685)]},
 	{"id": "ferrogris", "nome": "Estrada Queimada", "a": "fronteira_ferrogris", "b": "cratera_ignis", "meia": 20.0,
-		"pontos": [Vector2(584, -995), Vector2(570, -1060), Vector2(598, -1130), Vector2(584, -1205)]},
+		"pontos": [Vector2(584, -995), Vector2(588, -1050), Vector2(625, -1110), Vector2(672, -1160), Vector2(680, -1205)]},
 	{"id": "imperial", "nome": "Estrada Imperial", "a": "cratera_ignis", "b": "valdoria", "meia": 24.0,
-		"pontos": [Vector2(584, -1515), Vector2(600, -1590), Vector2(570, -1660), Vector2(584, -1725)]},
+		"pontos": [Vector2(680, -1515), Vector2(678, -1570), Vector2(640, -1622), Vector2(565, -1650), Vector2(510, -1674), Vector2(500, -1700), Vector2(500, -1725)]},
 	# rede de estradas do oeste (29/11/2026): liga os povoados entre si, com mais de um caminho para cada lugar
 	{"id": "beira_rio", "nome": "Estrada da Beira-Rio", "a": "", "b": "", "meia": 14.0,
 		"pontos": [Vector2(-250, 15), Vector2(-246, 70), Vector2(-243, 95), Vector2(-238, 135), Vector2(-205, 165), Vector2(-150, 182), Vector2(-60, 200), Vector2(60, 205), Vector2(150, 182), Vector2(192, 158), Vector2(228, 126), Vector2(262, 90), Vector2(300, 12)]},   # reta onde cruza o rio (a ponte é reta)
@@ -102,7 +102,7 @@ const CRISTAS := [
 	{"id": "ruptura", "de": Vector2(330, -640), "para": Vector2(880, -640), "altura": 40.0, "vaos": [Vector2(581, -640)]},
 	{"id": "fortaleza_norte_oeste", "de": Vector2(330, -940), "para": Vector2(514, -940), "altura": 40.0, "vaos": []},
 	{"id": "fortaleza_norte_leste", "de": Vector2(654, -940), "para": Vector2(880, -940), "altura": 40.0, "vaos": []},
-	{"id": "imperial", "de": Vector2(330, -1700), "para": Vector2(880, -1700), "altura": 40.0, "vaos": [Vector2(578, -1700)]},
+	{"id": "imperial", "de": Vector2(330, -1700), "para": Vector2(880, -1700), "altura": 40.0, "vaos": [Vector2(500, -1700)]},
 	{"id": "castelo", "de": Vector2(330, -2035), "para": Vector2(880, -2035), "altura": 5.5, "vaos": []},
 ]
 
@@ -111,8 +111,8 @@ const BARREIRAS := [
 	{"id": "bosque", "pos": Vector2(0.5, -385), "dir": Vector2(0, -1), "largura": 20.0, "tipo": "portao", "texto": "O portão da trilha está fechado: Halk só deixa passar quem terminou os serviços do Refúgio (Resgate nas Sombras do Pinhal)."},
 	{"id": "ruptura", "pos": Vector2(330, -1), "dir": Vector2(1, 0), "largura": 20.0, "tipo": "entulho", "texto": "A estrada para o leste está bloqueada por uma barricada do capataz. Derrote o Brutamontes Gorath na mina."},
 	{"id": "ferrogris", "pos": Vector2(581, -640), "dir": Vector2(0, -1), "largura": 20.0, "tipo": "portao", "texto": "O vau é vigiado e a passagem está fechada. Resolva o que ficou pendente com o Vane e a Brenn (A Quebra do Juramento)."},
-	{"id": "valdoria", "pos": Vector2(578, -1700), "dir": Vector2(0, -1), "largura": 20.0, "tipo": "carroca", "texto": "Uma barricada de carroças imperiais fecha a estrada. Só passa quem tiver a lâmina final (A Lâmina Forjada no Fogo)."},
-	{"id": "castelo", "pos": Vector2(584, -2008), "dir": Vector2(0, -1), "largura": 34.0, "tipo": "portao", "altura_y": 6.7, "texto": "O portão do castelo está fechado: a elite imperial guarda a escadaria. Cumpra Portões e Ruas de Valdoria."},
+	{"id": "valdoria", "pos": Vector2(500, -1700), "dir": Vector2(0, -1), "largura": 20.0, "tipo": "carroca", "texto": "Uma barricada de carroças imperiais fecha a estrada. Só passa quem tiver a lâmina final (A Lâmina Forjada no Fogo)."},
+	{"id": "castelo", "pos": Vector2(500, -2008), "dir": Vector2(0, -1), "largura": 34.0, "tipo": "portao", "altura_y": 6.7, "texto": "O portão do castelo está fechado: a elite imperial guarda a escadaria. Cumpra Portões e Ruas de Valdoria."},
 ]
 
 ## Mais povoados, espalhados pelo mundo (centro explícito; `dir` é para onde a porta da frente das casas olha ao contrário).

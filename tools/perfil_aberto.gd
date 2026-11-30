@@ -32,7 +32,7 @@ func _rodar() -> void:
 	jogo.clima.definir_hora(11.0)
 	jogo.clima.forcar_tempo(Clima.Tempo.LIMPO)
 	await _amostra("Refúgio, parado")
-	for v in [["estrada do pomar", Vector3(-300, 0, -10)], ["mata a oeste (floresta densa)", Vector3(-560, 0, -300)], ["Aldeia Beira-Rio", Vector3(-200, 0, 270)], ["Fazenda Rio Claro", Vector3(210, 0, 240)], ["Valdoria", Vector3(584, 0, -1880)]]:
+	for v in [["estrada do pomar", Vector3(-300, 0, -10)], ["mata a oeste (floresta densa)", Vector3(-560, 0, -300)], ["Aldeia Beira-Rio", Vector3(-200, 0, 270)], ["Fazenda Rio Claro", Vector3(210, 0, 240)], ["Valdoria", Vector3(500, 0, -1880)]]:
 		var p: Vector3 = v[1]
 		jogo.jogador.global_position = Vector3(p.x, m.terreno.altura_em(p.x, p.z) + 1.5, p.z)
 		jogo.jogador.velocity = Vector3.ZERO

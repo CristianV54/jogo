@@ -115,7 +115,7 @@ func _rodar() -> void:
 	var fino := ""
 	for k in 17:   # perfil fino do topo da escadaria de Valdoria, de meio em meio metro
 		var zz := -1982.0 - k * 0.5
-		var h := espaco.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(584.0, 80.0, zz), Vector3(584.0, -30.0, zz), 1))
+		var h := espaco.intersect_ray(PhysicsRayQueryParameters3D.create(Vector3(MundoDados.centro("valdoria").x, 80.0, zz), Vector3(MundoDados.centro("valdoria").x, -30.0, zz), 1))
 		fino += "%.1f " % (h.position.y if not h.is_empty() else -99.0)
 	print("PERFIL_FINO z -1982 a -1990: ", fino)
 	print("AUDITORIA_CERCOS_PROBLEMAS ", problemas)

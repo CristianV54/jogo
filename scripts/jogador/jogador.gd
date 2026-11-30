@@ -681,9 +681,11 @@ func _mover_montado(delta: float) -> void:
 	_arfagem = lerpf(_arfagem, clampf(-velocity.y / 22.0, -0.4, 0.4) if no_ar else 0.0, 3.0 * delta)
 	var fracao := clampf(Vector2(velocity.x, velocity.z).length() / maxf(m.velocidade_voo_rapido, 1.0), 0.0, 1.0)
 	m.ritmo(lerpf(0.9, 1.7, fracao) if no_ar else 1.0)
-	if camera and m.voa and not no_ar:   # no chão a câmera fica mais perto (não entra na copa das árvores)
+	if camera and m.voa and not no_ar:   # no chão a câmera fica mais perto e mais baixa (não entra na copa das árvores)
 		camera.braco.spring_length = lerpf(camera.braco.spring_length, m.camera_distancia * 0.6, 2.0 * delta)
+		camera.altura_do_foco = lerpf(camera.altura_do_foco, m.camera_altura * 0.65, 2.0 * delta)
 	if camera and no_ar:   # em velocidade a câmera se afasta e o ângulo abre
+		camera.altura_do_foco = lerpf(camera.altura_do_foco, m.camera_altura, 2.0 * delta)
 		camera.braco.spring_length = lerpf(camera.braco.spring_length, m.camera_distancia * lerpf(1.0, 1.35, fracao), 2.0 * delta)
 		var lente := camera.braco.get_node_or_null("Lente") as Camera3D
 		if lente:

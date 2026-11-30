@@ -1,8 +1,8 @@
 class_name VilaRefugio
 extends RefCounted
 ## Construções da vila do Refúgio do Pinhal que não são casas: portões com torres, currais, galinheiro, poço, horta,
-## canil, bancos e varal da praça. Tudo em geometria simples de madeira e pedra (o kit de cenário não tem esses itens),
-## com colisão onde o jogador esbarraria. `construir` devolve as áreas ocupadas ([Vector2 centro, raio]) para o chão vivo
+## canil, bancos e varal da praça. Torres, portões e poço são montados com peças do kit da vila; o resto ainda é
+## geometria simples de madeira e pedra, com colisão onde o jogador esbarraria. `construir` devolve as áreas ocupadas ([Vector2 centro, raio]) para o chão vivo
 ## não plantar grama dentro dos currais.
 
 const RAIO_CERCA := 40.0
@@ -66,6 +66,26 @@ static func _caixa(pos: Vector3, tam: Vector3, mat: Material, colidir := false, 
 		cs.transform = Transform3D(Basis(Vector3.UP, giro), pos)
 		_corpo.add_child(cs)
 	return mi
+
+
+## Peça do kit da vila no lugar pedido (giro em radianos, escala por eixo).
+static func _kit(nome: String, pos: Vector3, giro := 0.0, escala := Vector3.ONE) -> Node3D:
+	var p := ConstrutorCasa.peca(nome)
+	p.position = pos
+	p.rotation.y = giro
+	p.scale = escala
+	_area.add_child(p)
+	return p
+
+
+## Caixa de colisão sem desenho (o desenho vem das peças do kit).
+static func _solido(pos: Vector3, tam: Vector3, giro := 0.0) -> void:
+	var cs := CollisionShape3D.new()
+	var forma := BoxShape3D.new()
+	forma.size = tam
+	cs.shape = forma
+	cs.transform = Transform3D(Basis(Vector3.UP, giro), pos)
+	_corpo.add_child(cs)
 
 
 static func _cilindro(pos: Vector3, raio: float, altura: float, mat: Material, colidir := false, lados := 10) -> MeshInstance3D:
@@ -141,55 +161,49 @@ static func _cerca_retangular(centro: Vector3, larg: float, prof: float, lado_ab
 
 # ---------------------------------------------------------------- portões
 
-## Portão na saída da paliçada: duas torres de vigia de madeira ligadas por uma viga com placa, e dois batentes abertos.
+## Portão na saída da paliçada: duas torres de vigia ligadas por uma tora com placa, e duas folhas abertas para dentro.
+## Tudo com peças do kit da vila (postes, assoalho, parapeito, telhado de torre, tora, porta).
 ## `sentido` aponta para fora da vila (norte = (0,0,-1), leste = (1,0,0)).
 static func _portao(sentido: Vector3, placa: String) -> void:
 	var lateral := Vector3(-sentido.z, 0.0, sentido.x)   # ao longo da paliçada
 	var raiz := sentido * sqrt(RAIO_CERCA * RAIO_CERCA - 9.3 * 9.3)
-	var madeira := _mat(Color(0.34, 0.22, 0.12))
-	var escura := _mat(Color(0.22, 0.15, 0.09))
 	for lado in [-1.0, 1.0]:
-		var c: Vector3 = raiz + lateral * 9.3 * lado
-		_torre(c, madeira, escura)
-		var folha_pos: Vector3 = raiz + lateral * 7.7 * lado - sentido * 1.9
-		_caixa(Vector3(folha_pos.x, 1.6, folha_pos.z), Vector3(3.6, 3.2, 0.22) if absf(sentido.x) > 0.5 else Vector3(0.22, 3.2, 3.6), madeira, false, 0.0)
-	var viga_pos := raiz + Vector3(0.0, 4.2, 0.0)
-	var viga_tam := Vector3(0.4, 0.45, 18.6) if absf(sentido.x) > 0.5 else Vector3(18.6, 0.45, 0.4)
-	_caixa(viga_pos, viga_tam, escura)
+		_torre(raiz + lateral * 9.3 * lado)
+		var dobradica: Vector3 = raiz + lateral * 7.7 * lado - sentido * 0.1
+		_kit("Door_4_Flat", dobradica, atan2(sentido.z, -sentido.x), Vector3(3.2, 1.5, 1.2))   # folha aberta, deitada ao longo do caminho
+	var tora := _kit("Roof_Log", raiz + Vector3(0.0, 4.2 - 4.545 * 0.35, 0.0), 0.0 if absf(sentido.x) > 0.5 else PI / 2.0, Vector3(0.35, 0.35, 1.74))
+	tora.name = "TravessaDoPortao"
 	var rotulo := Label3D.new()
 	rotulo.text = placa
 	rotulo.font_size = 64
 	rotulo.pixel_size = 0.011
 	rotulo.outline_size = 14
 	rotulo.modulate = Color(0.95, 0.88, 0.7)
-	rotulo.position = raiz + Vector3(0.0, 4.2, 0.0) - sentido * 0.28
+	rotulo.position = raiz + Vector3(0.0, 4.2, 0.0) - sentido * 0.3
 	rotulo.rotation.y = -PI / 2.0 * sentido.x
 	_area.add_child(rotulo)
 
 
-static func _torre(centro: Vector3, madeira: Material, escura: Material) -> void:
+## Torre de vigia de madeira: 4 postes, vigas e assoalho a 4,65 m, parapeito, telhado cônico de telhas e escada de mão.
+static func _torre(centro: Vector3) -> void:
 	for dx in [-1.0, 1.0]:
 		for dz in [-1.0, 1.0]:
-			_caixa(centro + Vector3(dx * 1.05, 2.3, dz * 1.05), Vector3(0.3, 4.6, 0.3), madeira, true)
-	_caixa(centro + Vector3(0.0, 4.65, 0.0), Vector3(2.8, 0.22, 2.8), escura)
-	for dx in [-1.0, 1.0]:
-		_caixa(centro + Vector3(dx * 1.3, 5.2, 0.0), Vector3(0.1, 0.9, 2.7), madeira)
-		_caixa(centro + Vector3(0.0, 5.2, dx * 1.3), Vector3(2.7, 0.9, 0.1), madeira)
-	var piramide := MeshInstance3D.new()   # telhado de pirâmide de 4 águas com beiral (o prisma de duas águas parecia uma cunha solta)
-	var pm := CylinderMesh.new()
-	pm.top_radius = 0.0
-	pm.bottom_radius = 2.5
-	pm.height = 1.7
-	pm.radial_segments = 4
-	pm.rings = 1
-	pm.material = _mat(Color(0.5, 0.2, 0.14))
-	piramide.mesh = pm
-	piramide.position = centro + Vector3(0.0, 6.05 + 0.85, 0.0)
-	piramide.rotation.y = PI / 4.0
-	_area.add_child(piramide)
-	_caixa(centro + Vector3(0.0, 5.67, 0.0), Vector3(3.0, 0.16, 3.0), escura)   # forro sob o telhado
-	for degrau in 8:   # escada encostada
-		_caixa(centro + Vector3(1.4, 0.3 + degrau * 0.55, 0.0), Vector3(0.1, 0.07, 0.8), madeira)
+			var canto := centro + Vector3(dx * 1.05, 0.0, dz * 1.05)
+			_kit("Corner_Exterior_Wood", canto, 0.0, Vector3(1.4, 1.55, 1.25))
+			_solido(canto + Vector3(0.0, 2.3, 0.0), Vector3(0.3, 4.6, 0.3))
+			_kit("Corner_Exterior_Wood", centro + Vector3(dx * 1.3, 4.67, dz * 1.3), 0.0, Vector3(1.0, 0.52, 1.0))   # esteios do telhado
+	for giro in [0.0, PI / 2.0, PI, PI * 1.5]:
+		_kit("HoleCover_Straight", centro + Vector3(0.0, 4.55, 0.0), giro, Vector3(1.45, 1.0, 1.45))   # vigas do assoalho
+		_kit("Balcony_Simple_Straight", centro + Vector3(0.0, 4.67, 0.0), giro, Vector3(1.4, 0.8, 1.4))   # parapeito
+	_kit("Floor_WoodDark", centro + Vector3(0.0, 4.66, 0.0), 0.0, Vector3(1.45, 1.0, 1.45))
+	var baixo := _kit("Floor_WoodDark", centro + Vector3(0.0, 4.64, 0.0), 0.0, Vector3(1.45, 1.0, 1.45))   # o assoalho visto de baixo
+	baixo.rotation.x = PI
+	_kit("Roof_Tower_RoundTiles", centro + Vector3(0.0, 6.2 + 0.57 * 0.62, 0.0), 0.0, Vector3.ONE * 0.62)
+	var madeira := ConstrutorCasa._material_do_kit("Floor_WoodDark")
+	for z in [-0.4, 0.4]:   # escada de mão encostada do lado de fora
+		_kit("Corner_Exterior_Wood", centro + Vector3(1.55, 0.0, z), 0.0, Vector3(0.6, 1.62, 0.6))
+	for degrau in 8:
+		_cilindro(centro + Vector3(1.55, 0.35 + degrau * 0.55, 0.0), 0.035, 0.8, madeira, false, 6).rotation.x = PI / 2.0
 
 
 # ---------------------------------------------------------------- currais
@@ -229,19 +243,25 @@ static func _galinheiro(centro: Vector3) -> Array:
 # ---------------------------------------------------------------- poço, horta, canil
 
 static func _poco(c: Vector3) -> Array:
-	var pedra := ConstrutorCasa._material_do_kit("Floor_UnevenBrick")
-	var mat_pedra: Material = pedra if pedra else _mat(Color(0.5, 0.5, 0.52))
-	var madeira := _mat(Color(0.34, 0.22, 0.12))
 	var y := _y(c.x, c.z)
-	for k in 12:   # anel de pedra OCO: 12 blocos em círculo
-		var a := TAU * k / 12.0
-		var b := _caixa(Vector3(c.x + cos(a) * 0.76, y + 0.45, c.z + sin(a) * 0.76), Vector3(0.5, 0.9, 0.32), mat_pedra, true, -a + PI / 2.0)
-		if k == 0:
-			b.name = "Poco"
+	var raiz := Node3D.new()   # o poço inteiro num nó só (a auditoria conta poços pelo nome)
+	raiz.name = "Poco"
+	raiz.position = Vector3(c.x, y, c.z)
+	_area.add_child(raiz)
+	var area_antes := _area
+	_area = raiz
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(Vector2i(int(c.x), int(c.z)))
+	for fiada in 4:   # anel de pedra: 4 fiadas de 14 tijolos do kit, desencontradas
+		for k in 14:
+			var a := TAU * (k + 0.5 * (fiada % 2)) / 14.0
+			var pedra := _kit("Prop_Brick%d" % rng.randi_range(1, 4), Vector3(cos(a) * 0.78, 0.11 + fiada * 0.22, sin(a) * 0.78),
+				-a + PI / 2.0 + rng.randf_range(-0.08, 0.08), Vector3(1.0, 1.05, 1.25))
+			pedra.rotation.z = rng.randf_range(-0.04, 0.04)
 	var parede := MeshInstance3D.new()   # parede de dentro do poço (vista de cima, dá a sensação de fundo)
 	var cil := CylinderMesh.new()
-	cil.top_radius = 0.6
-	cil.bottom_radius = 0.6
+	cil.top_radius = 0.64
+	cil.bottom_radius = 0.64
 	cil.height = 0.9
 	cil.radial_segments = 14
 	var m_in := StandardMaterial3D.new()
@@ -249,17 +269,31 @@ static func _poco(c: Vector3) -> Array:
 	m_in.cull_mode = BaseMaterial3D.CULL_FRONT
 	cil.material = m_in
 	parede.mesh = cil
-	parede.position = Vector3(c.x, y + 0.45, c.z)
-	_area.add_child(parede)
-	_cilindro(Vector3(c.x, y + 0.03, c.z), 0.6, 0.02, _mat(Color(0.02, 0.02, 0.03)), false, 14)   # escuridão do fundo
-	var agua := _mat(Color(0.05, 0.16, 0.26))
-	_cilindro(Vector3(c.x, y + 0.05, c.z), 0.38, 0.02, agua, false, 14)                           # reflexo da água lá embaixo
-	for dx in [-0.78, 0.78]:
-		_caixa(Vector3(c.x + dx, y + 1.5, c.z), Vector3(0.14, 3.0, 0.14), madeira, true)
-	_caixa(Vector3(c.x, y + 2.6, c.z), Vector3(1.8, 0.14, 0.14), madeira)
-	_telhado(Vector3(c.x, y + 3.1, c.z), Vector3(2.3, 0.9, 1.5), _mat(Color(0.25, 0.17, 0.1)), 0.0)
-	_cilindro(Vector3(c.x, y + 1.9, c.z), 0.015, 1.4, _mat(Color(0.5, 0.42, 0.3)), false, 4)   # corda
-	_cilindro(Vector3(c.x, y + 1.15, c.z), 0.18, 0.28, madeira, false, 8)   # balde
+	parede.position = Vector3(0.0, 0.45, 0.0)
+	raiz.add_child(parede)
+	_cilindro(Vector3(0.0, 0.03, 0.0), 0.64, 0.02, _mat(Color(0.02, 0.02, 0.03)), false, 14)   # escuridão do fundo
+	_cilindro(Vector3(0.0, 0.05, 0.0), 0.4, 0.02, _mat(Color(0.05, 0.16, 0.26)), false, 14)    # reflexo da água lá embaixo
+	var madeira := ConstrutorCasa._material_do_kit("Floor_WoodDark")
+	for dx in [-0.82, 0.82]:
+		_kit("Corner_Exterior_Wood", Vector3(dx, 0.0, 0.0), 0.0, Vector3(0.75, 0.95, 0.75))
+	_cilindro(Vector3(0.0, 2.35, 0.0), 0.07, 1.7, madeira, false, 8).rotation.z = PI / 2.0   # sarilho
+	for lado in [0.0, PI]:   # telhadinho de duas águas
+		_kit("Roof_Wooden_2x1", Vector3(0.0, 2.7, 0.0), lado, Vector3(0.95, 0.8, 0.6))
+	_cilindro(Vector3(0.0, 1.85, 0.0), 0.015, 1.0, _mat(Color(0.5, 0.42, 0.3)), false, 4)   # corda
+	var balde := (load("res://assets/models/cenario/moveis/Bucket_Wooden_1.gltf") as PackedScene).instantiate() as Node3D
+	balde.name = "Balde"
+	balde.position = Vector3(0.0, 1.05, 0.0)
+	raiz.add_child(balde)
+	_area = area_antes
+	var cs := CollisionShape3D.new()   # o anel de pedra e os postes seguram o jogador
+	var forma := CylinderShape3D.new()
+	forma.radius = 1.0
+	forma.height = 0.9
+	cs.shape = forma
+	cs.position = Vector3(c.x, y + 0.45, c.z)
+	_corpo.add_child(cs)
+	for dx in [-0.82, 0.82]:
+		_solido(Vector3(c.x + dx, y + 1.4, c.z), Vector3(0.18, 2.8, 0.18))
 	return [Vector2(c.x, c.z), 2.5]
 
 

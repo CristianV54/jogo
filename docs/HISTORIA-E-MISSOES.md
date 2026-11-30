@@ -34,9 +34,9 @@ Mundo contínuo de ~1,6 km x 3 km, sem portais; rios, estradas, pontes, floresta
 | Bosque Velado e Mina | (0, -550) | Capítulo II |
 | Acampamento da Ruptura | (560, -330) | Vane e o bando rachado, C3-M1 |
 | Fortaleza de Ferrogris | (584, -840) | Capítulo III |
-| Cratera de Ignis | (584, -1360) | Capítulo IV |
-| Valdoria | (584, -1880) | Cidade imperial, Capítulo V |
-| Castelo Imperial | (584, -2300) | Chefes finais |
+| Cratera de Ignis | (680, -1360) | Capítulo IV |
+| Valdoria | (500, -1880) | Cidade imperial, Capítulo V |
+| Castelo Imperial | (500, -2300) | Chefes finais |
 
 **Estradas:** Pomar, Trilha do Bosque, Campos Altos (leste), Caminho da Ruptura, Estrada Queimada, Estrada Imperial. **Rio Cinzento** corta o sul.
 
