@@ -2,6 +2,9 @@ class_name PortaCasa
 extends Node3D
 ## Porta de casa: abre sozinha quando o jogador chega perto e fecha quando ele se afasta. A folha gira na dobradiça
 ## (este nó fica na dobradiça). Fechada, a porta bloqueia a passagem (`corpo`); aberta, deixa livre.
+## Avisa `mexeu` ao começar a abrir ou fechar (o Sons toca o rangido).
+
+signal mexeu(abrindo: bool)
 
 @export var giro_base := 0.0            # giro da fachada, em graus
 @export var abertura := 100.0           # quanto a folha gira para abrir, em graus
@@ -21,12 +24,12 @@ func _process(delta: float) -> void:
 	if jog:
 		var d := jog.global_position - global_position
 		d.y = 0.0
-		if not aberta and d.length() < raio_abrir:
+		if not aberta and d.length() < raio_abrir and not trancada:
 			aberta = true
+			mexeu.emit(true)
 		elif aberta and d.length() > raio_fechar:
 			aberta = false
-	if trancada:
-		aberta = false
+			mexeu.emit(false)
 	angulo = move_toward(angulo, abertura if aberta else 0.0, velocidade * delta)
 	if folha:
 		folha.rotation_degrees.y = giro_base + angulo

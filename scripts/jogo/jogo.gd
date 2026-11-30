@@ -384,6 +384,7 @@ func _acompanhar_lugar(delta: float) -> void:
 	_t_lugar = 0.5
 	hud.mapa.explorar(jogador.global_position)   # tira a neblina do mapa por onde o Torin passa
 	sons.musica(_faixa_do_lugar())
+	sons.ambiente(clima.hora, jogador.global_position.y, clima.chuva)
 	var lugar := mundo.nome_do_lugar(jogador.global_position)
 	if lugar != _lugar:
 		_lugar = lugar
