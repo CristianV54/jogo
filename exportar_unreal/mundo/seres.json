@@ -69,9 +69,9 @@
 		"nome": "Mara",
 		"papel": "Cuidadora do curral",
 		"posicao": [
-			-0.51,
+			-0.53,
 			0.0,
-			30.07
+			30.09
 		],
 		"tipo": "npc"
 	},
@@ -101,7 +101,7 @@
 		"posicao": [
 			-1.52,
 			0.0,
-			-5.68
+			-5.62
 		],
 		"tipo": "npc"
 	},
@@ -129,9 +129,9 @@
 		"nome": "Mira",
 		"papel": "Caçadora",
 		"posicao": [
-			-15.43,
+			-15.45,
 			0.0,
-			15.56
+			15.57
 		],
 		"tipo": "npc"
 	},
@@ -1642,9 +1642,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			-2.01,
+			-3.0,
 			0.0,
-			31.54
+			31.0
 		],
 		"tipo": "animal"
 	},
@@ -1652,9 +1652,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			4.0,
+			3.28,
 			0.0,
-			32.0
+			32.3
 		],
 		"tipo": "animal"
 	},
@@ -1672,9 +1672,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
-			-3.71,
+			-4.39,
 			0.0,
-			33.15
+			34.12
 		],
 		"tipo": "animal"
 	},
@@ -1682,9 +1682,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
-			6.51,
+			5.99,
 			0.0,
-			30.38
+			29.5
 		],
 		"tipo": "animal"
 	},
@@ -1692,9 +1692,9 @@
 		"especie": "porco",
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
-			-15.57,
+			-16.0,
 			0.0,
-			-27.44
+			-28.0
 		],
 		"tipo": "animal"
 	},
@@ -1702,9 +1702,9 @@
 		"especie": "porco",
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
-			-14.0,
+			-14.22,
 			0.0,
-			-29.5
+			-29.04
 		],
 		"tipo": "animal"
 	},
@@ -1712,9 +1712,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			-31.33,
+			-30.81,
 			0.0,
-			12.51
+			11.86
 		],
 		"tipo": "animal"
 	},
@@ -1722,9 +1722,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			-29.39,
+			-29.8,
 			0.0,
-			14.82
+			15.75
 		],
 		"tipo": "animal"
 	},
@@ -1732,9 +1732,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			10.48,
+			10.5,
 			0.0,
-			20.54
+			20.5
 		],
 		"tipo": "animal"
 	},
@@ -1752,9 +1752,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			12.18,
+			11.6,
 			0.0,
-			19.73
+			19.42
 		],
 		"tipo": "animal"
 	},
@@ -1762,29 +1762,39 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			12.3,
+			12.25,
+			0.0,
+			21.97
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			12.9,
+			0.0,
+			20.5
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "galinha",
+		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"posicao": [
+			13.5,
 			0.0,
 			22.0
 		],
 		"tipo": "animal"
 	},
 	{
-		"especie": "galinha",
-		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
+		"especie": "cao",
+		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			12.68,
+			36.72,
 			0.0,
-			20.59
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "galinha",
-		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
-		"posicao": [
-			13.71,
-			0.0,
-			21.53
+			-3.37
 		],
 		"tipo": "animal"
 	},
@@ -1792,19 +1802,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			36.12,
+			32.61,
 			0.0,
-			-2.54
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "cao",
-		"modelo": "res://assets/models/criaturas/cao/cao.glb",
-		"posicao": [
-			34.0,
-			0.0,
-			-7.0
+			-7.85
 		],
 		"tipo": "animal"
 	},
@@ -3343,7 +3343,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			243.2,
-			0.68,
+			1.06,
 			-187.0
 		],
 		"tipo": "animal"
@@ -3363,7 +3363,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			288.39,
-			2.17,
+			2.18,
 			252.99
 		],
 		"tipo": "animal"
@@ -3412,9 +3412,9 @@
 		"especie": "cervo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			-170.16,
+			-170.54,
 			0.0,
-			41.72
+			41.02
 		],
 		"tipo": "animal"
 	},
@@ -3543,7 +3543,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			-188.88,
-			0.27,
+			1.05,
 			-336.32
 		],
 		"tipo": "animal"
@@ -3553,7 +3553,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			264.23,
-			1.22,
+			5.45,
 			-175.39
 		],
 		"tipo": "animal"
@@ -3583,7 +3583,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			233.91,
-			1.16,
+			1.17,
 			-287.69
 		],
 		"tipo": "animal"
@@ -3672,9 +3672,9 @@
 		"especie": "coelho",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			-75.67,
+			-75.64,
 			-0.07,
-			159.17
+			159.12
 		],
 		"tipo": "animal"
 	},
@@ -3693,7 +3693,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			274.63,
-			1.62,
+			1.96,
 			-53.46
 		],
 		"tipo": "animal"
@@ -3773,7 +3773,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			259.4,
-			6.25,
+			12.57,
 			-2150.09
 		],
 		"tipo": "animal"
@@ -3813,7 +3813,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			276.24,
-			2.09,
+			10.62,
 			-595.1
 		],
 		"tipo": "animal"
@@ -4033,7 +4033,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			254.89,
-			6.21,
+			8.29,
 			-1433.61
 		],
 		"tipo": "animal"
@@ -4063,7 +4063,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			260.63,
-			4.93,
+			8.75,
 			-2321.11
 		],
 		"tipo": "animal"
@@ -4083,7 +4083,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			292.12,
-			3.85,
+			7.71,
 			-845.71
 		],
 		"tipo": "animal"
@@ -4173,7 +4173,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			249.88,
-			5.99,
+			6.23,
 			-1500.11
 		],
 		"tipo": "animal"
@@ -4353,7 +4353,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			384.01,
-			0.11,
+			0.14,
 			-429.71
 		],
 		"tipo": "animal"
@@ -4423,7 +4423,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			352.34,
-			0.89,
+			7.0,
 			-2126.29
 		],
 		"tipo": "animal"
@@ -5846,7 +5846,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			273.66,
-			5.47,
+			8.61,
 			-1502.07
 		],
 		"tipo": "inimigo",
@@ -5906,7 +5906,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			218.86,
-			7.67,
+			7.79,
 			-2101.94
 		],
 		"tipo": "inimigo",
@@ -5921,7 +5921,7 @@
 		"nome": "Javali Couraçado",
 		"posicao": [
 			266.41,
-			3.41,
+			11.85,
 			-1923.33
 		],
 		"tipo": "inimigo",
@@ -5996,7 +5996,7 @@
 		"nome": "Javali Couraçado",
 		"posicao": [
 			281.78,
-			2.14,
+			10.42,
 			-628.82
 		],
 		"tipo": "inimigo",
@@ -6056,7 +6056,7 @@
 		"nome": "Urso-pardo",
 		"posicao": [
 			-575.35,
-			3.98,
+			4.03,
 			-483.31
 		],
 		"tipo": "inimigo",
@@ -6176,7 +6176,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			356.68,
-			4.32,
+			18.04,
 			-582.68
 		],
 		"tipo": "inimigo",
@@ -6236,7 +6236,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			387.52,
-			4.29,
+			4.66,
 			170.08
 		],
 		"tipo": "inimigo",
@@ -6356,7 +6356,7 @@
 		"nome": "Guarda Imperial",
 		"posicao": [
 			459.37,
-			0.81,
+			0.82,
 			-1668.19
 		],
 		"tipo": "inimigo",
@@ -6431,7 +6431,7 @@
 		"nome": "Guarda Imperial",
 		"posicao": [
 			353.15,
-			1.41,
+			8.87,
 			-970.83
 		],
 		"tipo": "inimigo",
@@ -6446,7 +6446,7 @@
 		"nome": "Guarda Imperial",
 		"posicao": [
 			352.16,
-			1.33,
+			4.95,
 			-2209.62
 		],
 		"tipo": "inimigo",
@@ -6476,7 +6476,7 @@
 		"nome": "Guarda Imperial",
 		"posicao": [
 			358.15,
-			0.85,
+			8.01,
 			-2437.78
 		],
 		"tipo": "inimigo",

@@ -23,43 +23,51 @@
 	},
 	"golpes": {
 		"forte": {
+			"anim": "u2/Sword_Heavy_Combo",
 			"avanco": 2.2,
 			"empurrao": 9.0,
-			"fim": 1.25,
-			"impacto": 0.67,
+			"fim": 1.1,
+			"impacto": 0.45,
 			"inicio": 0.0,
 			"mult": 2.3,
 			"quebra": true,
-			"vel": 0.75
+			"rec": "",
+			"vel": 0.9
 		},
 		"leve1": {
+			"anim": "u2/Sword_Regular_A",
 			"avanco": 1.6,
 			"empurrao": 3.0,
-			"fim": 0.78,
-			"impacto": 0.4,
+			"fim": 0.46,
+			"impacto": 0.25,
 			"inicio": 0.0,
 			"mult": 1.0,
 			"quebra": false,
-			"vel": 1.25
+			"rec": "u2/Sword_Regular_A_Rec",
+			"vel": 1.0
 		},
 		"leve2": {
+			"anim": "u2/Sword_Regular_B",
 			"avanco": 1.6,
 			"empurrao": 3.5,
-			"fim": 0.62,
-			"impacto": 0.27,
-			"inicio": 0.15,
+			"fim": 0.55,
+			"impacto": 0.26,
+			"inicio": 0.0,
 			"mult": 1.15,
 			"quebra": false,
-			"vel": 1.45
+			"rec": "u2/Sword_Regular_B_Rec",
+			"vel": 1.0
 		},
 		"leve3": {
+			"anim": "u2/Sword_Regular_C",
 			"avanco": 3.5,
 			"empurrao": 7.0,
-			"fim": 0.95,
-			"impacto": 0.5,
+			"fim": 1.15,
+			"impacto": 0.66,
 			"inicio": 0.0,
 			"mult": 1.7,
 			"quebra": false,
+			"rec": "",
 			"vel": 1.0
 		}
 	},
