@@ -52,6 +52,7 @@ var _t_lugar := 0.0
 var _ultimo_chao_seguro := Vector3.INF   # último ponto firme em que o Torin pisou (rede de segurança contra queda)
 var _t_chao := 0.0
 var menus: Menus
+var sons: Sons
 var carregando := false                  # refazendo a campanha de um jogo salvo: sem mensagens nem cenas
 var _checkpoint := Vector3.INF            # onde o Torin volta ao cair (último ponto salvo)
 
@@ -68,6 +69,10 @@ func _ready() -> void:
 		var admin := Admin.new()
 		admin.name = "Admin"
 		add_child(admin)
+	sons = Sons.new()
+	sons.name = "Sons"
+	add_child(sons)
+	sons.ligar_jogador(jogador)
 	menus = Menus.new()
 	menus.name = "Menus"
 	add_child(menus)
@@ -377,6 +382,7 @@ func _acompanhar_lugar(delta: float) -> void:
 		return
 	_t_lugar = 0.5
 	hud.mapa.explorar(jogador.global_position)   # tira a neblina do mapa por onde o Torin passa
+	sons.musica(_faixa_do_lugar())
 	var lugar := mundo.nome_do_lugar(jogador.global_position)
 	if lugar != _lugar:
 		_lugar = lugar
@@ -384,6 +390,19 @@ func _acompanhar_lugar(delta: float) -> void:
 	var estilo := mundo.estilo_em(jogador.global_position)
 	if not estilo.is_empty():
 		clima.definir_estilo(estilo)
+
+
+## Música do lugar: chefe na briga, vila perto de povoado ou dentro do Refúgio, senão a de exploração.
+func _faixa_do_lugar() -> String:
+	if hud.chefe_visivel():
+		return "chefe"
+	var p := Vector2(jogador.global_position.x, jogador.global_position.z)
+	if p.distance_to(MundoDados.centro("refugio_do_pinhal")) < 60.0:   # o acampamento do bando
+		return "vila"
+	for pid in mundo.povoados:
+		if p.distance_to(mundo.povoados[pid]["centro"]) < float(mundo.povoados[pid]["raio"]) + 15.0:
+			return "vila"
+	return "exploracao"
 
 
 func _npc_mais_perto() -> Npc:
@@ -586,6 +605,7 @@ func _abrir_forja() -> void:
 
 func _forjar(id: String) -> void:
 	if Forja.forjar(jogador, id):
+		sons.tocar("forja")
 		hud.forja.mostrar(jogador, "Brenn bate o metal por um bom tempo... %s pronto!" % Forja.RECEITAS[id]["nome"])
 		_salvar_depois(0.5)
 	else:

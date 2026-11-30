@@ -10,6 +10,7 @@ extends CharacterBody3D
 
 signal vida_mudou(atual: int, maximo: int)
 signal morreu(inimigo: Inimigo)
+signal atacou(inimigo: Inimigo)   # começo de cada ataque (som)
 
 enum Estado { PARADO, PERSEGUINDO, ATACANDO, DANO, MORTO, VOLTANDO }
 
@@ -119,6 +120,7 @@ func _physics_process(delta: float) -> void:
 				velocity.z = 0.0
 				_tocar(anim_atacar, 0.1)
 				Efeitos.aviso(self, altura_colisao + 0.5, momento_do_ataque)
+				atacou.emit(self)
 			else:
 				_andar_para(ate.normalized(), velocidade, delta)
 				_tocar(anim_correr if dist > 10.0 and anim_correr != "" else anim_andar)
@@ -208,6 +210,7 @@ func _cacar(delta: float) -> void:
 		if _t_mordida <= 0.0:
 			_t_mordida = intervalo_ataque
 			_tocar(anim_atacar, 0.1)
+			atacou.emit(self)
 			if _de_frente(_vitima, 0.35) and _sem_parede_ate(_vitima):   # nada de morder de lado nem através da cerca
 				_vitima.receber_dano(maxi(2, int(dano * 0.6)), self)
 

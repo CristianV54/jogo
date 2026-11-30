@@ -12,6 +12,11 @@ signal item_coletado(item: String, quantidade: int, inventario: Dictionary)
 signal inventario_mudou(inventario: Dictionary)
 signal stamina_mudou(atual: float, maximo: float)
 signal sem_stamina
+signal golpe_iniciado(tipo: String)   # "leve" ou "forte" (som da espada)
+signal acertou(forte: bool)
+signal bloqueou
+signal passo
+signal rolou
 
 @export var camera: CameraTerceiraPessoa
 @export var velocidade_andando := 4.0
@@ -52,6 +57,7 @@ var _avanco := 0.0                     # o golpe dá um passo à frente (m/s) at
 var _t_avanco := 0.0
 var _em_parada := false
 var _t_rec := 0.0                      # tocando a volta à guarda depois do golpe
+var _dist_passo := 0.0                 # metros andados desde o último passo (som)
 var bloqueando := false                # H segurado: guarda de espada à frente
 const CUSTO_BLOQUEIO := 15.0           # fôlego gasto por golpe aparado (mais metade do dano)
 ## Cada golpe: animação (UAL2), velocidade, ponto onde começa, segundo do impacto e do fim (em tempo de jogo), animação de
@@ -140,6 +146,12 @@ func _physics_process(delta: float) -> void:
 	else:
 		_tempo_no_ar += delta
 	_estava_no_chao = is_on_floor()
+	var rapidez := Vector2(velocity.x, velocity.z).length()
+	if is_on_floor() and rapidez > 0.5 and not _rolando:   # um passo a cada 1,7 m andando (2,4 m correndo)
+		_dist_passo += rapidez * delta
+		if _dist_passo >= (2.4 if correndo else 1.7):
+			_dist_passo = 0.0
+			passo.emit()
 
 	if direcao.length() > 0.01:
 		rotation.y = lerp_angle(rotation.y, atan2(-direcao.x, -direcao.z), giro * delta)
@@ -220,6 +232,7 @@ func _golpe(tipo: String) -> void:
 		sem_stamina.emit()
 		return
 	_gastar(custo)
+	golpe_iniciado.emit(tipo)
 	var g: Dictionary = GOLPES[nome]
 	_golpeando = true
 	_mirar_no_travado()
@@ -255,6 +268,7 @@ func rolar() -> void:
 		sem_stamina.emit()
 		return
 	_gastar(custo_rolar)
+	rolou.emit()
 	var entrada := _ler_entrada()
 	var yaw := camera.yaw if camera else 0.0
 	var dir := Vector3(entrada.x, 0.0, entrada.y).rotated(Vector3.UP, yaw)
@@ -352,22 +366,23 @@ func _regenerar(delta: float) -> void:
 func _acertar(dano: int = -1, empurrao := 4.0, quebra := false) -> void:
 	if dano < 0:
 		dano = dano_golpe
-	var acertou := false
+	var pegou := false
 	for no in get_tree().get_nodes_in_group("inimigos"):
 		var ini: Inimigo = no as Inimigo
 		if ini == null or ini.estado == Inimigo.Estado.MORTO:
 			continue
 		if _no_alcance(ini, ini.raio_colisao, ini.altura_colisao):
 			ini.receber_dano(dano, self, empurrao, quebra)
-			acertou = true
+			pegou = true
 	for no in get_tree().get_nodes_in_group("atingiveis"):   # animais e pessoas: reagem ao golpe
 		var alvo := no as Node3D
 		if alvo == null or no.get("morto") == true:
 			continue
 		if _no_alcance(alvo, float(no.get("raio_colisao")), 1.8):
 			no.receber_dano(dano, self)
-			acertou = true
-	if acertou:
+			pegou = true
+	if pegou:
+		acertou.emit(quebra)
 		_parada_de_impacto(0.09 if quebra else 0.05)
 		if camera:
 			camera.tremer(0.35 if quebra else 0.15)
@@ -418,6 +433,7 @@ func receber_dano(quantidade: int, de: Node3D = null) -> void:
 		return
 	if bloqueando and de != null and _de_frente(de):   # aparou: quase não dói, mas cansa; sem fôlego a guarda quebra
 		_gastar(CUSTO_BLOQUEIO + quantidade * 0.5)
+		bloqueou.emit()
 		quantidade = int(ceil(quantidade * 0.2))
 		if camera:
 			camera.tremer(0.2)

@@ -311,3 +311,22 @@ Pedida pelo Cristian depois do Marco 7: casas sem teto, plantação que não par
 - **Rios, grama, campos, casas:** ver commits do dia. Auditorias novas: `tools/auditoria_buracos.gd`, `tools/auditoria_logica.gd`.
 - **Limites conhecidos:** biomas ainda são faixas de cor ao longo do mundo (sem neve nem deserto de verdade); a costa só existe no mundo aberto, as regiões continuam retângulos aplanados; o castelo ainda tem a plataforma de 3 m (a rocha em volta dá a ideia de altura, mas não sobe de verdade).
 
+
+## audio/ (30/11/2026)
+- **Origem e licença:** OpenGameArt, tudo **CC0**. Autores, páginas e arquivos em `assets/audio/LICENCAS.md`: Swishes e RPG Sound Pack (artisticdude), 50 RPG sound effects (Kenney), músicas The Bard's Tale e The Old Tower Inn (RandomMind) e Battle Theme A (cynicmusic).
+- **Uso:** `scripts/audio/sons.gd` (nó `Sons` do Jogo).
+  - Golpe, golpe pesado, acerto, bloqueio, passos, rolamento e item, pelos sinais do Torin.
+  - Mordida, rugido de chefe, grito e uivo, pelos sinais de cada inimigo.
+  - Forja.
+  - Música por lugar: vila, exploração e chefe, com transição de 2 s.
+- **Teste:** `tools/teste_som.gd`.
+- **Pendência:**
+  - não há som de porta, de interface nem de ambiente (vento, pássaros, rio);
+  - os passos são os mesmos em grama e pedra.
+
+## animations/ual2 (30/11/2026)
+- **Origem e licença:** *Universal Animation Library 2 (Standard)*, Quaternius, **CC0**. Baixado em quaternius.itch.io; licença em `assets/animations/ual2/LICENSE_CC0_Quaternius.txt`.
+- **Conteúdo:** 43 animações, com o mesmo esqueleto de 65 ossos da UAL1:
+  - golpes de espada A, B e C e as voltas à guarda, combo pesado, investida, bloqueio, recuo;
+  - colher, plantar, regar, cortar árvore, comer, abrir baú, escalar.
+- **Uso:** no `Humanoide`, a biblioteca entra com o prefixo `u2/`. O combo do Torin usa A, B e C, o golpe forte usa o pesado e o bloqueio fica no H.

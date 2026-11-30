@@ -186,6 +186,10 @@ func mostrar_chefe(nome: String, atual: int, maximo: int) -> void:
 	_chefe_barra.size.x = 596.0 * clampf(float(atual) / float(maximo), 0.0, 1.0)
 
 
+func chefe_visivel() -> bool:
+	return _chefe_caixa.visible
+
+
 func esconder_chefe() -> void:
 	_chefe_caixa.visible = false
 
