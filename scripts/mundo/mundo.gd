@@ -551,9 +551,9 @@ func _cristas() -> void:
 			var meio := de + dir * ((a + b) / 2.0)
 			var cs := CollisionShape3D.new()
 			var caixa := BoxShape3D.new()
-			caixa.size = Vector3(9.0, altura + 12.0, b - a)
+			caixa.size = Vector3(9.0, altura + 30.0, b - a)   # vai 24 m abaixo do chão do meio: a montanha varia ao longo da crista
 			cs.shape = caixa
-			cs.transform = Transform3D(Basis(Vector3.UP, atan2(dir.x, dir.y)), Vector3(meio.x, terreno.altura_em(meio.x, meio.y) + altura / 2.0 - 6.0, meio.y))
+			cs.transform = Transform3D(Basis(Vector3.UP, atan2(dir.x, dir.y)), Vector3(meio.x, terreno.altura_em(meio.x, meio.y) + altura / 2.0 - 15.0, meio.y))
 			_paredes.add_child(cs)
 			var t := a
 			while t < b:   # rochas gigantes ao longo da crista

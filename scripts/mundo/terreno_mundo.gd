@@ -9,6 +9,10 @@ var retangulos: Array[Rect2] = []   # áreas (sem chão aqui)
 var estradas_mundo: Array[PackedVector2Array] = []
 var _ruido_mundo := FastNoiseLite.new()
 var _caixas_estradas: Array[Rect2] = []
+var _serras: Array = []                # [de, para, caixa de busca] de cada crista alta: ali o chão sobe em montanha
+var _vaos: Array[Vector2] = []         # passagens das cristas: a montanha abaixa até zero perto delas
+const ALTURA_SERRA := 34.0             # pico da montanha sob a crista (encosta máxima ~34°, abaixo do limite de 45°)
+const LARGURA_SERRA := 42.0
 
 
 ## Liga os ruídos e as caixas de busca. Precisa rodar antes das áreas pedirem alturas emprestadas a este chão.
@@ -31,6 +35,70 @@ func preparar() -> void:
 			maior = maior.max(p)
 		_caixas_estradas.append(Rect2(menor - Vector2(10, 10), maior - menor + Vector2(20, 20)))
 	_preparar_rios()
+	_serras.clear()
+	_vaos.clear()
+	_eixos_dos_rios.clear()
+	for r in rios:
+		_eixos_dos_rios.append(r["pontos"])
+	_caixas_largas_estradas = _caixas_crescidas(estradas_mundo, 150.0)
+	_caixas_largas_rios = _caixas_crescidas(_eixos_dos_rios, 150.0)
+	for c in MundoDados.CRISTAS:
+		if float(c["altura"]) < 10.0:
+			continue   # muro baixo (a escadaria do castelo): sem montanha
+		var de: Vector2 = c["de"]
+		var para: Vector2 = c["para"]
+		_serras.append([de, para, Rect2(de.min(para), (para - de).abs()).grow(LARGURA_SERRA * 2.5)])
+		for v in c["vaos"]:
+			_vaos.append(v)
+
+
+var _eixos_dos_rios: Array[PackedVector2Array] = []
+var _caixas_largas_estradas: Array[Rect2] = []
+var _caixas_largas_rios: Array[Rect2] = []
+
+
+static func _caixas_crescidas(linhas: Array, folga: float) -> Array[Rect2]:
+	var out: Array[Rect2] = []
+	for pts in linhas:
+		var caixa := Rect2((pts as PackedVector2Array)[0], Vector2.ZERO)
+		for q in pts:
+			caixa = caixa.expand(q)
+		out.append(caixa.grow(folga))
+	return out
+
+
+## Distância do ponto à linha mais perto (estrada ou rio), olhando até 150 m (as caixas já vêm crescidas).
+func _distancia_larga(p: Vector2, linhas: Array, caixas: Array[Rect2]) -> float:
+	var melhor := 1e9
+	for k in linhas.size():
+		if caixas[k].has_point(p):
+			melhor = minf(melhor, float(_eixo_mais_perto(p, linhas[k])[0]))
+	return melhor
+
+
+## Montanha sob as cristas de rocha: o chão sobe até ~34 m no eixo da crista, com picos variados pelo ruído. Baixa a zero
+## nos vãos (passagens da história), perto das regiões, das estradas e dos rios.
+func _serra(p: Vector2) -> float:
+	var h := 0.0
+	for sr in _serras:
+		if not (sr[2] as Rect2).has_point(p):
+			continue
+		var d := Geometry2D.get_closest_point_to_segment(p, sr[0], sr[1]).distance_to(p)
+		h = maxf(h, ALTURA_SERRA * exp(-pow(d / LARGURA_SERRA, 2.0)))
+	if h < 0.05:
+		return 0.0
+	for v in _vaos:
+		h *= smoothstep(25.0, 140.0, p.distance_to(v))
+	h *= smoothstep(30.0, 160.0, _distancia_a_area(p))
+	if h < 0.05:
+		return 0.0
+	# transições largas (a encosta nunca passa de 45°); a busca olha até 150 m (as caixas das estradas e rios são justas)
+	h *= smoothstep(15.0, 130.0, _distancia_larga(p, estradas_mundo, _caixas_largas_estradas))
+	h *= smoothstep(20.0, 140.0, _distancia_larga(p, _eixos_dos_rios, _caixas_largas_rios))
+	h *= smoothstep(70.0, 200.0, Costa.distancia(p.x, p.y))
+	for pl in planos:   # povoados: chão nivelado, a montanha some antes
+		h *= smoothstep(pl.z + 20.0, pl.z + 150.0, p.distance_to(Vector2(pl.x, pl.y)))
+	return h * (0.75 + 0.5 * (_ruido.get_noise_2d(p.x * 0.5, p.y * 0.5) * 0.5 + 0.5))
 
 
 func gerar() -> void:
@@ -122,7 +190,7 @@ func _altura_crua(x: float, z: float) -> float:
 	var d := _distancia_a_area(Vector2(x, z))
 	var amp := smoothstep(30.0, 220.0, d)
 	var colinas := (_ruido_mundo.get_noise_2d(x, z) * 0.5 + 0.5) * 10.0 + _ruido_fino.get_noise_2d(x * 0.6, z * 0.6) * 0.8
-	var h := colinas * amp
+	var h := colinas * amp + _serra(Vector2(x, z))
 	var melhor := 1e9   # as estradas ficam niveladas com o terreno em volta do eixo
 	var eixo := Vector2.ZERO
 	var p := Vector2(x, z)
