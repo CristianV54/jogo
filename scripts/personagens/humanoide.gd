@@ -30,6 +30,17 @@ const BIBLIOTECA2: AnimationLibrary = preload("res://assets/animations/ual2/ual2
 ## de pé levava a ponta para a cabeça.
 @export var corrida_giro := Vector3(-135.0, 0.0, 0.0)
 
+## Peças de traje com esqueleto (ombreira, capuz...) do pacote Modular Character Outfits: vestidas por cima, presas aos
+## mesmos ossos. `tom_pecas` tinge essas peças (aço escuro, ouro).
+@export var pecas_de_traje: Array[PackedScene] = []
+@export var tom_pecas := Color(1, 1, 1)
+## Item preso a um osso que não é a mão da arma (escudo no antebraço esquerdo, por exemplo).
+@export var item_cena: PackedScene
+@export var item_osso := "lowerarm_l"
+@export var item_escala := 1.0
+@export var item_giro := Vector3.ZERO
+@export var item_deslocamento := Vector3.ZERO
+
 @onready var modelo: Node3D = $Modelo
 var animacoes: AnimationPlayer
 var _arma_mao: Node3D
@@ -47,6 +58,9 @@ func _ready() -> void:
 			esq0.set_bone_pose_scale(osso, Vector3.ONE * cabeca_grande)
 	if arma_cena:
 		_arma_mao = equipar_arma(arma_cena, arma_escala, arma_giro, arma_deslocamento, arma_empunhadura)
+	if item_cena:
+		equipar_arma(item_cena, item_escala, item_giro, item_deslocamento, Vector3.ZERO, item_osso)
+	_vestir_pecas()
 	animacoes = AnimationPlayer.new()
 	animacoes.name = "Animacoes"
 	add_child(animacoes)
@@ -125,11 +139,11 @@ func _tingir_traje() -> void:
 
 ## Coloca uma arma na mão direita (osso hand_r). O ponto `empunhadura` do cabo (nas medidas da arma, sem escala) vai
 ## para `deslocamento` (onde o punho fecha, no espaço do osso). `giro_graus` é a rotação da arma em relação ao osso.
-func equipar_arma(arma: PackedScene, escala_arma: float, giro_graus: Vector3, deslocamento: Vector3, empunhadura := Vector3.ZERO) -> Node3D:
+func equipar_arma(arma: PackedScene, escala_arma: float, giro_graus: Vector3, deslocamento: Vector3, empunhadura := Vector3.ZERO, osso := "hand_r") -> Node3D:
 	var esq: Skeleton3D = modelo.find_child("Skeleton3D", true, false)
 	var anexo := BoneAttachment3D.new()
-	anexo.name = "ArmaMaoDireita"
-	anexo.bone_name = "hand_r"
+	anexo.name = "ArmaMaoDireita" if osso == "hand_r" else "Item_" + osso
+	anexo.bone_name = osso
 	esq.add_child(anexo)
 	var inst: Node3D = arma.instantiate()
 	inst.scale = Vector3.ONE * escala_arma
@@ -137,3 +151,27 @@ func equipar_arma(arma: PackedScene, escala_arma: float, giro_graus: Vector3, de
 	anexo.add_child(inst)
 	inst.position = deslocamento - inst.transform.basis * empunhadura
 	return inst
+
+
+## Veste as peças de traje: a malha de cada peça passa para o esqueleto do personagem (os ossos têm os mesmos nomes).
+func _vestir_pecas() -> void:
+	if pecas_de_traje.is_empty():
+		return
+	var esq: Skeleton3D = modelo.find_child("Skeleton3D", true, false)
+	for cena in pecas_de_traje:
+		var peca: Node = cena.instantiate()
+		for mi in peca.find_children("*", "MeshInstance3D", true, false):
+			var copia := MeshInstance3D.new()
+			copia.name = "Peca_" + String(mi.name)
+			copia.mesh = (mi as MeshInstance3D).mesh
+			copia.skin = (mi as MeshInstance3D).skin
+			esq.add_child(copia)
+			copia.skeleton = NodePath("..")
+			if tom_pecas != Color(1, 1, 1):
+				for i in copia.mesh.get_surface_count():
+					var mat := copia.mesh.surface_get_material(i)
+					if mat is BaseMaterial3D:
+						var m := (mat as BaseMaterial3D).duplicate() as BaseMaterial3D
+						m.albedo_color = tom_pecas
+						copia.set_surface_override_material(i, m)
+		peca.free()

@@ -4,8 +4,13 @@ Regra: só entra em `assets/models/` o que foi validado. Todo asset tem origem, 
 
 ## PENDÊNCIAS DE MODELO (lista única, atualizada em 29/11/2026)
 - **PLACEHOLDER_Flecha** (`scripts/mundo/efeitos.gd`, função `flecha`): haste de caixa marrom. Falta o modelo da flecha (haste, ponta de ferro, penas).
-- **Chefes sem silhueta própria:** Gorath, Kaelor e Solon são corpos humanos do pacote com outra escala e cor. Falta modelo de cada um.
-- **Animações de combate:** só existe um golpe de espada (`Sword_Attack`). O combo de 3 golpes e o golpe forte usam a mesma animação em ritmos diferentes; faltam golpes próprios, bloqueio e golpe no ar.
+- **Chefes:** desde 30/11 cada um tem silhueta própria:
+  - Gorath: grande, com picareta gigante e ombreiras de ferro;
+  - Kaelor: escudo no braço, espada longa e ombreiras de aço;
+  - Solon: ombreiras douradas.
+
+  Cada um também tem um golpe próprio da UAL2. Ainda são os corpos do pacote: não há armadura de placas, elmo nem coroa no pacote gratuito.
+- **Animações de combate:** resolvido em 30/11 com a UAL2 (golpes A, B e C, combo pesado, bloqueio, recuo). Ainda falta golpe no ar.
 - **Licença dos dragões** (Fagulha, Filhote de Asa, Ignis-Maw): autor e termos não confirmados. Bloqueia publicar o jogo.
 
 ## criaturas/fagulha/fagulha.glb
@@ -341,3 +346,11 @@ Pedida pelo Cristian depois do Marco 7: casas sem teto, plantação que não par
   - Cada árvore usa o nível de detalhe do próprio kit com até 1.500 triângulos, e os níveis mais leves ficam para longe.
 - **Carroças:** as de Valdoria e as da barreira deixaram de ser caixas: agora usam `Prop_Wagon` do kit da vila.
 - **Foto:** `docs/validacao/pontos_fracos/natureza_kit.jpg`.
+
+## Peças dos chefes (30/11/2026)
+- **Origem e licença:**
+  - `personagens/pecas/Male_Ranger_Acc_Pauldron.gltf`: *Modular Character Outfits - Fantasy (Standard)*, Quaternius, **CC0**. Texturas reduzidas para 1024 px.
+  - Em `cenario/moveis/`: `Pickaxe_Bronze`, `Axe_Bronze`, `Shield_Wooden`, `Sword_Bronze`, `Banner_1`, `Banner_1_Cloth` e `Chain_Coil`, do *Fantasy Props MegaKit (Standard)*, Quaternius, **CC0**. Usam as mesmas texturas `T_Trim_*` que já estavam lá.
+- **Uso:** o `Humanoide` ganhou `pecas_de_traje` (peças com esqueleto, vestidas nos mesmos ossos, com `tom_pecas`) e `item_cena`/`item_osso` (objeto preso a outro osso, como o escudo no antebraço esquerdo).
+- **Golpes próprios:** Gorath usa `u2/Sword_Heavy_Combo`, Kaelor `u2/Sword_Regular_C`, Solon `u2/Sword_Dash` e Vane `u2/Sword_Regular_A`.
+- **Fotos:** `tools/ver_chefes.gd` (bancada); cópias em `docs/validacao/pontos_fracos/chefes_*.png`.

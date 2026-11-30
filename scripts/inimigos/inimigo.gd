@@ -118,7 +118,10 @@ func _physics_process(delta: float) -> void:
 				_atacou = false
 				velocity.x = 0.0
 				velocity.z = 0.0
-				_tocar(anim_atacar, 0.1)
+				if visual.has_method("tocar_golpe") and visual.tem(anim_atacar):
+					visual.tocar_golpe(anim_atacar)   # sempre do começo (dois ataques seguidos mostram dois golpes)
+				else:
+					_tocar(anim_atacar, 0.1)
 				Efeitos.aviso(self, altura_colisao + 0.5, momento_do_ataque)
 				atacou.emit(self)
 			else:

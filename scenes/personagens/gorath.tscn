@@ -1,16 +1,19 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/personagens/humanoide.gd" id="1"]
 [ext_resource type="PackedScene" path="res://assets/models/personagens/gorath/gorath.glb" id="2"]
-[ext_resource type="PackedScene" path="res://assets/models/armas/club.glb" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/cenario/moveis/Pickaxe_Bronze.gltf" id="3"]
+[ext_resource type="PackedScene" path="res://assets/models/personagens/pecas/Male_Ranger_Acc_Pauldron.gltf" id="p0"]
 
 [node name="Gorath" type="Node3D"]
 script = ExtResource("1")
+pecas_de_traje = Array[PackedScene]([ExtResource("p0")])
+tom_pecas = Color(0.42, 0.4, 0.38, 1)
 cor_cabelo = Color(0.1, 0.08, 0.07, 1)
 arma_cena = ExtResource("3")
-arma_escala = 0.32
-arma_giro = Vector3(0, 0, -90)
+arma_escala = 1.15
+arma_giro = Vector3(-90, 0, 0)
 arma_deslocamento = Vector3(-0.017, 0.101, 0.006)
-arma_empunhadura = Vector3(0, 0.1, 0)
+arma_empunhadura = Vector3(0, -0.3, 0)
 
 [node name="Modelo" parent="." instance=ExtResource("2")]
