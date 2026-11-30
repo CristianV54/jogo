@@ -1,13 +1,20 @@
-# Mapa do trabalho (gerado lendo os arquivos em 23/11/2026; atualizar quando criar algo novo)
+# Mapa do trabalho (gerado em 23/11/2026, atualizado em 29/11/2026; atualizar quando criar algo novo)
 
 Regra: arquivo novo entra aqui na mesma hora. Capturas e relatórios dizem de qual teste vieram.
 
-Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Relato completo da última sessão: [SESSAO-2026-11-23.md](SESSAO-2026-11-23.md).
+Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Última sessão: [AUDITORIA-2026-11-29.md](AUDITORIA-2026-11-29.md) (a anterior: [SESSAO-2026-11-23.md](SESSAO-2026-11-23.md)).
 
 ## Testes e ferramentas em tools/ (primeira linha de comentário de cada um)
 
 | Arquivo | Para que serve |
 |---|---|
+| `tools/rodar_suite.sh` | Roda a suíte inteira sem janela, um teste por vez, e sai com 1 se algum falhar (resumo em tools/capturas/suite/RESUMO.txt). |
+| `tools/exportar_unreal.gd` | Pacote para a Unreal: relevo RAW 16 bits, posições de tudo, missões, itens, combate e malhas geradas em exportar_unreal/. |
+| `tools/teste_borda.gd` | O Torin anda de verdade pela borda de cada região, nos dois sentidos, e não pode travar (degrau da emenda do chão). |
+| `tools/teste_combate.gd` | Combo, golpe forte, fôlego, parede, rolamento, flecha desviável, aviso, visão, desistência, postura de chefe e mira travada. |
+| `tools/teste_salvar.gd` | Joga até a C2-M4, salva, abre outro jogo, carrega e confere tudo; a morte volta ao ponto salvo e o chefe volta inteiro. |
+| `tools/teste_forja.gd` | Forja da Brenn: abrir com E, gastar material, cada peça uma vez, nada de item de missão, fica no jogo salvo. |
+| `tools/mapa/desenhar_proposta_mapa.py` | Desenha a proposta de mapa aberto (docs/mapa/proposta_mapa.jpg). |
 | `tools/abrir_com_lobo.gd` | Abre o jogo normal (janela jogável) com um lobo a 4 m do Torin. Não fecha sozinho. |
 | `tools/auditar_colisao.gd` | Auditoria: toda malha "grande" (>= 0,7 m de base e >= 0,5 m de altura, abaixo de 2,6 m) de cada área precisa ter colisão |
 | `tools/auditoria_buracos.gd` | Acha buracos no chão do mundo (pontos sem chão sob eles) e confere a borda. Grade de 3 m sobre todo o mundo + 40 m de margem. |
@@ -15,7 +22,6 @@ Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Relato 
 | `tools/auditoria_continua.gd` | Auditoria do mundo contínuo, sem janela. Constrói o mundo inteiro e confere, andando com a cápsula do jogador: |
 | `tools/auditoria_logica.gd` | Auditoria de LÓGICA do mundo (sem janela): o que está no lugar errado em relação ao resto, em todas as regiões e povoados. |
 | `tools/auditoria_mundo.gd` | Auditoria do mundo, sem janela: para cada área confere |
-| `tools/auditoria_portais.gd` | Todo portal leva a uma área que existe, a um spawn que existe, e a área de destino tem portal de volta. |
 | `tools/bancada.gd` | BANCADA: mundo plano e vazio que fotografa cada item do jogo sozinho (frente, lado e costas; parado e andando quando tem animação), |
 | `tools/calibrar_arma.gd` | Fotografa uma arma segurada de 8 jeitos (direção da lâmina x torção do cabo) e imprime o giro de cada um. |
 | `tools/calibrar_punho.gd` | Com a orientação da lâmina já escolhida, varre o ponto do punho (x e y no espaço de hand_r) e fotografa de 2 ângulos. |
@@ -61,7 +67,6 @@ Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Relato 
 | `tools/teste_fagulha.gd` | As três fases do Fagulha em jogo real: tamanho e cor, voo, ataque, montaria e a troca de fase pelas missões C1-M4, C2-M3 e C3-M4. |
 | `tools/teste_fagulha_ambientes.gd` | O Fagulha nas 3 fases em campo aberto, mata fechada, ponte e junto de uma casa fechada: nunca fica dentro de parede/tronco, acompanha |
 | `tools/teste_inventario.gd` | Inventário na cena principal, com teclas de verdade: I abre, clique seleciona, Enter usa, Esc/I fecham. |
-| `tools/teste_jogo.gd` | Jogada completa automatizada (precisa de janela, para capturar tela): |
 | `tools/teste_marco3.gd` | Marco 3 ponta a ponta, sem janela: C1-M2, C1-M3 e C1-M4 pelo fluxo real (interação, entrega, combate, montaria, zonas). |
 | `tools/teste_marco4.gd` | Marco 4 ponta a ponta, sem janela: C2-M1 a C2-M4 no Bosque Velado e na Mina das Correntes. |
 | `tools/teste_marco5.gd` | Marco 5 ponta a ponta, sem janela: C3-M1 a C3-M4 no Acampamento da Ruptura e na Fortaleza de Ferrogris. |
@@ -163,14 +168,28 @@ Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Relato 
 - docs/validacao/: evidências por tema (armas, casas, fagulha, personagens, refúgio...).
 - docs/ajustes/: fotos antes/depois dos 11 itens ajustados + LISTA.md dos 271 itens. As fotos dos outros 260 (NÃO ajustados) ficam só em ~/Desktop/ajustes/ e se refazem com tools/bancada.gd.
 
-## Pendências abertas (nenhuma foi resolvida)
+## Pendências abertas (29/11/2026)
 
-- LOBO: corpo ainda alongado demais; olhos levemente assimétricos; conferir ao lado do Torin.
+Resolvidas em 29/11:
+- trava em x=-160 e em outras 3 bordas;
+- `teste_caca` instável;
+- bicho atravessando casa (o teste é que estava desatualizado);
+- bigorna dentro da parede;
+- testes que não acusavam falha;
+- portais mortos;
+- combate raso;
+- falta de salvar, menus e forja;
+- mapa sem zoom;
+- povoados do norte sem estrada.
+
+Continuam abertas:
+- LOBO: corpo alongado demais; olhos levemente assimétricos.
 - TEXTURA e ANIMAÇÃO de todos os animais (cavalo, vaca, ovelha, porco, cão, galinha...).
-- Galinha, dragões (filhote, Ignis, Fagulha) e gente: sem olhos conferidos.
-- Árvores (galhos, cor), grama, drops no chão (carne), casas repetidas, vilas: só fotografados.
-- Mapa corredor norte-sul: o usuário pediu mundo aberto com diversidade e mandou uma referência (ainda não localizada).
-- Percurso real Refúgio→Castelo: REPROVADO, o Torin trava em x=-160 indo para o leste vindo do Pomar (o chão sobe de 0 a 1,9 m entre x=-160 e x=-148). Causa não confirmada.
-- `teste_caca` INSTÁVEL (já no commit 456cf7d): o lobo às vezes não ataca a vaca no curral. Defeito real, não corrigido.
-- Junção dos rios (-308,87) e (-337,-54): funcional, irregular.
-- Branch reconstrucao: NÃO fundida.
+- Galinha, dragões e gente: sem olhos conferidos.
+- Árvores, grama, drops no chão, casas repetidas, vilas: só fotografados. O estilo está misturado (pinheiro e pedra facetados, caixas no lugar de carroça e portão).
+- Chefes sem modelo próprio; um golpe de espada só (o combo usa a mesma animação); `PLACEHOLDER_Flecha`.
+- Relevo quase plano (de -5 a 12,6 m): as serras são rochas, não terreno.
+- Proposta de mapa aberto (`docs/mapa/`) aplicada só em parte (rede de estradas e serra recortada). A parte do Império continua em fila.
+- `auditar_colisao` acusa 158 malhas sem colisão: quase todas falso alarme (base de casa enterrada, montanha ao longe). Precisa de filtro melhor.
+- Som e música: não existem.
+- Licença dos dragões: autor desconhecido.

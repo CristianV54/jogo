@@ -24,17 +24,20 @@ Rodar tudo: ver "Suíte completa" no fim.
 | O Fagulha tem 3 fases (tamanho, cor, voo, ataque, montaria) trocadas pelas missões | `teste_fagulha` |
 | Solon aparece em cartazes antes do Castelo | `teste_cartaz` |
 | 60 fps nos pontos típicos (Refúgio, estrada, mata, aldeias, Valdoria, tempestade) | `perfil_aberto` |
+| Nenhuma borda de região trava o Torin (sem degrau na emenda do chão) | `teste_borda` |
+| O golpe do Torin não atravessa parede; o rolamento protege só no começo e gasta fôlego | `teste_combate` |
+| Inimigo não vê através de parede, avisa (!) antes de atacar, desiste longe e volta curado; flecha dá para desviar | `teste_combate` |
+| Mordida do lobo na caça só pela frente e sem cerca no meio | `teste_caca` |
+| Salvar e carregar devolvem missões, chefes, barreiras, Fagulha, inventário, vida e posição; a morte volta ao último ponto salvo e o chefe volta inteiro | `teste_salvar` |
+| A forja gasta o material certo, cada peça uma vez, e nunca usa item de missão | `teste_forja` |
 
 ## Suíte completa
 ```
-godot --headless --path . --script res://tools/<teste>.gd
-teste_fagulha teste_missoes teste_cadeia teste_marco3..7 teste_mundo teste_simulacao teste_medo teste_sono
-teste_cartaz teste_rio teste_queda teste_rotinas teste_missoes_dados auditoria_mundo auditoria_portais
-auditoria_continua auditoria_cercos auditoria_buracos auditoria_logica
+tools/rodar_suite.sh                     # todos os testes sem janela; sai com 1 se algum falhar; resumo em tools/capturas/suite/RESUMO.txt
 godot --headless --path . --script res://tools/drone_auditoria.gd -- <etapa>   # relatório em docs/auditoria/
 godot --path . --resolution 1280x720 --script res://tools/drone_fotos.gd -- <etapa>   # fotos das 8 regiões
 ```
-Testes que já falhavam no baseline (não são regressões): `teste_solidos`, `teste_montaria_dano` (balão de protesto do NPC). Aviso falso conhecido: bigorna da forja em `auditoria_logica`.
+Todo teste termina com `RESULTADO TUDO PASSOU` e código 0, ou com o número de falhas e código 1. Aviso falso da bigorna: corrigido (a bigorna estava de fato dentro da parede).
 
 ## Teclas de teste (nó Admin, fora do gameplay)
 F1 a F8 teleportam às regiões, F9 troca a hora, F10 o tempo, F11 liga o Drone (câmera livre: WASD, Espaço, C, Shift, mouse).

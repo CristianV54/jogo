@@ -8,7 +8,7 @@ Torin, um batedor sem título, descobre que o Império de Drakkar escraviza drag
 
 **Leia nesta ordem, antes de mexer em qualquer coisa:**
 1. `CLAUDE.md`: regras de trabalho, nomes aprovados e estado do projeto. É obrigatório.
-2. `docs/SESSAO-2026-11-23.md`: o que foi feito na última sessão, os erros cometidos e o que falta. **Estado atual: NÃO MERGE.**
+2. `docs/AUDITORIA-2026-11-29.md`: auditoria geral, plano e o que foi feito em 29/11 (a sessão anterior está em `docs/SESSAO-2026-11-23.md`).
 3. `docs/MAPA-DO-TRABALHO.md`: índice de cada ferramenta de `tools/`, cada documento de `docs/` e as pendências abertas.
 4. `docs/LEIS-DO-JOGO.md`: regras do mundo que nunca podem ser quebradas e o teste de cada uma.
 5. `assets/ASSETS.md`: origem e licença de cada modelo, mais o registro do que foi construído por marco.
@@ -21,8 +21,10 @@ O usuário não é engenheiro: explique em português direto, mostre prova (foto
 godot --path . --resolution 1280x720          # cena principal: scenes/jogo.tscn
 ```
 
-Teclas: WASD andar, Shift correr, Espaço pular, J golpe, K rolar, I inventário, M mapa, E falar/montar/interagir, F Fagulha voar, Esc solta o mouse.
-Modo Admin (nó `scripts/jogo/admin.gd`): F1 a F8 teleportam para cada região, F9 muda a hora, F10 muda o tempo, F11 liga o Drone (câmera livre sem o Torin).
+Ao abrir, aparece o menu principal (Continuar, Novo jogo, Opções, Sair). O jogo salva sozinho no fim de cada missão (`user://salvamento.json`).
+
+Teclas: WASD andar, Shift correr, Espaço pular, J golpe (3 em sequência), L golpe forte, K rolar, Q trava a mira, I inventário, M mapa (roda do mouse dá zoom), E falar/montar/forjar, F Fagulha voar, Esc pausa.
+Modo Admin (só na versão de desenvolvimento, `scripts/jogo/admin.gd`): F1 a F8 teleportam para cada região, F9 muda a hora, F10 muda o tempo, F11 liga o Drone (câmera livre sem o Torin).
 
 Depois de criar um script com `class_name` novo, rode uma vez `godot --headless --path . --import`, senão o Godot não acha a classe.
 
@@ -47,21 +49,29 @@ O mundo é contínuo: 8 regiões (Refúgio do Pinhal, Pomar Alto, Bosque Velado,
 | Varredura do mundo sem o Torin (buraco, água, seres no chão) | `godot --headless --path . --script res://tools/drone_auditoria.gd -- nome_da_etapa` |
 | Agente que anda do Refúgio ao Castelo com teclas reais | `godot --path . --resolution 1280x720 --script res://tools/percurso_real.gd` |
 | Abrir o jogo com um lobo ao lado do Torin | `godot --path . --resolution 1280x720 --script res://tools/abrir_com_lobo.gd` |
-| Testes sem janela | `godot --headless --path . --script res://tools/teste_mundo.gd` (e os outros `teste_*.gd`) |
+| Suíte inteira sem janela (sai com 1 se algo falhar) | `tools/rodar_suite.sh` (ou só alguns: `tools/rodar_suite.sh teste_combate teste_salvar`) |
+| Pacote para a Unreal | `godot --headless --path . --script res://tools/exportar_unreal.gd` (grava `exportar_unreal/`) |
 
-## Estado em 24/11/2026 (resumo; o detalhe está em `docs/SESSAO-2026-11-23.md`)
+## Estado em 29/11/2026 (detalhe em `docs/AUDITORIA-2026-11-29.md`)
 
-Funciona: campanha principal jogável do início ao fim por testes de marco, mundo contínuo, 3 fases do Fagulha, montaria, clima, NPCs com rotina e medo, Drone/Admin.
+Funciona e tem teste:
+- Campanha inteira e mundo contínuo com 21 povoados ligados por estradas.
+- Combate com combo, golpe forte, fôlego, rolamento e mira travada; inimigos que enxergam, contornam e desistem.
+- Salvar e carregar, menus, morte com volta ao ponto salvo.
+- Forja da Brenn.
+- Mapa com zoom.
+- Pacote para a Unreal.
 
-**Problemas conhecidos, não resolvidos:**
-- O mundo ainda é um corredor norte-sul. O usuário pediu mundo aberto com diversidade, e mandou uma referência de mapa que ainda não foi localizada.
-- Textura e animação de todos os animais continuam ruins (cor chapada). Só os olhos foram feitos (11 espécies).
-- O lobo ainda tem o corpo alongado demais e olhos levemente assimétricos.
-- O percurso real Refúgio→Castelo está **REPROVADO**: o Torin trava em x=-160 indo para o leste vindo do Pomar.
-- `tools/teste_caca.gd` é instável (o lobo às vezes não ataca a vaca no curral), já no commit anterior.
-- Árvores, grama, drops no chão, casas repetidas e vilas: só foram fotografados, não ajustados.
-- A branch `reconstrucao` **não foi fundida** na `fundacao`.
+A suíte (`tools/rodar_suite.sh`) e a varredura do Drone passam.
+
+Ainda falta:
+- Modelos próprios dos chefes e da flecha, golpes de espada próprios.
+- Licença dos dragões.
+- Textura e animação dos animais, som.
+- Estilo visual unificado.
+- Relevo de verdade (o chão é quase plano).
+- A parte do Império na proposta de mapa aberto.
 
 ## Branches
 
-`fundacao` é a base aprovada. `reconstrucao` é o trabalho atual (baseline na tag `baseline-reconstrucao`, ver `BASELINE.md`). Nunca commitar direto na `main`/`fundacao`; commits em português, descritivos.
+`reconstrucao` é a base no GitHub (não existem `main` nem `fundacao`). O trabalho de 29/11 está em `claude/blissful-hamilton-x79asp`. Commits em português, descritivos.

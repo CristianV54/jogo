@@ -7,7 +7,7 @@ Idioma de trabalho: português do Brasil. Explicar arquitetura em linguagem dire
 
 ## Comece por aqui (para quem abre este repositório pela primeira vez)
 
-Leia `README.md`, depois `docs/SESSAO-2026-11-23.md` (o que foi feito, os erros e o que falta; **estado atual: NÃO MERGE**) e `docs/MAPA-DO-TRABALHO.md` (índice de ferramentas, documentos e pendências). Fotos dos ajustes: `docs/ajustes/`.
+Leia `README.md`, depois `docs/AUDITORIA-2026-11-29.md` (auditoria, plano e o que foi feito em 29/11) e `docs/MAPA-DO-TRABALHO.md` (índice de ferramentas, documentos e pendências). Fotos dos ajustes: `docs/ajustes/`.
 
 ## Fundação (aprovada)
 
@@ -40,11 +40,13 @@ Leia `README.md`, depois `docs/SESSAO-2026-11-23.md` (o que foi feito, os erros 
   3. Ignis-Maw (dragão ancestral corrompido pelo ferro negro)
   4. Imperador Solon (chefe final, castelo central)
 
+Nomes propostos e aceitos por delegação em 29/11/2026: Rio Coroado (rio do Império, na proposta de mapa), Estrada da Beira-Rio, Estrada da Névoa, Estrada do Vale, Trilha da Velha, Caminho do Vale Oculto; peças da forja: Gibão de couro, Fio de presa, Manto de lã, Placas de aço imperial, Guarda e gume de aço.
+
 Mudou um nome? Atualizar aqui e varrer o projeto inteiro. Nomes de outros lugares, bestas comuns e NPCs menores ainda não foram definidos: propor e aprovar antes de usar.
 
 ## Leis do jogo e auditoria
 
-Ler `docs/LEIS-DO-JOGO.md` antes de mexer no mundo: as regras que nunca podem ser quebradas e o teste de cada uma. A varredura do mundo todo sem o Torin é `tools/drone_auditoria.gd` (relatórios em `docs/auditoria/`, um por etapa). Branch de trabalho da reconstrução: `reconstrucao` (baseline na tag `baseline-reconstrucao`, ver `BASELINE.md`). Nunca declarar uma etapa pronta por uma foto só: rodar a suíte inteira e a varredura.
+Ler `docs/LEIS-DO-JOGO.md` antes de mexer no mundo: as regras que nunca podem ser quebradas e o teste de cada uma. A varredura do mundo todo sem o Torin é `tools/drone_auditoria.gd` (relatórios em `docs/auditoria/`, um por etapa). Branch base: `reconstrucao` (o baseline é o commit `96c0557`; a tag citada em `BASELINE.md` não existe no GitHub). Nunca declarar uma etapa pronta por uma foto só: rodar `tools/rodar_suite.sh` e a varredura.
 
 ## Regras de trabalho
 
@@ -97,23 +99,30 @@ ReinoDeCinzas/
   docs/
 ```
 
-## Estado atual
+## Estado atual (29/11/2026)
 
-- Fundação, história e nomes aprovados. Godot e Blender conferidos.
-- Projeto Godot criado na raiz (`project.godot`). Primeiro asset validado: `assets/models/criaturas/fagulha/fagulha.glb` (movimento base: Walk, Run, Idle, Fly em loop). Detalhes e pendências em `assets/ASSETS.md`. Ferramentas em `tools/fagulha/`, evidências em `docs/validacao/fagulha/`.
-- `wip/` é laboratório e fica fora do Godot (`wip/.gdignore`): ali ficam o esboço de dragão esculpido por código (descartado em favor da base rigada) e os testes antigos. Não apagar sem o usuário pedir.
-- Referências de anatomia (só leitura, nunca copiar a malha): dragões em `/Volumes/Extreme SSD/JOGO/modelos-3d/baixados_usuario/dragoes/` e em `~/Downloads`.
-- Cena de teste montada e validada (`scenes/teste/cena_teste.tscn`): câmera em 3ª pessoa (`scripts/camera`), jogador com WASD e Shift (`scripts/jogador`), Fagulha que segue o jogador e voa com a tecla F (`scripts/criaturas`). Teste automático: `godot --path . --resolution 1280x720 --script res://tools/teste_cena.gd` (log e capturas em `docs/validacao/cena_teste/`).
-- Fase A concluída: Torin, Vane e Brenn são humanoides reais (pacotes CC0 do Quaternius: base, trajes, animações), com o mesmo esqueleto de 65 ossos e 43 animações compartilhadas. O `PLACEHOLDER_Torin` foi substituído. Registro em `assets/ASSETS.md`; geração em `tools/personagens/`.
-- Fases B a D (21/11/2026): mundo jogável de ponta a ponta. `scenes/jogo.tscn` é a cena principal (jogador, Fagulha, câmera, interface); as áreas ficam em `scenes/areas/`; inimigos em `scenes/inimigos/`. Teste de jogada completa: `godot --path . --resolution 1280x720 --script res://tools/teste_jogo.gd` (evidências em `docs/validacao/jogo/`).
-- NPCs menores propostos por mim (não aprovados antes): Orin (vigia), Tessa (cozinheira), Dorn (lenhador), Mira (caçadora). Criaturas comuns: Lobo-cinza e Javali Couraçado (ver `assets/ASSETS.md`) e Filhote de Asa.
-- Animais (21/11/2026): vaca, cavalo, ovelha, porco e cão povoam o Refúgio (`scripts/criaturas/animal_vila.gd`, gerados por `tools/criaturas/gerar_animais.py`). Faltam galinha, cervo, urso, coelho, aves, peixes, aranha, wyvern e cão de guerra.
-- Lobo e javali têm silhueta própria (versão 1, ver `assets/ASSETS.md`).
-- Interiores com móveis reais (Fantasy Props MegaKit, CC0), dano em animais e NPCs, montaria no cavalo e no Fagulha (E para montar; no dragão, Espaço sobe e C desce). Testes: `tools/teste_montaria_dano.gd` e `tools/teste_moveis.gd`.
-- Drops (carne, couro, lã, presa) com inventário, pelagens variadas, fogo que queima, portas que abrem e fecham, chão com capim e flores, cavalo que pula e animação de montar (ver `assets/ASSETS.md`). Teste: `tools/teste_montaria_dano.gd`.
-- Inventário do jogador (tecla I): grade com ícones, descrição e uso (carne cura 20). Teste: `tools/teste_inventario.gd`.
-- Colisão de seres vivos (animais, pessoas, Fagulha) e peças do cenário: ver `assets/ASSETS.md`. Testes só quando a mudança pedir e uma vez (o usuário reclamou de demora).
-- NPCs com rotinas de trabalho (ferreiro, lenhador, cozinheira, vigia, caçadora, líder): ver `assets/ASSETS.md`.
-- Campanha por marcos segundo a Bíblia expandida (ver `assets/ASSETS.md`, seção Campanha). Marcos 1 (missões), 2 (Refúgio como vila), 3 (Pomar Alto, C1-M2 a M4, Fagulha ferida), 4 (Bosque Velado e Mina, C2-M1 a M4) 5 (Acampamento da Ruptura e Fortaleza de Ferrogris, C3-M1 a M4) 6 (Cratera de Ignis, C4-M1 a M4) e 7 (Valdoria e o Castelo Imperial, C5-M1 a M4, com epílogo) feitos: a campanha principal está jogável do início ao fim. Auditoria do mundo feita em 22/11 (ver `assets/ASSETS.md`, seção Auditoria): rodar `tools/auditoria_mundo.gd`, `tools/auditoria_portais.gd` e `tools/teste_cadeia.gd` ao fim de cada marco; mapa do mundo na tecla M. Rios e vales escavados no terreno com pontes (ver `assets/ASSETS.md`, seção Vales e rios). Mundo contínuo sem portais (regiões ligadas por estradas, rios, pontes, povoados e fazendas), clima com dia e noite, tempestade e NPCs com horário (ver seção Mundo contínuo). Ao fim de cada marco rodar também `tools/auditoria_continua.gd` e `tools/teste_mundo.gd`. Mundo aberto (cristas de rocha com vão só nas barreiras, 21 povoados, NPCs que fogem de monstros): ver `assets/ASSETS.md`, seção Mundo aberto; rodar também `tools/auditoria_cercos.gd`, `tools/auditoria_buracos.gd`, `tools/auditoria_logica.gd` (construção sobre construção, coisa dentro de campo, casa flutuando, gente na parede, porta bloqueada) e `tools/teste_medo.gd`. Regra de layout (pesquisada): casas e quintal junto à estrada, campo atrás da casa com cerca no eixo do próprio campo e portão para o quintal, feno junto ao celeiro, bebedouro dentro do curral, espantalho no meio do campo. Pendências gerais: sons de verdade, ciclo do dia, salvar/checkpoints, evolução do Fagulha, modelos próprios para os chefes.
-- Próximo: dar uso a couro/lã/presa (forja da Brenn, vender), salvar o inventário, corpo de lobo mais magro, dar silhueta própria aos chefes, mais golpes e animações de combate, interface com arte, interiores, mais regiões e a cidade de Valdoria de verdade.
-- 22 e 23/11/2026 (estabilização e correções visuais): relatório e erros em `docs/SESSAO-2026-11-23.md`. Criados `tools/bancada.gd` (fotografa cada item num mundo plano), `scripts/criaturas/olhos.gd` (olhos de 11 espécies), `tools/percurso_real.gd` (agente que anda do Refúgio ao Castelo; **reprovado**, trava em x=-160). Lobo girado e reduzido. Abertos: textura e animação dos animais, mapa aberto (o usuário mandou uma referência ainda não localizada), árvores, drops, vilas, `teste_caca` instável. A recomendação de merge foi retirada.
+O histórico até 24/11 está em `docs/HISTORICO.md`. A auditoria e o que foi feito em 29/11 estão em `docs/AUDITORIA-2026-11-29.md`.
+
+- **Destino:** o jogo vai para a Unreal Engine. Daqui vai o jogo decidido, testado e exportável. O código (GDScript) não vai. Pacote: `tools/exportar_unreal.gd` grava `exportar_unreal/` (relevo RAW 16 bits, posições de tudo, missões, itens, números do combate, malhas geradas; ver `exportar_unreal/LEIA-ME.md`).
+- **Branches:** `reconstrucao` é a base no GitHub. Não existem `main` nem `fundacao`, nem tags. Trabalho desta sessão: `claude/blissful-hamilton-x79asp`.
+- **Jogável do início ao fim:** 20 missões, 8 regiões, 21 povoados ligados por estradas (rede nova no oeste), Fagulha em 3 fases, montaria, clima, NPCs com rotina e medo.
+- **Combate:** combo de 3 golpes (J), golpe forte (L), fôlego (stamina), rolamento com proteção só no começo (K) e mira travada (Q).
+  - Golpe e mordida não atravessam parede.
+  - Inimigo enxerga, contorna, desiste longe e avisa (!) antes de atacar.
+  - Chefe fica tonto com o golpe forte.
+  - Flecha voa e dá para desviar.
+- **Progresso:**
+  - Salvar e carregar (`scripts/jogo/salvamento.gd`), com salvamento automático no fim de cada missão.
+  - Morte volta ao último ponto salvo e o chefe ferido volta inteiro.
+  - Forja da Brenn (E na bigorna): 5 peças com couro, lã, presa e aço.
+- **Interface:** menu principal, pausa (Esc), opções, tela de morte.
+  - Mapa (M) com zoom, arrastar, relevo, estradas com largura, neblina do que não foi visitado e marca do jogador.
+  - Ainda sem arte final, que será refeita na Unreal.
+- **Testes:** `tools/rodar_suite.sh` roda tudo sem janela e sai com 1 se algo falhar. A varredura do mundo é `tools/drone_auditoria.gd` (última: 0 achados).
+- **Pendências** (detalhe em `docs/AUDITORIA-2026-11-29.md`):
+  - Faltam modelos próprios dos chefes, golpes de espada próprios e o modelo da flecha (`PLACEHOLDER_Flecha`).
+  - Licença dos dragões.
+  - Textura e animação dos animais; som e música.
+  - Estilo visual misturado (pinheiro e pedra facetados, caixas no lugar de carroça e portão).
+  - O relevo do chão é quase plano (as serras são rochas, não terreno).
+  - A proposta de mapa aberto (`docs/mapa/PROPOSTA-MAPA-ABERTO.md`) só foi aplicada em parte. As regiões do Império ainda seguem em fila, porque cada área tem a entrada ao sul e a saída ao norte.

@@ -323,3 +323,73 @@ Mudanças no plano:
   - modelos conferidos e com licença;
   - um documento de cada sistema.
 - **Mapa:** a proposta está em `docs/mapa/PROPOSTA-MAPA-ABERTO.md` e espera aprovação.
+
+## 8. O que foi feito no mesmo dia (o Cristian pediu para fazer tudo sem esperar aprovação)
+
+Cada bloco foi testado e commitado na branch `claude/blissful-hamilton-x79asp`. O método está entre colchetes: [rodei], [olhei a foto], [li].
+
+| Bloco | O que mudou | Prova |
+|---|---|---|
+| Testes | Todo teste e auditoria sai com 1 quando falha. `tools/rodar_suite.sh` roda tudo. Saíram os portais mortos (`portal.gd`, `arena_chefe.gd`, `povoador.gd`, `auditoria_portais`, `teste_jogo`). O `teste_caca` esconde os outros bichos. O `teste_animais_obstaculos` foi atualizado: ele punha uma vaca dentro do depósito e não sabia da saída oeste. | [rodei] a suíte (seção 9) |
+| Trava nas bordas | O vértice do chão do mundo em cima da borda de uma região não desce mais 0,2 m (`terreno_mundo.gd`). | [rodei] `teste_borda`: 12 de 12. Sem a correção travavam 4 bordas (Pomar, Ferrogris e as duas da Estrada Imperial) |
+| Bigorna e Brenn | A bigorna estava dentro da parede da forja: saiu. A Brenn foi para o outro lado dela. | [rodei] `auditoria_logica` 0 e `teste_rotinas` |
+| Combate | Combo de 3 golpes, golpe forte, fôlego, rolamento que protege só 0,4 s, mira travada (Q), pausa de impacto e tremor no acerto. Golpe não atravessa parede nem acerta outro andar. | [rodei] `teste_combate` 18 de 18; [olhei] a mira sobre o lobo |
+| Inimigos | Só persegue quem vê; contorna parede; desiste longe e volta curado; aviso (!) antes de atacar; postura de chefe quebra com o golpe forte; colidem com gente, bicho e Fagulha; flecha voa (dá para desviar); mordida da caça só pela frente e sem cerca. | [rodei] `teste_combate`, `teste_caca`, `teste_marco5` |
+| Fagulha | A altura conta a partir do chão (`Mundo.chao_em`), não de zero. | [li]; `teste_fagulha` e `teste_fagulha_ambientes` passam |
+| Salvar | `scripts/jogo/salvamento.gd`. Salva sozinho no fim de cada missão, ao derrotar chefe e ao forjar, e pela pausa. Carregar refaz a campanha pelos caminhos do jogo, em silêncio. | [rodei] `teste_salvar` 16 de 16 |
+| Morte | Tela "Torin caiu", volta ao último ponto salvo, chefes feridos voltam inteiros. | [rodei] `teste_salvar`; [olhei] a foto |
+| Menus | Menu principal (só quando o jogo é aberto de verdade; os testes seguem sem menu), pausa (Esc), opções (volume, sensibilidade, tela cheia). | [olhei] as fotos |
+| Admin | F1 a F11 só existem na versão de desenvolvimento (`OS.is_debug_build()`). | [li] |
+| Mapa (M) | Reescrito: relevo com sombra, zoom (roda, + e -), arrastar, C centraliza, estradas com largura e borda (Imperial de pedra), rios na largura real, neblina do não visitado (vai no jogo salvo), marca do jogador (botão direito). | [olhei] as fotos de mapa inteiro e de perto |
+| Mundo | 5 estradas novas ligam os povoados do norte e do sul (antes 6 povoados não tinham caminho). A serra da fronteira deixou de ser reta. | [rodei] `auditoria_cercos`, `auditoria_continua`, `auditoria_buracos`, `auditoria_logica`, `teste_mundo` e `drone_auditoria` (0 achados) |
+| Forja | Forja da Brenn (E na bigorna): gibão, fio de presa, manto, placas de aço e guarda de aço, com couro, lã, presa e aço imperial. Itens sem uso ganharam uso. | [rodei] `teste_forja` 10 de 10; [olhei] a foto |
+| Unreal | `tools/exportar_unreal.gd` grava `exportar_unreal/`: relevo RAW 16 bits, posições de tudo, missões, itens, números do combate, malhas geradas em .glb e LEIA-ME. | [rodei] |
+| Docs | CLAUDE.md (estado curto, histórico em `docs/HISTORICO.md`), README, LEIS-DO-JOGO, MAPA-DO-TRABALHO e ASSETS.md (lista única de pendências de modelo). | [li] |
+
+**O que NÃO foi feito, e por quê:**
+- **Mudar as regiões do Império de lugar, como na proposta.** Cada área do Império foi construída com entrada ao sul e saída ao norte (estradas, portões, escadarias). Pô-las lado a lado pede refazer o interior de cada uma. Ficou a rede de estradas do oeste e a serra recortada.
+- **Relevo de verdade.** O chão vai de -5 a 12,6 m; as serras são rochas. Na Unreal o terreno pode ser esculpido sobre o relevo exportado.
+- **Modelos novos** (chefes, flecha, golpes de espada), **som** e **textura dos animais.** Pedem baixar ou modelar arquivos, e a regra é só com o OK do Cristian.
+- **Estilo visual unificado.** Depende da decisão de estilo (seção 6).
+
+## 9. Suíte final (rodada em 29-30/11/2026, `tools/rodar_suite.sh`, sem janela)
+
+```
+teste_missoes | PASSOU | 33s
+teste_cadeia | PASSOU | 41s
+teste_missoes_dados | PASSOU | 25s
+teste_marco3 | PASSOU | 43s
+teste_marco4 | PASSOU | 59s
+teste_marco5 | PASSOU | 97s
+teste_marco6 | PASSOU | 100s
+teste_marco7 | PASSOU | 90s
+teste_mundo | PASSOU | 33s
+teste_rio | PASSOU | 29s
+teste_medo | PASSOU | 60s
+teste_sono | PASSOU | 46s
+teste_cartaz | PASSOU | 25s
+teste_queda | PASSOU | 30s
+teste_caca | PASSOU | 53s
+teste_solidos | PASSOU | 130s
+teste_simulacao | PASSOU | 41s
+teste_rotinas | PASSOU | 53s
+teste_animais_obstaculos | PASSOU | 14s
+teste_fagulha | PASSOU | 48s
+teste_fagulha_ambientes | PASSOU | 110s
+teste_pulo | PASSOU | 8s
+teste_casas | PASSOU | 42s
+teste_montaria_dano | PASSOU | 77s
+teste_inventario | PASSOU | 30s
+teste_moveis | PASSOU | 35s
+teste_borda | PASSOU | 215s
+teste_salvar | PASSOU | 60s
+teste_combate | PASSOU | 61s
+teste_forja | PASSOU | 26s
+auditoria_continua | PASSOU | 31s
+auditoria_cercos | PASSOU | 29s
+auditoria_buracos | PASSOU | 27s
+auditoria_logica | PASSOU | 25s
+SUITE TUDO PASSOU
+```
+
+Mais `drone_auditoria -- reconstrucao_2911`: 0 bloqueadores, 0 críticos, 0 visuais, 0 menores (`docs/auditoria/RELATORIO_reconstrucao_2911.md`).
