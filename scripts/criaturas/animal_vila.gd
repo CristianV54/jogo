@@ -45,6 +45,7 @@ func _ready() -> void:
 	add_child(_visual)
 	_anim = _visual.find_child("AnimationPlayer", true, false)
 	_cabeca = _visual.find_child("Cabeca", true, false) as Node3D
+	SombraSuave.aplicar(_visual, especie)
 	VariacaoDeCores.aplicar(_visual, especie)
 	Acessorios.aplicar(_visual, acessorio)
 	Olhos.aplicar(_visual, especie)

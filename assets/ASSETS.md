@@ -354,3 +354,15 @@ Pedida pelo Cristian depois do Marco 7: casas sem teto, plantação que não par
 - **Uso:** o `Humanoide` ganhou `pecas_de_traje` (peças com esqueleto, vestidas nos mesmos ossos, com `tom_pecas`) e `item_cena`/`item_osso` (objeto preso a outro osso, como o escudo no antebraço esquerdo).
 - **Golpes próprios:** Gorath usa `u2/Sword_Heavy_Combo`, Kaelor `u2/Sword_Regular_C`, Solon `u2/Sword_Dash` e Vane `u2/Sword_Regular_A`.
 - **Fotos:** `tools/ver_chefes.gd` (bancada); cópias em `docs/validacao/pontos_fracos/chefes_*.png`.
+
+## Animais: cor, sombra e lobo (30/11/2026)
+- **Defeito antigo corrigido:** vaca, cavalo, ovelha e porco saíam todos **brancos** no jogo.
+  - Causa: a variação de pelagem tratava qualquer modelo com "cor de vértice" como pelagem pintada, e esses modelos têm essa cor toda branca.
+  - Agora só vale como pintada quando a cor de vértice varia de verdade (`VariacaoDeCores._pintado_por_vertice`).
+  - A pelagem sorteada por indivíduo voltou: vaca malhada preta ou vermelha, cavalos de várias cores etc.
+- **Sombra suave:** `scripts/criaturas/sombra_suave.gd` recalcula as normais dos animais e feras (média das faces em cada ponto).
+  - O modelo é o mesmo, mas deixa de parecer facetado.
+  - Ossos, pesos, cores e UV continuam iguais. Os dragões não entram.
+- **Lobo:** corpo encurtado 22% no comprimento (`lobo_visual.tscn`). Pela caixa dos ossos, agora tem 1,9 m de comprimento com o rabo e 0,85 m de altura.
+- **Fotos:** `docs/validacao/pontos_fracos/animais_cor_e_sombra.jpg` e `lobo_proporcao.jpg`.
+- **Continua pendente:** a flecha (`PLACEHOLDER_Flecha`). O pacote de armas com flecha está no Google Drive, que recusou o download (cota excedida); tentar de novo mais tarde.

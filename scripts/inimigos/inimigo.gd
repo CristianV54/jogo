@@ -62,6 +62,7 @@ func _ready() -> void:
 	visual.rotation_degrees.y = 180.0
 	visual.scale = Vector3.ONE * escala_visual
 	add_child(visual)
+	SombraSuave.aplicar(visual, especie)
 	VariacaoDeCores.aplicar(visual, especie)
 	Acessorios.aplicar(visual, acessorio)
 	Olhos.aplicar(visual, especie)

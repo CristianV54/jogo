@@ -74,7 +74,7 @@ static func aplicar(raiz: Node3D, especie: String) -> void:
 			if base == null:
 				continue
 			var m := base.duplicate() as StandardMaterial3D
-			if malha.mesh.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR != 0:   # pelagem pintada por vértice (o lobo): mantém
+			if _pintado_por_vertice(malha.mesh, i):   # pelagem pintada por vértice (o lobo): mantém
 				m.vertex_color_use_as_albedo = true
 				m.albedo_color = Color.WHITE
 				malha.set_surface_override_material(i, m)
@@ -88,6 +88,26 @@ static func aplicar(raiz: Node3D, especie: String) -> void:
 			m.uv1_triplanar = true
 			m.uv1_scale = Vector3.ONE * 0.5
 			malha.set_surface_override_material(i, m)
+
+
+static var _pintura := {}
+
+
+## A superfície tem pelagem pintada por vértice de verdade? Os animais de fazenda trazem cor de vértice toda branca (só o
+## formato): nesses a cor vem do material, senão o bicho sai todo branco.
+static func _pintado_por_vertice(malha: Mesh, i: int) -> bool:
+	if malha.surface_get_format(i) & Mesh.ARRAY_FORMAT_COLOR == 0:
+		return false
+	var chave := "%d:%d" % [malha.get_instance_id(), i]
+	if not _pintura.has(chave):
+		var cores: PackedColorArray = malha.surface_get_arrays(i)[Mesh.ARRAY_COLOR]
+		var pintado := false
+		for c in cores:
+			if c.r < 0.98 or c.g < 0.98 or c.b < 0.98:
+				pintado = true
+				break
+		_pintura[chave] = pintado
+	return _pintura[chave]
 
 
 ## Ruído em tons de cinza claro, que escurece a cor aos pontos: dá a aparência de pelo.
