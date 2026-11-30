@@ -94,7 +94,6 @@ func _multimesh(malha: Mesh, transformacoes: Array[Transform3D], nome_no: String
 	var inst := MultiMeshInstance3D.new()
 	inst.name = nome_no
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	add_child(inst)
 
 
@@ -246,12 +245,10 @@ func _fogueira() -> void:
 	var f := Node3D.new()
 	f.name = "Fogueira"
 	add_child(f)
-	var mat := FabricaNatureza.material()
 	for i in 8:
 		var ang := TAU * i / 8.0
 		var mi := MeshInstance3D.new()
 		mi.mesh = FabricaNatureza.pedra(3.0 + i)
-		mi.material_override = mat
 		mi.scale = Vector3.ONE * 0.38
 		mi.position = Vector3(cos(ang) * 1.1, 0.0, sin(ang) * 1.1)
 		f.add_child(mi)
@@ -269,7 +266,6 @@ func _fogueira() -> void:
 	for i in 3:
 		var tora := MeshInstance3D.new()
 		tora.mesh = FabricaNatureza.toras()
-		tora.material_override = mat
 		tora.scale = Vector3(0.7, 0.55, 0.7)
 		tora.rotation = Vector3(deg_to_rad(65.0), TAU * i / 3.0, 0.0)
 		tora.position = Vector3(0, 0.15, 0)
@@ -303,12 +299,10 @@ func _adereços() -> void:
 		p.add_to_group("props_solidos")
 		Solidos.colidir_com(p, solidos, 0.92)
 	# pilha de lenha do Dorn
-	var mat := FabricaNatureza.material()
 	for fila in 3:
 		for i in 4 - fila:
 			var t := MeshInstance3D.new()
 			t.mesh = FabricaNatureza.toras()
-			t.material_override = mat
 			t.rotation = Vector3(0.0, 0.0, deg_to_rad(90.0))
 			t.position = Vector3(19.5 + (i + fila * 0.5) * 0.4, 0.2 + fila * 0.33, -26.0)
 			add_child(t)
@@ -536,7 +530,6 @@ func _clareira_do_pinhal() -> void:
 		var a := TAU * i / 9.0
 		var pedra := MeshInstance3D.new()
 		pedra.mesh = FabricaNatureza.pedra(5.0 + i)
-		pedra.material_override = FabricaNatureza.material()
 		pedra.scale = Vector3.ONE * 1.1
 		var px := CLAREIRA.x + cos(a) * 10.5
 		var pz := CLAREIRA.z + sin(a) * 10.5

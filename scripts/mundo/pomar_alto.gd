@@ -94,7 +94,6 @@ func _floresta() -> void:
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "Pinheiros"
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	add_child(inst)
 	Mundo.paredes_de_borda(self, TAM, _solidos)
 

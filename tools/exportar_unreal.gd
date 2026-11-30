@@ -209,10 +209,14 @@ func _dados_do_jogo() -> void:
 
 ## As malhas feitas por código não têm arquivo: grava cada uma em .glb para a Unreal importar.
 func _modelos_gerados() -> void:
-	var malhas := {"pinheiro": FabricaNatureza.pinheiro(), "folhosa": FabricaNatureza.folhosa(), "morta": FabricaNatureza.morta(), "toras": FabricaNatureza.toras(),
-		"arbusto": FabricaNatureza.arbusto(2.0), "pedra": FabricaNatureza.pedra(5.0), "cogumelo": FabricaNatureza.cogumelo()}
-	for nome in malhas:
-		_gravar_glb(nome, malhas[nome])
+	var funcoes := {"pinheiro": FabricaNatureza.pinheiro, "folhosa": FabricaNatureza.folhosa, "morta": FabricaNatureza.morta,
+		"pedra": FabricaNatureza.pedra, "arbusto": FabricaNatureza.arbusto}
+	for tipo in funcoes:   # árvores e pedras na altura usada no jogo (o original está em assets/models/cenario/natureza)
+		for v in FabricaNatureza.variantes(tipo):
+			var m: ArrayMesh = (funcoes[tipo] as Callable).call(v)
+			_gravar_glb(m.resource_name, m)
+	_gravar_glb("cogumelo_0", FabricaNatureza.cogumelo())
+	_gravar_glb("toras", FabricaNatureza.toras())
 
 
 func _gravar_glb(nome: String, malha: Mesh) -> void:
@@ -221,8 +225,10 @@ func _gravar_glb(nome: String, malha: Mesh) -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = nome
 	mi.mesh = malha
-	if malha.get_surface_count() > 0 and malha.surface_get_material(0) == null:
-		mi.material_override = FabricaNatureza.material()
+	if malha.get_surface_count() > 0 and malha.surface_get_material(0) == null:   # plantações: cor por vértice
+		var m := StandardMaterial3D.new()
+		m.vertex_color_use_as_albedo = true
+		mi.material_override = m
 	raiz.add_child(mi)
 	var doc := GLTFDocument.new()
 	var estado := GLTFState.new()

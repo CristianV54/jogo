@@ -73,7 +73,6 @@ func _montar_entulho() -> void:
 	for k in 14:
 		var pedra := MeshInstance3D.new()
 		pedra.mesh = FabricaNatureza.pedra(float(k))
-		pedra.material_override = FabricaNatureza.material()
 		pedra.position = Vector3(rng.randf_range(-largura / 2.0, largura / 2.0), 0.0, rng.randf_range(-0.8, 0.8))
 		var e := rng.randf_range(1.6, 3.2)
 		pedra.scale = Vector3(e, e * 1.3, e)
@@ -84,21 +83,11 @@ func _montar_entulho() -> void:
 
 func _montar_carrocas() -> void:
 	var n := int(largura / 4.0)
-	for k in n:
-		var x := -largura / 2.0 + 2.0 + k * 4.0
-		_caixa(_visual, Vector3(x, 1.0, 0.0), Vector3(3.4, 1.6, 2.2), Color(0.12, 0.09, 0.09), 0.1 * (k % 3 - 1))
-		_caixa(_visual, Vector3(x, 2.2, 0.2), Vector3(2.6, 0.8, 1.6), Color(0.45, 0.1, 0.08), 0.0)
-		for lado in [-1.0, 1.0]:
-			var roda := MeshInstance3D.new()
-			var c := CylinderMesh.new()
-			c.top_radius = 0.7
-			c.bottom_radius = 0.7
-			c.height = 0.2
-			c.material = _mat(Color(0.25, 0.17, 0.1))
-			roda.mesh = c
-			roda.position = Vector3(x + lado * 1.4, 0.7, 1.0)
-			roda.rotation.z = PI / 2.0
-			_visual.add_child(roda)
+	for k in n:   # carroças do kit da vila, tombadas de lado, uma encostada na outra
+		var carroca := ConstrutorCasa.peca("Prop_Wagon")
+		carroca.position = Vector3(-largura / 2.0 + 2.0 + k * 4.0, 0.9, 0.0)
+		carroca.rotation = Vector3(0.0, PI / 2.0 + 0.15 * (k % 3 - 1), PI / 2.0 * (1.0 if k % 2 == 0 else -1.0))
+		_visual.add_child(carroca)
 	for k in 3:   # bandeira negra do Império
 		_caixa(self, Vector3(-largura / 2.0 + 3.0 + k * (largura / 3.0), 4.0, 0.0), Vector3(0.15, 8.0, 0.15), Color(0.2, 0.15, 0.1))
 		_caixa(self, Vector3(-largura / 2.0 + 3.6 + k * (largura / 3.0), 6.4, 0.0), Vector3(1.0, 1.4, 0.05), Color(0.08, 0.07, 0.09))

@@ -85,24 +85,18 @@ func _muralhas() -> void:
 		_rocha(p, 1.6, true, 11.0 + p.x)
 
 
-func _carroca(pos: Vector2, giro: float, cor: Color) -> void:
-	var y := _y(pos)
-	var madeira := VilaRefugio._mat(Color(0.3, 0.2, 0.11))
-	VilaRefugio._caixa(Vector3(pos.x, y + 0.9, pos.y), Vector3(2.2, 0.8, 3.6), VilaRefugio._mat(cor), true, giro)
-	var f := Vector2(sin(giro), cos(giro))
-	var r := Vector2(cos(giro), -sin(giro))
-	for lado in [-1.0, 1.0]:
-		for fr in [-1.0, 1.0]:
-			var q: Vector2 = pos + r * lado * 1.2 + f * fr * 1.1
-			var roda := VilaRefugio._cilindro(Vector3(q.x, y + 0.5, q.y), 0.5, 0.18, madeira, false, 10)
-			roda.rotation = Vector3(0.0, giro, PI / 2.0)
-	var carga := pos + f * 0.4
-	VilaRefugio._caixa(Vector3(carga.x, y + 1.6, carga.y), Vector3(1.4, 0.9, 1.6), VilaRefugio._mat(Color(0.45, 0.35, 0.2)), false, giro)
+## Carroça do kit da vila (Prop_Wagon), com colisão.
+func _carroca(pos: Vector2, giro: float) -> void:
+	var carroca := ConstrutorCasa.peca("Prop_Wagon")
+	carroca.position = Vector3(pos.x, _y(pos), pos.y)
+	carroca.rotation.y = giro
+	add_child(carroca)
+	Solidos.colidir_com(carroca, _solidos, 0.92)
 
 
 func _fila_de_carrocas() -> void:
 	for k in 6:   # fila de carroças esperando para entrar, na pista da esquerda
-		_carroca(Vector2(-9.0, PORTAO_Z + 12.0 + k * 9.0), PI + sin(k) * 0.05, [Color(0.4, 0.28, 0.16), Color(0.32, 0.22, 0.14), Color(0.44, 0.3, 0.18)][k % 3])
+		_carroca(Vector2(-9.0, PORTAO_Z + 12.0 + k * 9.0), PI + sin(k) * 0.05)
 	_placa_em_poste(Vector2(-14.0, PORTAO_Z + 6.0), "Inspeção imperial: fila aqui")
 
 

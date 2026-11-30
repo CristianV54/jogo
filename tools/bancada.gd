@@ -127,7 +127,7 @@ func _listar() -> void:
 	for f in DirAccess.get_files_at("res://assets/models/armas"):
 		if f.ends_with(".glb"):
 			_add("armas", f.get_basename(), _glb("res://assets/models/armas/" + f), Vector3(0, 0, 1), false)
-	# --- natureza feita em código ---
+	# --- natureza (Stylized Nature MegaKit, na altura do jogo) e toras ---
 	var nat := {"pinheiro": FabricaNatureza.pinheiro, "folhosa": FabricaNatureza.folhosa, "arvore_morta": FabricaNatureza.morta,
 		"pedra": FabricaNatureza.pedra, "arbusto": FabricaNatureza.arbusto, "toras": FabricaNatureza.toras, "cogumelo": FabricaNatureza.cogumelo}
 	for k in nat:
@@ -135,7 +135,6 @@ func _listar() -> void:
 		_add("natureza", k, func() -> Node3D:
 			var m := MeshInstance3D.new()
 			m.mesh = fn.call()
-			m.material_override = FabricaNatureza.material()
 			return m, Vector3(0, 0, 1), k in ["pinheiro", "folhosa", "arvore_morta"])
 	# --- móveis e peças de casa (Fantasy Props e Village) ---
 	for f in DirAccess.get_files_at("res://assets/models/cenario/moveis"):

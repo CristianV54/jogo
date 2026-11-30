@@ -78,7 +78,6 @@ func _floresta(tentativas: int, livre: Callable) -> void:
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "Pinheiros"
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	add_child(inst)
 
 
@@ -87,7 +86,6 @@ func _floresta(tentativas: int, livre: Callable) -> void:
 func _rocha(pos: Vector2, escala: float, colidir := true, semente := 1.0) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = FabricaNatureza.pedra(semente)
-	mi.material_override = FabricaNatureza.material()
 	mi.scale = Vector3(escala, escala * 1.1, escala)
 	mi.position = Vector3(pos.x, _y(pos) - 0.2, pos.y)
 	mi.rotation.y = _rng.randf() * TAU

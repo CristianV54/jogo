@@ -504,6 +504,24 @@ func _mar() -> void:
 
 
 ## Cristas de rocha (muralhas naturais com vão só onde há barreira) e a borda do mundo.
+const TIPOS_MATA := ["pinheiro", "folhosa", "morta", "arbusto", "pedra", "cogumelo"]
+
+
+## Variação de cada planta pela posição (não gasta o sorteio do mundo: as árvores ficam nos mesmos lugares).
+func _variante(tipo: String, x: float, z: float) -> int:
+	return absi(int(x * 7.0) + int(z * 13.0)) % FabricaNatureza.variantes(tipo)
+
+
+func _malha_da_mata(tipo_i: int, variante: int) -> Mesh:
+	match tipo_i:
+		0: return FabricaNatureza.pinheiro(variante)
+		1: return FabricaNatureza.folhosa(variante)
+		2: return FabricaNatureza.morta(variante)
+		3: return FabricaNatureza.arbusto(variante)
+		4: return FabricaNatureza.pedra(variante)
+	return FabricaNatureza.cogumelo()
+
+
 func _cristas() -> void:
 	var rocha := FabricaNatureza.pedra(3.0)
 	var transf: Array[Transform3D] = []
@@ -563,7 +581,6 @@ func _cristas() -> void:
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "RochasDasCristas"
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	add_child(inst)
 
 
@@ -612,7 +629,7 @@ func _floresta() -> void:
 				var tp := Biomas.tipo(bioma, _rng.randf())
 				var s := _rng.randf_range(0.8, 1.7) if tp != 3 else _rng.randf_range(0.7, 1.4)
 				var t := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(s, s * _rng.randf_range(0.9, 1.2), s)), Vector3(x, y - 0.15, z))
-				var kk := k + str(tp)
+				var kk := k + str(tp) + "v" + str(_variante(TIPOS_MATA[tp], x, z))
 				if not tiles.has(kk):
 					tiles[kk] = []
 				(tiles[kk] as Array).append(t)
@@ -623,7 +640,7 @@ func _floresta() -> void:
 			elif _rng.randf() <= float(Biomas.PEDRAS[bioma]):   # pedra solta (e com tronco/colisão se for grande)
 				var tam := _rng.randf_range(0.5, 1.6) * (1.6 if bioma == "cratera" or bioma == "ferrogris" else 1.0)
 				var tr := Transform3D(Basis(Vector3.UP, _rng.randf() * TAU).scaled(Vector3(tam, tam * _rng.randf_range(0.6, 1.0), tam)), Vector3(x, y - 0.2 * tam, z))
-				var kk := k + "4"
+				var kk := k + "4v" + str(_variante("pedra", x, z))
 				if not tiles.has(kk):
 					tiles[kk] = []
 					cores_pedra[kk] = []
@@ -632,7 +649,7 @@ func _floresta() -> void:
 				if tam > 0.9:
 					arvores.adicionar(x, z, 0.55 * tam)
 			elif Biomas.COGUMELOS.has(bioma) and _rng.randf() <= float(Biomas.COGUMELOS[bioma]):
-				var kk := k + "5"
+				var kk := k + "5v0"
 				if not tiles.has(kk):
 					tiles[kk] = []
 				for c in _rng.randi_range(3, 6):
@@ -651,16 +668,15 @@ func _floresta() -> void:
 				continue
 			img.set_pixel(gx, gz, Color(0.85, 0.77, 0.58).lerp(Color(0.5, 0.58, 0.36), clampf(mata[gz * gw + gx] / 6.0, 0.0, 1.0)))
 	mapa_floresta = ImageTexture.create_from_image(img)
-	var malhas := [FabricaNatureza.pinheiro(), FabricaNatureza.folhosa(), FabricaNatureza.morta(), FabricaNatureza.arbusto(2.0), FabricaNatureza.pedra(5.0), FabricaNatureza.cogumelo()]
-	var mat := FabricaNatureza.material()
 	var total := 0
 	for kk in tiles:   # um MultiMesh por bloco de 160 m e por tipo: o motor esconde os distantes e os fora da tela
 		var lista: Array = tiles[kk]
-		var tipo_i := int(String(kk).split(",")[2])
+		var parte := String(kk).split(",")[2].split("v")
+		var tipo_i := int(parte[0])
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.use_colors = tipo_i == 4
-		mm.mesh = malhas[tipo_i]
+		mm.mesh = _malha_da_mata(tipo_i, int(parte[1]))
 		mm.instance_count = lista.size()
 		for i in lista.size():
 			mm.set_instance_transform(i, lista[i])
@@ -669,7 +685,6 @@ func _floresta() -> void:
 		var inst := MultiMeshInstance3D.new()
 		inst.name = "Mata_" + String(kk).replace(",", "_")
 		inst.multimesh = mm
-		inst.material_override = mat
 		inst.visibility_range_end = 420.0 if tipo_i < 3 else 200.0
 		if tipo_i >= 4:
 			inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

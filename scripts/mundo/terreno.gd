@@ -349,7 +349,6 @@ func _pedras_da_margem(pai: Node3D, r: Dictionary) -> void:
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "PedrasDaMargem"
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # as sombras do sol (4 faixas) multiplicavam o custo
 	inst.visibility_range_end = 70.0   # pedrinha de margem só importa de perto
 	inst.visibility_range_end_margin = 10.0

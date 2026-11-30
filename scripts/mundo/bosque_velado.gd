@@ -142,7 +142,6 @@ func _floresta() -> void:
 	var inst := MultiMeshInstance3D.new()
 	inst.name = "Pinheiros"
 	inst.multimesh = mm
-	inst.material_override = FabricaNatureza.material()
 	add_child(inst)
 	Mundo.paredes_de_borda(self, TAM, _solidos)
 
@@ -152,7 +151,6 @@ func _floresta() -> void:
 func _rocha(pos: Vector2, escala: float, colidir := true, semente := 1.0) -> void:
 	var mi := MeshInstance3D.new()
 	mi.mesh = FabricaNatureza.pedra(semente)
-	mi.material_override = FabricaNatureza.material()
 	mi.scale = Vector3(escala, escala * 1.1, escala)
 	mi.position = Vector3(pos.x, _y(pos) - 0.2, pos.y)
 	mi.rotation.y = _rng.randf() * TAU
@@ -374,11 +372,9 @@ func _encosta() -> void:
 	_bandeira(Vector2(-4, -8))
 	_bandeira(Vector2(4, -8))
 	# fachada da mina: dois pilares de pedra, lintel e boca escura (a passagem no meio fica livre)
-	var mat := FabricaNatureza.material()
 	for lado in [-1, 1]:
 		var p := MeshInstance3D.new()
 		p.mesh = FabricaNatureza.pedra(9.0 + lado)
-		p.material_override = mat
 		p.scale = Vector3(4.0, 9.0, 4.0)
 		p.position = Vector3(lado * 7.0, _y(Vector2(lado * 7.0, -47.0)) - 0.2, -47.0)
 		add_child(p)
@@ -391,7 +387,6 @@ func _encosta() -> void:
 		_solidos.add_child(cs)
 	var lintel := MeshInstance3D.new()
 	lintel.mesh = FabricaNatureza.pedra(21.0)
-	lintel.material_override = mat
 	lintel.scale = Vector3(9.0, 2.2, 3.4)
 	lintel.position = Vector3(0, _y(Vector2(0, -47)) + 8.0, -47.0)
 	add_child(lintel)

@@ -330,3 +330,14 @@ Pedida pelo Cristian depois do Marco 7: casas sem teto, plantação que não par
   - golpes de espada A, B e C e as voltas à guarda, combo pesado, investida, bloqueio, recuo;
   - colher, plantar, regar, cortar árvore, comer, abrir baú, escalar.
 - **Uso:** no `Humanoide`, a biblioteca entra com o prefixo `u2/`. O combo do Torin usa A, B e C, o golpe forte usa o pesado e o bloqueio fica no H.
+
+## cenario/natureza (30/11/2026)
+- **Origem e licença:** *Stylized Nature MegaKit (Standard)*, Quaternius, **CC0**. Baixado em quaternius.itch.io; licença em `LICENSE_CC0_Quaternius.txt`.
+- **Modelos usados (15):** Pine_1/3/5, CommonTree_1/3, DeadTree_1/3, TwistedTree_1, Rock_Medium_1/2/3, Bush_Common, Bush_Common_Flowers, Mushroom_Common e Fern_1.
+  - Texturas reduzidas para 1024 px, com o mesmo conteúdo.
+- **Estilo:** pintado e suave, o mesmo dos personagens. Substitui os pinheiros, árvores e pedras facetados que eram feitos por código.
+- **Uso:** `FabricaNatureza` copia a malha na altura que o jogo já usava (pinheiro 7,7 m, folhosa 5,5 m, morta 4,5 m, pedra 0,86 m), então escala e colisão continuam valendo.
+  - Tem 2 ou 3 variações por tipo, sorteadas pela posição.
+  - Cada árvore usa o nível de detalhe do próprio kit com até 1.500 triângulos, e os níveis mais leves ficam para longe.
+- **Carroças:** as de Valdoria e as da barreira deixaram de ser caixas: agora usam `Prop_Wagon` do kit da vila.
+- **Foto:** `docs/validacao/pontos_fracos/natureza_kit.jpg`.
