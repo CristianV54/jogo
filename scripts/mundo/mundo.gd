@@ -22,6 +22,7 @@ var trilhas: Array[PackedVector2Array] = []
 var arvores: ColisoresDeArvores
 var capim: CapimDoMundo
 var mapa_floresta: ImageTexture   # onde há mata, para o mapa (tecla M)
+var mapa_mata: Image               # densidade de mata (0 a 1) em células de 20 m
 var _rng := RandomNumberGenerator.new()
 var _t_atividade := 0.0
 const RAIO_ATIVO := 230.0    # regiões e povoados mais longe que isto ficam parados e invisíveis (fogueiras, gente e bichos custam CPU)
@@ -668,6 +669,10 @@ func _floresta() -> void:
 				continue
 			img.set_pixel(gx, gz, Color(0.85, 0.77, 0.58).lerp(Color(0.5, 0.58, 0.36), clampf(mata[gz * gw + gx] / 6.0, 0.0, 1.0)))
 	mapa_floresta = ImageTexture.create_from_image(img)
+	mapa_mata = Image.create(gw, gh, false, Image.FORMAT_L8)   # quanto de mata há em cada célula de 20 m (para o mapa)
+	for gz in gh:
+		for gx in gw:
+			mapa_mata.set_pixel(gx, gz, Color.from_hsv(0.0, 0.0, clampf(mata[gz * gw + gx] / 6.0, 0.0, 1.0)))
 	var total := 0
 	for kk in tiles:   # um MultiMesh por bloco de 160 m e por tipo: o motor esconde os distantes e os fora da tela
 		var lista: Array = tiles[kk]

@@ -138,6 +138,7 @@ func _iniciar_mundo() -> void:
 			a.chefe_vida.connect(_ao_vida_do_chefe)
 		if a.has_signal("chefe_morreu"):
 			a.chefe_morreu.connect(_ao_derrotar_chefe)
+	hud.mapa.preparar()   # o mapa pinta o terreno em segundo plano, para abrir na hora
 	for f in get_tree().get_nodes_in_group("forjas"):
 		(f as Interagivel).acionado.connect(_abrir_forja)
 	hud.forja.forjar_pedido.connect(_forjar)

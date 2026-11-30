@@ -366,3 +366,7 @@ Pedida pelo Cristian depois do Marco 7: casas sem teto, plantação que não par
 - **Lobo:** corpo encurtado 22% no comprimento (`lobo_visual.tscn`). Pela caixa dos ossos, agora tem 1,9 m de comprimento com o rabo e 0,85 m de altura.
 - **Fotos:** `docs/validacao/pontos_fracos/animais_cor_e_sombra.jpg` e `lobo_proporcao.jpg`.
 - **Continua pendente:** a flecha (`PLACEHOLDER_Flecha`). O pacote de armas com flecha está no Google Drive, que recusou o download (cota excedida); tentar de novo mais tarde.
+
+## fontes/ (30/11/2026)
+- **Cinzel** (títulos) e **IM Fell English**, normal e itálico (textos). As duas têm licença **SIL Open Font License 1.1**, de uso livre inclusive comercial; os textos da licença estão em `assets/fontes/OFL_*.txt`. Vieram de github.com/google/fonts.
+- **Uso:** o mapa do mundo (tecla M), com letra de mapa antigo.
