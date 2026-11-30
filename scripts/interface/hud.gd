@@ -121,7 +121,7 @@ func _ready() -> void:
 	_dialogo_prompt.add_theme_color_override("font_color", COR_CHEFE)
 	_dialogo_caixa.add_child(_dialogo_prompt)
 
-	var legenda := _rotulo("WASD andar   Shift correr   Espaço pular   J golpe   L forte   K rolar   Q mira   I inventário   E falar/montar   F Fagulha   M mapa   Esc pausa", Vector2(24, 690), 15)
+	var legenda := _rotulo("WASD andar   Shift correr   Espaço pular   J golpe   L forte   H bloquear   K rolar   Q mira   I inventário   E falar/montar   F Fagulha   M mapa   Esc pausa", Vector2(24, 690), 15)
 	legenda.modulate.a = 0.85
 
 	_painel = PainelInventario.new()

@@ -51,13 +51,17 @@ var _pedido_golpe := ""                # golpe apertado durante outro: sai assim
 var _avanco := 0.0                     # o golpe dá um passo à frente (m/s) até o impacto
 var _t_avanco := 0.0
 var _em_parada := false
-## Cada golpe: velocidade da animação, ponto onde começa, segundo do impacto, fim, multiplicador de dano, empurrão no
-## inimigo, passo à frente e se quebra a postura de chefe.
+var _t_rec := 0.0                      # tocando a volta à guarda depois do golpe
+var bloqueando := false                # H segurado: guarda de espada à frente
+const CUSTO_BLOQUEIO := 15.0           # fôlego gasto por golpe aparado (mais metade do dano)
+## Cada golpe: animação (UAL2), velocidade, ponto onde começa, segundo do impacto e do fim (em tempo de jogo), animação de
+## volta à guarda quando não emenda, multiplicador de dano, empurrão no inimigo, passo à frente e se quebra a postura de chefe.
+## O impacto foi medido no esqueleto (pico de velocidade da mão direita): A 0,25 s, B 0,26 s, C 0,66 s, pesado 0,40 s.
 const GOLPES := {
-	"leve1": {"vel": 1.25, "inicio": 0.0, "impacto": 0.40, "fim": 0.78, "mult": 1.0, "empurrao": 3.0, "avanco": 1.6, "quebra": false},
-	"leve2": {"vel": 1.45, "inicio": 0.15, "impacto": 0.27, "fim": 0.62, "mult": 1.15, "empurrao": 3.5, "avanco": 1.6, "quebra": false},
-	"leve3": {"vel": 1.0, "inicio": 0.0, "impacto": 0.50, "fim": 0.95, "mult": 1.7, "empurrao": 7.0, "avanco": 3.5, "quebra": false},
-	"forte": {"vel": 0.75, "inicio": 0.0, "impacto": 0.67, "fim": 1.25, "mult": 2.3, "empurrao": 9.0, "avanco": 2.2, "quebra": true},
+	"leve1": {"anim": "u2/Sword_Regular_A", "vel": 1.0, "inicio": 0.0, "impacto": 0.25, "fim": 0.46, "rec": "u2/Sword_Regular_A_Rec", "mult": 1.0, "empurrao": 3.0, "avanco": 1.6, "quebra": false},
+	"leve2": {"anim": "u2/Sword_Regular_B", "vel": 1.0, "inicio": 0.0, "impacto": 0.26, "fim": 0.55, "rec": "u2/Sword_Regular_B_Rec", "mult": 1.15, "empurrao": 3.5, "avanco": 1.6, "quebra": false},
+	"leve3": {"anim": "u2/Sword_Regular_C", "vel": 1.0, "inicio": 0.0, "impacto": 0.66, "fim": 1.15, "rec": "", "mult": 1.7, "empurrao": 7.0, "avanco": 3.5, "quebra": false},
+	"forte": {"anim": "u2/Sword_Heavy_Combo", "vel": 0.9, "inicio": 0.0, "impacto": 0.45, "fim": 1.1, "rec": "", "mult": 2.3, "empurrao": 9.0, "avanco": 2.2, "quebra": true},
 }
 var _rolando := false
 var _dir_rolamento := Vector3.ZERO
@@ -95,6 +99,8 @@ func _physics_process(delta: float) -> void:
 	_pouso = maxf(0.0, _pouso - delta)
 	_t_combo = maxf(0.0, _t_combo - delta)
 	_t_avanco = maxf(0.0, _t_avanco - delta)
+	_t_rec = maxf(0.0, _t_rec - delta)
+	_atualizar_bloqueio()
 	_regenerar(delta)
 	_recuperar_stamina(delta)
 	if montaria != null:
@@ -137,7 +143,10 @@ func _physics_process(delta: float) -> void:
 
 	if direcao.length() > 0.01:
 		rotation.y = lerp_angle(rotation.y, atan2(-direcao.x, -direcao.z), giro * delta)
-	if not _golpeando and not _rolando and not morto and _reacao <= 0.0 and _saindo <= 0.0:
+	if bloqueando:
+		velocity.x *= 0.35   # na guarda anda devagar
+		velocity.z *= 0.35
+	elif not _golpeando and not _rolando and not morto and _reacao <= 0.0 and _saindo <= 0.0 and not (_t_rec > 0.0 and direcao.length() < 0.01):
 		_animar(direcao.length(), correndo)
 
 
@@ -214,8 +223,8 @@ func _golpe(tipo: String) -> void:
 	var g: Dictionary = GOLPES[nome]
 	_golpeando = true
 	_mirar_no_travado()
-	animacao_atual = "Sword_Attack"
-	visual.tocar_golpe("Sword_Attack", g["vel"], g["inicio"])
+	animacao_atual = g["anim"]
+	visual.tocar_golpe(g["anim"], g["vel"], g["inicio"])
 	_avanco = g["avanco"]
 	_t_avanco = g["impacto"]
 	await get_tree().create_timer(g["impacto"]).timeout
@@ -231,6 +240,10 @@ func _golpe(tipo: String) -> void:
 	_pedido_golpe = ""
 	if pedido != "" and not morto and not travado:
 		_golpe(pedido)
+	elif String(g["rec"]) != "" and not morto:   # sem emendar: volta à guarda (a animação de movimento assume se ele andar)
+		visual.tocar_golpe(g["rec"])
+		animacao_atual = g["rec"]
+		_t_rec = 0.6
 
 
 ## Rolamento (K): desliza por 0,65 s na direção do movimento (ou para onde olha). Só o começo (0,4 s) protege do dano, e cada
@@ -296,6 +309,12 @@ func travar_mira() -> void:
 			melhor = ini
 	if melhor:
 		camera.travar_em(melhor)
+
+
+func _de_frente(no: Node3D) -> bool:
+	var d := no.global_position - global_position
+	d.y = 0.0
+	return d.length() < 0.3 or (-global_transform.basis.z).dot(d.normalized()) > 0.3
 
 
 func _mirar_no_travado() -> void:
@@ -373,9 +392,41 @@ func _no_alcance(alvo: Node3D, raio_alvo: float, altura_alvo: float) -> bool:
 	return h.is_empty() or String((h.collider as Node).name) == "Colisao" or h.collider == alvo or (h.collider as Node).is_ancestor_of(alvo) or alvo.is_ancestor_of(h.collider as Node)
 
 
-func receber_dano(quantidade: int, _de: Node3D = null) -> void:
+## H segurado: guarda à frente (animação de bloqueio parada no meio). Não dá para bloquear golpeando, rolando ou montado.
+func _atualizar_bloqueio() -> void:
+	var quer := (Input.is_physical_key_pressed(KEY_H) or bloqueio_forcado) and not travado and not morto and not _golpeando \
+			and not _rolando and montaria == null and _reacao <= 0.0 and stamina > 0.0
+	if quer == bloqueando:
+		return
+	bloqueando = quer
+	if bloqueando:
+		visual.tocar_golpe("u2/Sword_Block", 1.0, 0.0)
+		animacao_atual = "u2/Sword_Block"
+		get_tree().create_timer(0.35).timeout.connect(func() -> void:
+			if bloqueando:
+				visual.animacoes.speed_scale = 0.0)   # segura a pose da guarda
+	else:
+		visual.animacoes.speed_scale = 1.0
+		animacao_atual = ""
+
+
+var bloqueio_forcado := false   # só para os testes automáticos
+
+
+func receber_dano(quantidade: int, de: Node3D = null) -> void:
 	if morto or _invulneravel > 0.0:
 		return
+	if bloqueando and de != null and _de_frente(de):   # aparou: quase não dói, mas cansa; sem fôlego a guarda quebra
+		_gastar(CUSTO_BLOQUEIO + quantidade * 0.5)
+		quantidade = int(ceil(quantidade * 0.2))
+		if camera:
+			camera.tremer(0.2)
+		if stamina <= 0.0:
+			bloqueando = false
+			visual.animacoes.speed_scale = 1.0
+			_reacao = 0.8
+			animacao_atual = "u2/Hit_Knockback"
+			visual.tocar_golpe("u2/Hit_Knockback")
 	vida = maxi(0, vida - quantidade)
 	_sem_dano = 0.0
 	_invulneravel = 0.7
@@ -386,10 +437,11 @@ func receber_dano(quantidade: int, _de: Node3D = null) -> void:
 		animacao_atual = "Death01"
 		visual.tocar("Death01", 0.05)
 		morreu.emit()
-	else:
-		_reacao = 0.45
-		animacao_atual = "Hit_Chest"
-		visual.tocar("Hit_Chest", 0.05)
+	elif not bloqueando and _reacao <= 0.0:
+		var forte := quantidade >= 18   # pancada grande (chefe) derruba o equilíbrio
+		_reacao = 0.6 if forte else 0.45
+		animacao_atual = "u2/Hit_Knockback" if forte else "Hit_Chest"
+		visual.tocar_golpe(animacao_atual) if forte else visual.tocar("Hit_Chest", 0.05)
 
 
 func coletar(item: String, quantidade: int) -> void:
@@ -429,6 +481,8 @@ func reviver() -> void:
 	morto = false
 	_golpeando = false
 	_rolando = false
+	bloqueando = false
+	visual.animacoes.speed_scale = 1.0
 	_invulneravel = 1.5
 	animacao_atual = ""
 	vida_mudou.emit(vida, vida_max)

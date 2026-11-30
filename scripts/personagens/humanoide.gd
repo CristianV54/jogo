@@ -5,6 +5,9 @@ extends Node3D
 ## O nó filho "Modelo" é o .glb; as animações têm o caminho "Armature/Skeleton3D:osso", relativo à raiz do modelo.
 
 const BIBLIOTECA: AnimationLibrary = preload("res://assets/animations/ual/ual1_biblioteca.res")
+## Universal Animation Library 2 (golpes de espada A/B/C, combo pesado, bloqueio, recuo, colher, cortar árvore, comer):
+## nomes com o prefixo "u2/" (ex.: "u2/Sword_Regular_A"). Mesmo esqueleto de 65 ossos.
+const BIBLIOTECA2: AnimationLibrary = preload("res://assets/animations/ual2/ual2_biblioteca.res")
 
 ## Cor que multiplica a textura de cabelo e sobrancelha (a textura do pacote é cinza-clara).
 @export var cor_cabelo := Color(1, 1, 1)
@@ -49,6 +52,7 @@ func _ready() -> void:
 	add_child(animacoes)
 	animacoes.root_node = animacoes.get_path_to(modelo)
 	animacoes.add_animation_library("", BIBLIOTECA)
+	animacoes.add_animation_library("u2", BIBLIOTECA2)
 	tocar(animacao_inicial)
 
 

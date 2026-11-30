@@ -151,6 +151,28 @@ func _r() -> void:
 	_m("não dá para rolar sem parar (o fôlego acaba)", recusou, "fôlego %.0f" % jog.stamina)
 	await _esperar(3.0)
 
+	# --- bloqueio (H): de frente quase não dói e gasta fôlego; de costas não protege; sem fôlego a guarda quebra
+	await _posicionar()
+	var atacante := Node3D.new()
+	jogo.mundo.add_child(atacante)
+	atacante.global_position = jog.global_position + Vector3(0.0, 0.0, -2.0)   # à frente (o Torin olha para -Z)
+	jog.bloqueio_forcado = true
+	await _esperar(0.5)
+	vida0 = jog.vida
+	var st_b := jog.stamina
+	jog.receber_dano(20, atacante)
+	_m("bloqueio de frente: leva só um quinto do dano", jog.vida == vida0 - 4, "%d -> %d" % [vida0, jog.vida])
+	_m("bloqueio gasta fôlego", jog.stamina < st_b, "%.0f -> %.0f" % [st_b, jog.stamina])
+	await _esperar(0.8)
+	atacante.global_position = jog.global_position + Vector3(0.0, 0.0, 2.0)   # agora por trás
+	vida0 = jog.vida
+	jog.receber_dano(20, atacante)
+	_m("bloqueio não protege as costas", jog.vida == vida0 - 20, "%d -> %d" % [vida0, jog.vida])
+	jog.bloqueio_forcado = false
+	atacante.queue_free()
+	await _esperar(3.0)
+	jog.vida = jog.vida_max   # vida cheia: a recuperação lenta não atrapalha as contas seguintes
+
 	# --- flecha
 	await _posicionar()
 	jog.invulneravel_rolamento = 0.0
