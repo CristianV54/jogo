@@ -27,7 +27,7 @@ const TEMPO_PLANADO := 6.0
 const RECARGA_PLANADO := 4.0
 ## A animação Fly do modelo deixa o tronco ~35° empinado (pose de pairar). Em voo para a frente o corpo deita até ficar
 ## na horizontal, girando em volta da barriga (onde vai a sela); parado no ar continua quase em pé, pairando.
-const DEITAR_NO_VOO := 0.75          # radianos de inclinação para a frente na velocidade de cruzeiro
+const DEITAR_NO_VOO := 0.5           # radianos de inclinação para a frente na velocidade de cruzeiro
 const PIVO_DO_VOO := Vector3(0.0, 4.2, -0.4)   # barriga na pose Fly, no espaço do modelo (sem escala)
 
 var fase := 3   # o Jogo põe 1 depois do resgate; fora do jogo (cenas de teste) vale a fase completa
@@ -40,6 +40,7 @@ var montaria: Montaria
 var corpo: AnimatableBody3D            # tronco sólido (as asas não bloqueiam); some enquanto está montada
 var animacao_atual := ""
 var _deitado := 0.0
+var _rabo: RaboNoVoo
 var _pos_antes := Vector3.ZERO
 
 @onready var _modelo: Node3D = $Modelo
@@ -48,6 +49,11 @@ var _anim: AnimationPlayer
 
 func _ready() -> void:
 	_anim = _modelo.find_child("AnimationPlayer", true, false)
+	var esqueleto := _modelo.find_child("Skeleton3D", true, false) as Skeleton3D
+	if esqueleto:
+		_rabo = RaboNoVoo.new()
+		_rabo.influence = 0.0
+		esqueleto.add_child(_rabo)
 	montaria = Montaria.new()
 	montaria.nome = "Fagulha"
 	montaria.osso_assento = "paunch"
@@ -124,6 +130,8 @@ func _process(delta: float) -> void:
 	if _anim and _anim.current_animation == "Fly":
 		alvo = DEITAR_NO_VOO * clampf(Vector2(v.x, v.z).length() / velocidade_voo, 0.35, 1.0)
 	_deitado = lerpf(_deitado, alvo, clampf(3.0 * delta, 0.0, 1.0))
+	if _rabo:
+		_rabo.influence = clampf(_deitado / DEITAR_NO_VOO, 0.0, 1.0)
 	var e: float = ESCALA_DA_FASE[fase]
 	var giro := Basis(Vector3.RIGHT, _deitado)
 	_modelo.transform = Transform3D(giro.scaled(Vector3.ONE * e), PIVO_DO_VOO * e - giro * (PIVO_DO_VOO * e))

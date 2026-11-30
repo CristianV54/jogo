@@ -310,8 +310,8 @@ func _aplicar() -> void:
 	var neblina: Color = _estilo_atual["neblina"]
 	var fn := Color(0.04, 0.06, 0.1).lerp(neblina, dia).lerp(Color(0.38, 0.4, 0.45) * lerpf(0.35, 1.0, dia), escuro * 0.7)
 	_env.fog_light_color = fn
-	var no_alto := clampf((camera.global_position.y - 30.0) / 80.0, 0.0, 1.0) if camera and camera.is_inside_tree() else 0.0   # voando, o ar abre (a névoa é do chão)
-	_env.fog_density = float(_estilo_atual["densidade"]) * (1.0 + chuva * 2.0 + escuro) * lerpf(1.3, 1.0, dia) * lerpf(1.0, 0.4, no_alto)
+	var no_alto := clampf((camera.global_position.y - 25.0) / 60.0, 0.0, 1.0) if camera and camera.is_inside_tree() else 0.0   # voando, o ar abre (a névoa é do chão)
+	_env.fog_density = float(_estilo_atual["densidade"]) * (1.0 + chuva * 2.0 + escuro) * lerpf(1.3, 1.0, dia) * lerpf(1.0, 0.3, no_alto)
 	_gotas.emitting = chuva > 0.03
 	var quantidade := 2400 if chuva > 0.66 else (1300 if chuva > 0.3 else 600)   # trocar a quantidade reinicia as gotas: só em degraus
 	if quantidade != _gotas.amount:

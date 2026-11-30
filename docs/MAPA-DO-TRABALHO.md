@@ -188,9 +188,8 @@ Continuam abertas:
 - LOBO: olhos levemente assimétricos (o corpo foi corrigido em 30/11).
 - ANIMAÇÃO dos animais (a cor e a sombra foram corrigidas em 30/11).
 - Galinha, dragões e gente: sem olhos conferidos.
-- Grama, drops no chão, casas repetidas: só fotografados. Torres, portões e poço do Refúgio ainda de caixa. (Árvores, pedras e carroças foram trocadas em 30/11.)
+- Grama, drops no chão, casas repetidas: só fotografados. (Árvores, pedras, carroças, torres, portões e poço foram trocados por peças de kit em 30/11.) As torres de pedra das áreas do Império (`area_aberta.gd`, `_torre_de_vigia`) ainda são caixa.
 - `PLACEHOLDER_Flecha` (o Google Drive recusou o download). Chefes e golpes foram resolvidos em 30/11.
-- Proposta de mapa aberto (`docs/mapa/`) aplicada só em parte (rede de estradas e serra recortada). A parte do Império continua em fila.
+- Proposta de mapa aberto (`docs/mapa/`) aplicada em parte: rede de estradas, serra recortada e, em 30/11, o Império em zigue-zague (Cratera a leste, Valdoria e Castelo a oeste, estradas em curva).
 - `auditar_colisao` acusa 158 malhas sem colisão: quase todas falso alarme (base de casa enterrada, montanha ao longe). Precisa de filtro melhor.
-- Som de ambiente, de porta e de interface.
 - Licença dos dragões: autor desconhecido.

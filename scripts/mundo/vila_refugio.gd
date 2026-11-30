@@ -170,9 +170,14 @@ static func _portao(sentido: Vector3, placa: String) -> void:
 	for lado in [-1.0, 1.0]:
 		_torre(raiz + lateral * 9.3 * lado)
 		var dobradica: Vector3 = raiz + lateral * 7.7 * lado - sentido * 0.1
-		_kit("Door_4_Flat", dobradica, atan2(sentido.z, -sentido.x), Vector3(3.2, 1.5, 1.2))   # folha aberta, deitada ao longo do caminho
-	var tora := _kit("Roof_Log", raiz + Vector3(0.0, 4.2 - 4.545 * 0.35, 0.0), 0.0 if absf(sentido.x) > 0.5 else PI / 2.0, Vector3(0.35, 0.35, 1.74))
-	tora.name = "TravessaDoPortao"
+		_kit("Door_2_Flat", dobradica, atan2(sentido.z, -sentido.x), Vector3(3.2, 1.5, 1.2))   # folha aberta, deitada ao longo do caminho
+	var giro_viga := PI / 2.0 if absf(sentido.x) > 0.5 else 0.0   # a viga do kit corre ao longo do X dela
+	var base := Basis(Vector3.UP, giro_viga)
+	for k in 9:   # travessa: 9 vigas de 2 m emendadas entre as torres
+		var ao_longo := (k - 4) * 2.07
+		var viga := _kit("HoleCover_Straight", raiz + lateral * ao_longo + Vector3(0.0, 4.25, 0.0) - base * Vector3(0.0, 0.0, -1.6), giro_viga, Vector3(1.04, 1.6, 1.6))
+		if k == 4:
+			viga.name = "TravessaDoPortao"
 	var rotulo := Label3D.new()
 	rotulo.text = placa
 	rotulo.font_size = 64
