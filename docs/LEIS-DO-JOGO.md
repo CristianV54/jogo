@@ -30,6 +30,9 @@ Rodar tudo: ver "Suíte completa" no fim.
 | Mordida do lobo na caça só pela frente e sem cerca no meio | `teste_caca` |
 | Salvar e carregar devolvem missões, chefes, barreiras, Fagulha, inventário, vida e posição; a morte volta ao último ponto salvo e o chefe volta inteiro | `teste_salvar` |
 | A forja gasta o material certo, cada peça uma vez, e nunca usa item de missão | `teste_forja` |
+| Golpe, passo, bloqueio e inimigo fazem som; a música muda com o lugar (vila, exploração, chefe) | `teste_som` |
+| Bloqueio (H) apara só de frente e gasta fôlego | `teste_combate` |
+| A montanha das serras nunca passa de 45° | `drone_auditoria` |
 
 ## Suíte completa
 ```

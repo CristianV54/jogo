@@ -99,30 +99,30 @@ ReinoDeCinzas/
   docs/
 ```
 
-## Estado atual (29/11/2026)
+## Estado atual (30/11/2026)
 
-O histórico até 24/11 está em `docs/HISTORICO.md`. A auditoria e o que foi feito em 29/11 estão em `docs/AUDITORIA-2026-11-29.md`.
+O histórico até 24/11 está em `docs/HISTORICO.md`. A auditoria e o que foi feito em 29 e 30/11 estão em `docs/AUDITORIA-2026-11-29.md` (seções 8 a 10).
 
-- **Destino:** o jogo vai para a Unreal Engine. Daqui vai o jogo decidido, testado e exportável. O código (GDScript) não vai. Pacote: `tools/exportar_unreal.gd` grava `exportar_unreal/` (relevo RAW 16 bits, posições de tudo, missões, itens, números do combate, malhas geradas; ver `exportar_unreal/LEIA-ME.md`).
-- **Branches:** `reconstrucao` é a base no GitHub. Não existem `main` nem `fundacao`, nem tags. Trabalho desta sessão: `claude/blissful-hamilton-x79asp`.
-- **Jogável do início ao fim:** 20 missões, 8 regiões, 21 povoados ligados por estradas (rede nova no oeste), Fagulha em 3 fases, montaria, clima, NPCs com rotina e medo.
-- **Combate:** combo de 3 golpes (J), golpe forte (L), fôlego (stamina), rolamento com proteção só no começo (K) e mira travada (Q).
-  - Golpe e mordida não atravessam parede.
-  - Inimigo enxerga, contorna, desiste longe e avisa (!) antes de atacar.
-  - Chefe fica tonto com o golpe forte.
-  - Flecha voa e dá para desviar.
-- **Progresso:**
-  - Salvar e carregar (`scripts/jogo/salvamento.gd`), com salvamento automático no fim de cada missão.
-  - Morte volta ao último ponto salvo e o chefe ferido volta inteiro.
-  - Forja da Brenn (E na bigorna): 5 peças com couro, lã, presa e aço.
-- **Interface:** menu principal, pausa (Esc), opções, tela de morte.
-  - Mapa (M) com zoom, arrastar, relevo, estradas com largura, neblina do que não foi visitado e marca do jogador.
-  - Ainda sem arte final, que será refeita na Unreal.
-- **Testes:** `tools/rodar_suite.sh` roda tudo sem janela e sai com 1 se algo falhar. A varredura do mundo é `tools/drone_auditoria.gd` (última: 0 achados).
-- **Pendências** (detalhe em `docs/AUDITORIA-2026-11-29.md`):
-  - Faltam modelos próprios dos chefes, golpes de espada próprios e o modelo da flecha (`PLACEHOLDER_Flecha`).
+- **Destino:** o jogo vai para a Unreal Engine. Daqui vai o jogo decidido, testado e exportável. O código (GDScript) não vai. Pacote: `tools/exportar_unreal.gd` grava `exportar_unreal/` (ver `exportar_unreal/LEIA-ME.md`).
+- **Branches:** `reconstrucao` é a base no GitHub. Não existem `main` nem `fundacao`, nem tags. Trabalho destas sessões: `claude/blissful-hamilton-x79asp`.
+- **Jogável do início ao fim:** 20 missões, 8 regiões, 21 povoados ligados por estradas, serras com montanha de verdade (até ~38 m), Fagulha em 3 fases, montaria, clima, NPCs com rotina e medo.
+- **Combate:**
+  - Golpes de espada reais da UAL2: combo A-B-C (J), golpe pesado (L), bloqueio (H), rolamento (K), mira travada (Q), com fôlego.
+  - Os chefes têm silhueta e golpe próprios: Gorath com picareta, Kaelor com escudo, Solon com ombreiras douradas e investida.
+  - Inimigos enxergam, contornam, desistem e avisam (!) antes do golpe.
+- **Progresso:** salvar e carregar, morte que volta ao último ponto salvo, forja da Brenn.
+- **Som:** efeitos e música CC0 (`assets/audio/`, `scripts/audio/sons.gd`).
+- **Visual:**
+  - Árvores, pedras e arbustos do Stylized Nature MegaKit (CC0), no lugar dos facetados.
+  - Carroças do kit no lugar das caixas.
+  - Animais com a cor certa (o defeito que os deixava brancos foi corrigido) e com sombra suave; lobo com proporção de lobo.
+- **Interface:** menu principal, pausa, opções, tela de morte e mapa com zoom. Sem arte final, porque será refeita na Unreal.
+- **Assets novos:** tudo CC0, baixado pelo itch.io da Quaternius e pelo OpenGameArt, com origem em `assets/ASSETS.md` e `assets/audio/LICENCAS.md`.
+- **Testes:** `tools/rodar_suite.sh` (40 testes, sem janela). Varredura: `tools/drone_auditoria.gd` (última: 0 achados). Bancadas de foto: `tools/ver_chefes.gd`.
+- **Pendências:**
+  - Flecha (`PLACEHOLDER_Flecha`): o pacote com flecha está no Google Drive, que recusou o download.
   - Licença dos dragões.
-  - Textura e animação dos animais; som e música.
-  - Estilo visual misturado (pinheiro e pedra facetados, caixas no lugar de carroça e portão).
-  - O relevo do chão é quase plano (as serras são rochas, não terreno).
-  - A proposta de mapa aberto (`docs/mapa/PROPOSTA-MAPA-ABERTO.md`) só foi aplicada em parte. As regiões do Império ainda seguem em fila, porque cada área tem a entrada ao sul e a saída ao norte.
+  - Regiões do Império ainda em fila (cada área tem entrada ao sul e saída ao norte).
+  - Torres, portões e poço do Refúgio feitos de caixa.
+  - Armadura de placas, elmo e coroa: não existem no pacote gratuito.
+  - Som de ambiente, porta e interface.

@@ -393,3 +393,64 @@ SUITE TUDO PASSOU
 ```
 
 Mais `drone_auditoria -- reconstrucao_2911`: 0 bloqueadores, 0 críticos, 0 visuais, 0 menores (`docs/auditoria/RELATORIO_reconstrucao_2911.md`).
+
+## 10. Pontos fracos atacados em 30/11/2026
+
+O Cristian pediu para ajustar os pontos fracos. Tudo o que foi baixado é **CC0** (domínio público) e está registrado em `assets/ASSETS.md` e `assets/audio/LICENCAS.md`.
+
+| Ponto fraco | O que foi feito | Prova |
+|---|---|---|
+| Um golpe de espada só | Universal Animation Library 2 (Quaternius). Combo com os golpes A, B e C, golpe pesado e bloqueio (H). O instante do impacto foi medido no esqueleto. | [rodei] `teste_combate` |
+| Sem som | 43 efeitos e 3 músicas do OpenGameArt. O nó `Sons` toca golpe, acerto, bloqueio, passo, rolamento, item, mordida, rugido, uivo e forja. A música muda: vila, exploração ou chefe. | [rodei] `teste_som` |
+| Árvores e pedras facetadas | Stylized Nature MegaKit no lugar delas, na mesma altura e com a mesma colisão. Há variações e o nível de detalhe do próprio kit. | [olhei] `docs/validacao/pontos_fracos/natureza_kit.jpg`; [rodei] `teste_solidos`, `auditoria_logica` |
+| Carroças de caixa | `Prop_Wagon` do kit da vila (Valdoria e a barreira). | [li] |
+| Chefes sem silhueta | Gorath: picareta gigante e ombreiras. Kaelor: escudo e ombreiras de aço. Solon: ombreiras douradas. Cada um tem um golpe próprio da UAL2. | [olhei] `chefes_frente.png`, `chefes_golpe.png`; [rodei] `teste_marco4`, `5` e `7` |
+| Chão plano | Montanha de até ~38 m sob as serras, com encosta abaixo de 45°. Ela baixa nos vãos, perto de regiões, estradas, rios, povoados e costa. | [rodei] `drone_auditoria` com 0 achados e as auditorias do mundo; [olhei] `serras_relevo.jpg` |
+| Animais | **Defeito antigo:** vaca, cavalo, ovelha e porco saíam brancos; corrigido, e a pelagem sorteada voltou. Sombra suave no lugar das faces chapadas. Lobo encurtado (1,9 m com o rabo). | [olhei] `animais_cor_e_sombra.jpg` e `lobo_proporcao.jpg`; [rodei] `teste_caca`, `teste_montaria_dano` |
+| Inimigo repetindo ataque sem animação | O golpe recomeça a cada ataque. | [li] |
+
+**Ainda não feito:**
+- **Flecha:** o pacote de armas com flecha fica no Google Drive, que recusou o download por cota excedida (tentei duas vezes).
+- **Império em fila:** pede refazer o interior de cada área.
+- **Torres, portões e poço do Refúgio:** continuam de caixa (o kit não tem esses modelos).
+- **Licença dos dragões.**
+
+**Suíte final de 30/11** (`tools/rodar_suite.sh`): 40 de 40 passaram.
+```
+teste_missoes | PASSOU | 36s
+teste_cadeia | PASSOU | 44s
+teste_missoes_dados | PASSOU | 29s
+teste_marco3 | PASSOU | 47s
+teste_marco4 | PASSOU | 63s
+teste_marco5 | PASSOU | 100s
+teste_marco6 | PASSOU | 104s
+teste_marco7 | PASSOU | 94s
+teste_mundo | PASSOU | 45s
+teste_rio | PASSOU | 32s
+teste_medo | PASSOU | 64s
+teste_sono | PASSOU | 53s
+teste_cartaz | PASSOU | 29s
+teste_queda | PASSOU | 34s
+teste_caca | PASSOU | 57s
+teste_solidos | PASSOU | 133s
+teste_simulacao | PASSOU | 45s
+teste_rotinas | PASSOU | 53s
+teste_animais_obstaculos | PASSOU | 14s
+teste_fagulha | PASSOU | 53s
+teste_fagulha_ambientes | PASSOU | 114s
+teste_pulo | PASSOU | 8s
+teste_casas | PASSOU | 42s
+teste_montaria_dano | PASSOU | 81s
+teste_inventario | PASSOU | 35s
+teste_moveis | PASSOU | 39s
+teste_borda | PASSOU | 228s
+teste_salvar | PASSOU | 68s
+teste_combate | PASSOU | 69s
+teste_forja | PASSOU | 30s
+teste_som | PASSOU | 41s
+auditoria_continua | PASSOU | 35s
+auditoria_cercos | PASSOU | 33s
+auditoria_buracos | PASSOU | 29s
+auditoria_logica | PASSOU | 28s
+SUITE TUDO PASSOU
+```

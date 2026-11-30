@@ -14,6 +14,8 @@ Ponto de entrada: [README.md](../README.md) e [CLAUDE.md](../CLAUDE.md). Última
 | `tools/teste_combate.gd` | Combo, golpe forte, fôlego, parede, rolamento, flecha desviável, aviso, visão, desistência, postura de chefe e mira travada. |
 | `tools/teste_salvar.gd` | Joga até a C2-M4, salva, abre outro jogo, carrega e confere tudo; a morte volta ao ponto salvo e o chefe volta inteiro. |
 | `tools/teste_forja.gd` | Forja da Brenn: abrir com E, gastar material, cada peça uma vez, nada de item de missão, fica no jogo salvo. |
+| `tools/teste_som.gd` | Efeitos carregam, golpe/passo/rolamento tocam, inimigo novo é ligado ao som, a música muda com o lugar. |
+| `tools/ver_chefes.gd` | Bancada dos chefes ao lado do Torin: de frente, de lado e no instante do golpe (fotos em tools/capturas). |
 | `tools/mapa/desenhar_proposta_mapa.py` | Desenha a proposta de mapa aberto (docs/mapa/proposta_mapa.jpg). |
 | `tools/abrir_com_lobo.gd` | Abre o jogo normal (janela jogável) com um lobo a 4 m do Torin. Não fecha sozinho. |
 | `tools/auditar_colisao.gd` | Auditoria: toda malha "grande" (>= 0,7 m de base e >= 0,5 m de altura, abaixo de 2,6 m) de cada área precisa ter colisão |
@@ -183,13 +185,12 @@ Resolvidas em 29/11:
 - povoados do norte sem estrada.
 
 Continuam abertas:
-- LOBO: corpo alongado demais; olhos levemente assimétricos.
-- TEXTURA e ANIMAÇÃO de todos os animais (cavalo, vaca, ovelha, porco, cão, galinha...).
+- LOBO: olhos levemente assimétricos (o corpo foi corrigido em 30/11).
+- ANIMAÇÃO dos animais (a cor e a sombra foram corrigidas em 30/11).
 - Galinha, dragões e gente: sem olhos conferidos.
-- Árvores, grama, drops no chão, casas repetidas, vilas: só fotografados. O estilo está misturado (pinheiro e pedra facetados, caixas no lugar de carroça e portão).
-- Chefes sem modelo próprio; um golpe de espada só (o combo usa a mesma animação); `PLACEHOLDER_Flecha`.
-- Relevo quase plano (de -5 a 12,6 m): as serras são rochas, não terreno.
+- Grama, drops no chão, casas repetidas: só fotografados. Torres, portões e poço do Refúgio ainda de caixa. (Árvores, pedras e carroças foram trocadas em 30/11.)
+- `PLACEHOLDER_Flecha` (o Google Drive recusou o download). Chefes e golpes foram resolvidos em 30/11.
 - Proposta de mapa aberto (`docs/mapa/`) aplicada só em parte (rede de estradas e serra recortada). A parte do Império continua em fila.
 - `auditar_colisao` acusa 158 malhas sem colisão: quase todas falso alarme (base de casa enterrada, montanha ao longe). Precisa de filtro melhor.
-- Som e música: não existem.
+- Som de ambiente, de porta e de interface.
 - Licença dos dragões: autor desconhecido.
