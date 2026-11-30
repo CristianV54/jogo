@@ -209,11 +209,13 @@ func _rodar() -> void:
 	marcar("Fagulha toca Fly", fag._anim.current_animation == "Fly", fag._anim.current_animation)
 	apertar(KEY_SPACE, false)
 	jog.entrada_forcada = Vector2(0, -1)
+	await esperar(1.5)   # o voo tem inércia: acelera e assenta antes de medir
 	var q0 := jog.global_position
+	var y_assentado := jog.global_position.y
 	await esperar(2.0)
 	var voou := Vector2(jog.global_position.x - q0.x, jog.global_position.z - q0.z).length()
-	marcar("Fagulha voou ~16 m/s", voou > 26.0 and voou < 36.0, "%.1f m em 2 s" % voou)
-	marcar("Altura se mantém sem apertar nada", absf(jog.global_position.y - y_voo) < 1.0, "y=%.1f" % jog.global_position.y)
+	marcar("Fagulha voou ~16 m/s (depois de acelerar)", voou > 26.0 and voou < 36.0, "%.1f m em 2 s" % voou)
+	marcar("Altura se mantém sem apertar nada", absf(jog.global_position.y - y_assentado) < 1.0, "y=%.1f -> %.1f" % [y_assentado, jog.global_position.y])
 	await foto("fagulha_voando")
 	jog.entrada_forcada = Vector2.ZERO
 	jogo.interagir()

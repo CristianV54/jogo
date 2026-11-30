@@ -17,7 +17,7 @@ extends Node3D
 ##   1 ferido    (após o resgate, C1-M4): segue no chão, não voa, morde de leve o que chega perto
 ##   2 jovem     (após a queda do Primeiro Obelisco, C2-M3): plana a 3 m por alguns segundos, morde mais forte
 ##   3 alado     (após a Fortaleza de Ferrogris, C3-M4): voo livre, pode ser montado, cospe fogo
-const ESCALA_DA_FASE := {1: 0.7, 2: 0.85, 3: 1.0}
+const ESCALA_DA_FASE := {1: 0.7, 2: 1.0, 3: 1.5}   # fase 3: ~11 m de comprimento e ~16 m de asa (dá para montar de verdade)
 const COR_DA_FASE := {1: Color(0.62, 0.56, 0.56), 2: Color(0.84, 0.78, 0.78), 3: Color(1, 1, 1)}   # as marcas do Ferro Negro vão sumindo
 const DANO_DA_FASE := {1: 4, 2: 9, 3: 16}
 const ALCANCE_DA_FASE := {1: 3.0, 2: 4.5, 3: 9.0}
@@ -52,8 +52,8 @@ func _ready() -> void:
 	montaria.velocidade_correndo = 12.0
 	montaria.velocidade_voo = 16.0
 	montaria.velocidade_voo_rapido = 28.0
-	montaria.camera_altura = 3.5
-	montaria.camera_distancia = 12.0
+	montaria.camera_altura = 4.5
+	montaria.camera_distancia = 15.0
 	add_child(montaria)
 	corpo = Solidos.corpo_movel(self, AABB(Vector3(-0.8, 0.0, -2.8), Vector3(1.6, 1.9, 4.6)))
 	for mi in _modelo.find_children("*", "MeshInstance3D", true, false):
@@ -71,6 +71,8 @@ func definir_fase(nova: int, cena := false) -> void:
 	var e: float = ESCALA_DA_FASE[fase]
 	if _modelo:
 		_modelo.scale = Vector3.ONE * e
+	if corpo:
+		corpo.scale = Vector3.ONE * e   # o tronco sólido cresce junto
 	var tinta: Color = COR_DA_FASE[fase]
 	for item in _materiais_base:
 		var d := (item[2] as StandardMaterial3D).duplicate() as StandardMaterial3D

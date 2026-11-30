@@ -41,9 +41,16 @@ func assento_global() -> Vector3:
 
 
 ## Põe a criatura embaixo do corpo do jogador. O modelo olha para +Z; o corpo do jogador, para -Z.
-func posicionar(pos: Vector3, giro_do_corpo: float) -> void:
+## `rolagem` inclina nas curvas (asa de dentro para baixo) e `arfagem` ergue o focinho ao subir (radianos, no voo).
+func posicionar(pos: Vector3, giro_do_corpo: float, rolagem := 0.0, arfagem := 0.0) -> void:
 	dono.global_position = pos
-	dono.rotation.y = giro_do_corpo + PI
+	dono.rotation = Vector3(arfagem, giro_do_corpo + PI, rolagem)
+
+
+## Ritmo da animação (as asas batem mais rápido em velocidade alta).
+func ritmo(escala: float) -> void:
+	if _anim:
+		_anim.speed_scale = escala
 
 
 func tocar(animacao: String) -> void:

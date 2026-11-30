@@ -56,7 +56,7 @@ func _r() -> void:
 	jogo.missoes.ativas.append("C2-M3")
 	jogo.missoes._concluir("C2-M3")
 	await create_timer(0.5).timeout
-	_m("fase 2 (queda do 1º obelisco): tamanho 0,85, mais clara, ainda não monta", f.fase == 2 and absf(f._modelo.scale.x - 0.85) < 0.01 and not f.montaria.ativa)
+	_m("fase 2 (queda do 1º obelisco): tamanho 1,0, mais clara, ainda não monta", f.fase == 2 and absf(f._modelo.scale.x - Fagulha.ESCALA_DA_FASE[2]) < 0.01 and not f.montaria.ativa)
 	var tinta2: Color = (f._modelo.find_children("*", "MeshInstance3D", true, false)[0] as MeshInstance3D).get_surface_override_material(0).albedo_color
 	_m("fase 2: cor mais clara que na fase 1", tinta2.get_luminance() > tinta1.get_luminance())
 	jogo.hud.fechar_dialogo()
@@ -75,7 +75,7 @@ func _r() -> void:
 	jogo.missoes.ativas.append("C3-M4")
 	jogo.missoes._concluir("C3-M4")
 	await create_timer(0.5).timeout
-	_m("fase 3 (Ferrogris): tamanho 1,0, cor plena, pode ser montada", f.fase == 3 and absf(f._modelo.scale.x - 1.0) < 0.01 and f.montaria.ativa)
+	_m("fase 3 (Ferrogris): tamanho 1,5 (dá para montar), cor plena, pode ser montada", f.fase == 3 and absf(f._modelo.scale.x - Fagulha.ESCALA_DA_FASE[3]) < 0.01 and f.montaria.ativa and f.corpo.scale.x > 1.4)
 	jogo.hud.fechar_dialogo()
 	jogo._cena = []
 	jog.travado = false

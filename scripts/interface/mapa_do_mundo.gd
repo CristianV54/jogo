@@ -5,7 +5,7 @@ extends Control
 ##   árvores e casinhas como ícones, nomes com letra antiga, rosa dos ventos, moldura, e o papel em branco onde o Torin
 ##   ainda não andou. O Torin é a seta; a missão é o "!" dourado; o botão direito põe uma marca.
 ##   Roda do mouse ou + e -: zoom. Arrastar ou WASD: mover. C: volta ao Torin. Mouse sobre um nome mostra o que falta.
-## A pintura do terreno é feita uma vez, numa linha de execução separada, logo que o mundo fica pronto (`preparar`).
+## A pintura do terreno é feita uma vez, aos pedaços (até 4 ms por quadro), logo que o mundo fica pronto (`preparar`).
 
 ## Onde cada missão acontece (para o anel dourado do mapa).
 const REGIAO_DA_MISSAO := {
@@ -39,6 +39,14 @@ var marca := Vector2.INF
 var _t := 0.0
 var _pintura: ImageTexture
 var _pintando := false
+var _fase := 0                      # 0: medindo as alturas; 1: pintando as cores
+var _linha := 0
+var _gw := 0
+var _gh := 0
+var _alt := PackedFloat32Array()
+var _img: Image
+var _mata: Image
+var _ruido := FastNoiseLite.new()
 var _grao: ImageTexture
 var _neblina_img: Image
 var _neblina: ImageTexture
@@ -55,16 +63,30 @@ func _ready() -> void:
 	_grao = ImageTexture.create_from_image(_papel_granulado())
 
 
-## Começa a pintar o terreno em segundo plano (chamado quando o mundo fica pronto).
+## Começa a pintar o terreno aos pedaços (chamado quando o mundo fica pronto).
 func preparar() -> void:
 	if _pintura != null or _pintando or Mundo.instancia == null:
 		return
+	var lim := MundoDados.LIMITES
+	_gw = int(lim.size.x / PASSO_PINTURA)
+	_gh = int(lim.size.y / PASSO_PINTURA)
+	_alt.resize(_gw * _gh)
+	_img = Image.create(_gw, _gh, false, Image.FORMAT_RGB8)
+	_ruido.frequency = 0.02
+	_fase = 0
+	_linha = 0
 	_pintando = true
-	WorkerThreadPool.add_task(_pintar_terreno)
 
 
 func pronto() -> bool:
 	return _pintura != null
+
+
+## Pinta tudo de uma vez (para ferramentas de foto e testes; no jogo a pintura vai aos pedaços).
+func pintar_agora() -> void:
+	preparar()
+	while _pintando:
+		_pintar_um_pouco()
 
 
 func mostrar(dados: Dictionary) -> void:
@@ -90,6 +112,8 @@ func esconder() -> void:
 
 
 func _process(delta: float) -> void:
+	if _pintando:
+		_pintar_um_pouco()
 	if not visible:
 		return
 	_t += delta
@@ -219,51 +243,56 @@ func _limitar_centro() -> void:
 
 # ---------------------------------------------------------------- pintura do terreno (uma vez, em segundo plano)
 
-func _pintar_terreno() -> void:
+func _pintar_um_pouco() -> void:
 	var mundo := Mundo.instancia
+	if mundo == null:
+		return
 	var lim := MundoDados.LIMITES
-	var gw := int(lim.size.x / PASSO_PINTURA)
-	var gh := int(lim.size.y / PASSO_PINTURA)
-	var alt := PackedFloat32Array()
-	alt.resize(gw * gh)
-	var ruido := FastNoiseLite.new()
-	ruido.frequency = 0.02
-	for gz in gh:
-		for gx in gw:
-			alt[gz * gw + gx] = mundo.chao_em(lim.position.x + gx * PASSO_PINTURA, lim.position.y + gz * PASSO_PINTURA)
-	alt = _suavizar(alt, gw, gh)   # o relevo miúdo das regiões não vira "textura" no mapa
-	var mata: Image = null
-	if mundo.mapa_mata:   # a mata (células de 20 m) ampliada com suavidade para a grade de 5 m
-		mata = mundo.mapa_mata.duplicate()
-		mata.resize(gw, gh, Image.INTERPOLATE_CUBIC)
-	var img := Image.create(gw, gh, false, Image.FORMAT_RGB8)
-	for gz in gh:
-		for gx in gw:
-			var x := lim.position.x + gx * PASSO_PINTURA
-			var z := lim.position.y + gz * PASSO_PINTURA
-			var h := alt[gz * gw + gx]
-			var costa := Costa.distancia(x, z)
-			var cor: Color
-			if costa < 0.0:   # mar: mais escuro longe da praia
-				cor = Color(0.47, 0.62, 0.64).lerp(Color(0.3, 0.46, 0.53), clampf(-costa / 120.0, 0.0, 1.0))
-			elif costa < 12.0:
-				cor = Color(0.88, 0.8, 0.6)
-			else:
-				var n := ruido.get_noise_2d(x * 0.25, z * 0.25) * 0.5 + 0.5   # manchas grandes e suaves, como aquarela
-				cor = Biomas.cor_do_chao(x, z, n).lerp(PAPEL, 0.32)   # aquarela: a cor do bioma desbotada no papel
-				var dm := 0.0
-				if mata:
-					dm = mata.get_pixel(gx, gz).r
-				cor = cor.lerp(Color(0.26, 0.37, 0.21), dm * 0.6)
-				if h > 16.0:   # encosta de serra: pedra
-					cor = cor.lerp(Color(0.6, 0.55, 0.47), clampf((h - 16.0) / 18.0, 0.0, 0.75))
-			var hx := alt[gz * gw + mini(gx + 1, gw - 1)] - alt[gz * gw + maxi(gx - 1, 0)]
-			var hz := alt[mini(gz + 1, gh - 1) * gw + gx] - alt[maxi(gz - 1, 0) * gw + gx]
-			var luz := clampf(1.0 - (hx + hz) * 0.06, 0.55, 1.25)   # sombra do relevo, luz vindo do noroeste
-			img.set_pixel(gx, gz, (cor * luz).clamp())
-	img.resize(gw * 2, gh * 2, Image.INTERPOLATE_CUBIC)   # de perto o terreno fica liso, sem quadriculado
-	img.generate_mipmaps()
-	_terminar_pintura.call_deferred(img)
+	var inicio := Time.get_ticks_usec()
+	while _pintando and Time.get_ticks_usec() - inicio < 4000:
+		if _fase == 0:   # alturas, linha a linha
+			for gx in _gw:
+				_alt[_linha * _gw + gx] = mundo.chao_em(lim.position.x + gx * PASSO_PINTURA, lim.position.y + _linha * PASSO_PINTURA)
+			_linha += 1
+			if _linha >= _gh:
+				_alt = _suavizar(_alt, _gw, _gh)   # o relevo miúdo das regiões não vira "textura" no mapa
+				if mundo.mapa_mata:   # a mata (células de 20 m) ampliada com suavidade para a grade de 5 m
+					_mata = mundo.mapa_mata.duplicate()
+					_mata.resize(_gw, _gh, Image.INTERPOLATE_CUBIC)
+				_fase = 1
+				_linha = 0
+		else:   # cores, linha a linha
+			for gx in _gw:
+				_img.set_pixel(gx, _linha, _cor_do_pixel(gx, _linha))
+			_linha += 1
+			if _linha >= _gh:
+				_img.resize(_gw * 2, _gh * 2, Image.INTERPOLATE_CUBIC)   # de perto o terreno fica liso, sem quadriculado
+				_img.generate_mipmaps()
+				_terminar_pintura(_img)
+
+
+func _cor_do_pixel(gx: int, gz: int) -> Color:
+	var lim := MundoDados.LIMITES
+	var x := lim.position.x + gx * PASSO_PINTURA
+	var z := lim.position.y + gz * PASSO_PINTURA
+	var h := _alt[gz * _gw + gx]
+	var costa := Costa.distancia(x, z)
+	var cor: Color
+	if costa < 0.0:   # mar: mais escuro longe da praia
+		cor = Color(0.47, 0.62, 0.64).lerp(Color(0.3, 0.46, 0.53), clampf(-costa / 120.0, 0.0, 1.0))
+	elif costa < 12.0:
+		cor = Color(0.88, 0.8, 0.6)
+	else:
+		var n := _ruido.get_noise_2d(x * 0.25, z * 0.25) * 0.5 + 0.5   # manchas grandes e suaves, como aquarela
+		cor = Biomas.cor_do_chao(x, z, n).lerp(PAPEL, 0.32)   # a cor do bioma desbotada no papel
+		var dm := _mata.get_pixel(gx, gz).r if _mata else 0.0
+		cor = cor.lerp(Color(0.26, 0.37, 0.21), dm * 0.6)
+		if h > 16.0:   # encosta de serra: pedra
+			cor = cor.lerp(Color(0.6, 0.55, 0.47), clampf((h - 16.0) / 18.0, 0.0, 0.75))
+	var hx := _alt[gz * _gw + mini(gx + 1, _gw - 1)] - _alt[gz * _gw + maxi(gx - 1, 0)]
+	var hz := _alt[mini(gz + 1, _gh - 1) * _gw + gx] - _alt[maxi(gz - 1, 0) * _gw + gx]
+	var luz := clampf(1.0 - (hx + hz) * 0.06, 0.55, 1.25)   # sombra do relevo, luz vindo do noroeste
+	return (cor * luz).clamp()
 
 
 ## Média 5x5 das alturas (duas passadas de 3x3).
@@ -291,6 +320,8 @@ static func _suavizar(alt: PackedFloat32Array, gw: int, gh: int) -> PackedFloat3
 func _terminar_pintura(img: Image) -> void:
 	_pintura = ImageTexture.create_from_image(img)
 	_pintando = false
+	_alt = PackedFloat32Array()
+	_img = null
 	queue_redraw()
 
 

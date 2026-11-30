@@ -87,6 +87,9 @@ var _saindo := 0.0                       # > 0: está descendo da montaria (não
 const DURACAO_MONTAR := 0.9
 const DURACAO_DESMONTAR := 0.7
 var _camera_antes := Vector2.ZERO        # altura do foco e distância da câmera antes de montar
+var _rolagem := 0.0                      # voo: inclinação do dragão nas curvas
+var _arfagem := 0.0                      # voo: focinho para cima ao subir, para baixo ao descer
+const TETO_DE_VOO := 140.0               # metros acima do chão
 const QUADRIL_SENTADO := 0.5             # altura do quadril de Sitting_Idle acima dos pés do modelo
 
 @onready var visual: Humanoide = $Visual
@@ -568,6 +571,14 @@ func montar(m: Montaria) -> void:
 		tw.tween_property(camera.braco, "spring_length", m.camera_distancia, 0.8)
 
 
+## Altura do chão logo abaixo (raio de 400 m para baixo); sem chão, a própria altura.
+func _chao_abaixo() -> float:
+	var q := PhysicsRayQueryParameters3D.create(global_position, global_position + Vector3(0.0, -400.0, 0.0), 1)
+	q.exclude = [get_rid()]
+	var h := get_world_3d().direct_space_state.intersect_ray(q)
+	return (h["position"] as Vector3).y if not h.is_empty() else global_position.y
+
+
 ## Está a até `distancia` metros do chão? (pouso numa ladeira não conta como `is_on_floor`, mas dá para desmontar.)
 func perto_do_chao(distancia := 1.5) -> bool:
 	var q := PhysicsRayQueryParameters3D.create(global_position + Vector3(0.0, 0.3, 0.0), global_position + Vector3(0.0, -distancia, 0.0), 1)
@@ -581,6 +592,13 @@ func desmontar() -> void:
 		return
 	var m := montaria
 	_remover_forma_montaria()
+	m.posicionar(m.dono.global_position, rotation.y)   # pousado: sem inclinação
+	m.ritmo(1.0)
+	_rolagem = 0.0
+	_arfagem = 0.0
+	var lente := camera.braco.get_node_or_null("Lente") as Camera3D if camera else null
+	if lente:
+		lente.fov = 75.0   # o padrão da câmera
 	var assento := visual.global_position
 	montaria = null
 	m.montada = false
@@ -638,9 +656,12 @@ func _mover_montado(delta: float) -> void:
 			_voando = true
 		elif _voando and vertical < 0.0 and is_on_floor():
 			_voando = false
-	if m.voa and _voando:
+	if m.voa and _voando:   # voo com peso: acelera e freia aos poucos, não para no ar de uma vez
 		var vh := m.velocidade_voo_rapido if rapido else m.velocidade_voo
-		velocity = Vector3(dir.x * vh, vertical * m.velocidade_vertical, dir.z * vh)
+		var alvo := Vector3(dir.x * vh, vertical * m.velocidade_vertical, dir.z * vh)
+		if global_position.y - _chao_abaixo() > TETO_DE_VOO:
+			alvo.y = minf(alvo.y, 0.0)
+		velocity = velocity.lerp(alvo, clampf((1.6 if alvo.length() < velocity.length() else 2.4) * delta, 0.0, 1.0))
 	else:
 		var vt := m.velocidade_correndo if rapido else m.velocidade_andando
 		velocity.x = dir.x * vt
@@ -651,8 +672,22 @@ func _mover_montado(delta: float) -> void:
 			velocity.y -= gravidade * delta
 	_pulo_pedido = false
 	move_and_slide()
+	var giro_antes := rotation.y
 	if dir.length() > 0.01:
-		rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), giro * 0.6 * delta)
+		rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), giro * (0.35 if _voando else 0.6) * delta)
+	var no_ar := m.voa and _voando
+	var giro_por_s := angle_difference(giro_antes, rotation.y) / maxf(delta, 0.001)
+	_rolagem = lerpf(_rolagem, clampf(-giro_por_s * 0.45, -0.6, 0.6) if no_ar else 0.0, 3.0 * delta)
+	_arfagem = lerpf(_arfagem, clampf(-velocity.y / 22.0, -0.4, 0.4) if no_ar else 0.0, 3.0 * delta)
+	var fracao := clampf(Vector2(velocity.x, velocity.z).length() / maxf(m.velocidade_voo_rapido, 1.0), 0.0, 1.0)
+	m.ritmo(lerpf(0.9, 1.7, fracao) if no_ar else 1.0)
+	if camera and m.voa and not no_ar:   # no chão a câmera fica mais perto (não entra na copa das árvores)
+		camera.braco.spring_length = lerpf(camera.braco.spring_length, m.camera_distancia * 0.6, 2.0 * delta)
+	if camera and no_ar:   # em velocidade a câmera se afasta e o ângulo abre
+		camera.braco.spring_length = lerpf(camera.braco.spring_length, m.camera_distancia * lerpf(1.0, 1.35, fracao), 2.0 * delta)
+		var lente := camera.braco.get_node_or_null("Lente") as Camera3D
+		if lente:
+			lente.fov = lerpf(lente.fov, lerpf(75.0, 88.0, fracao), 2.0 * delta)
 	var animacao := "Idle"
 	if m.voa and _voando:
 		animacao = "Fly"
@@ -661,7 +696,7 @@ func _mover_montado(delta: float) -> void:
 	elif dir.length() > 0.01:
 		animacao = "Run" if rapido else "Walk"
 	m.tocar(animacao)
-	m.posicionar(global_position, rotation.y)
+	m.posicionar(global_position, rotation.y, _rolagem, _arfagem)
 	visual.global_position = m.assento_global() - Vector3(0.0, QUADRIL_SENTADO, 0.0)
 	if _reacao <= 0.0 and animacao_atual != "Sitting_Idle":
 		animacao_atual = "Sitting_Idle"
