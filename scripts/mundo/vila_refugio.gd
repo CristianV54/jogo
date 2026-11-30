@@ -170,7 +170,7 @@ static func _portao(sentido: Vector3, placa: String) -> void:
 	for lado in [-1.0, 1.0]:
 		_torre(raiz + lateral * 9.3 * lado)
 		var dobradica: Vector3 = raiz + lateral * 7.7 * lado - sentido * 0.1
-		_kit("Door_2_Flat", dobradica, atan2(sentido.z, -sentido.x), Vector3(3.2, 1.5, 1.2))   # folha aberta, deitada ao longo do caminho
+		_folha_do_portao(dobradica, atan2(sentido.z, -sentido.x))   # folha aberta, deitada ao longo do caminho
 	var giro_viga := PI / 2.0 if absf(sentido.x) > 0.5 else 0.0   # a viga do kit corre ao longo do X dela
 	var base := Basis(Vector3.UP, giro_viga)
 	for k in 9:   # travessa: 9 vigas de 2 m emendadas entre as torres
@@ -187,6 +187,29 @@ static func _portao(sentido: Vector3, placa: String) -> void:
 	rotulo.position = raiz + Vector3(0.0, 4.2, 0.0) - sentido * 0.3
 	rotulo.rotation.y = -PI / 2.0 * sentido.x
 	_area.add_child(rotulo)
+
+
+## Folha de portão de 3,6 x 3,2 m: tábuas do kit (dois painéis de assoalho em pé, costas com costas) e duas travessas.
+## A dobradiça fica em `dobradica`; a folha corre ao longo do X local, girada `giro`.
+static func _folha_do_portao(dobradica: Vector3, giro: float) -> void:
+	var folha := Node3D.new()
+	folha.name = "FolhaDoPortao"
+	folha.position = dobradica
+	folha.rotation.y = giro
+	_area.add_child(folha)
+	for lado in [1.0, -1.0]:
+		var tabuas := ConstrutorCasa.peca("Floor_WoodDark")
+		tabuas.position = Vector3(1.8, 1.6, 0.03 * lado)
+		tabuas.rotation.x = PI / 2.0 * lado
+		tabuas.scale = Vector3(1.8, 1.0, 1.6)
+		folha.add_child(tabuas)
+	for altura in [0.7, 2.6]:
+		for lado in [1.0, -1.0]:
+			var travessa := ConstrutorCasa.peca("HoleCover_Straight")
+			travessa.position = Vector3(1.8, altura, (1.0 * 0.7 + 0.12) * lado)
+			travessa.rotation.y = 0.0 if lado > 0.0 else PI
+			travessa.scale = Vector3(1.8, 0.7, 0.7)
+			folha.add_child(travessa)
 
 
 ## Torre de vigia de madeira: 4 postes, vigas e assoalho a 4,65 m, parapeito, telhado cônico de telhas e escada de mão.

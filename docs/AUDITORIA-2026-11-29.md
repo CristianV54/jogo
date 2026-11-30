@@ -468,6 +468,8 @@ O Cristian pediu: mapa bonito como mapa de jogo (sem painel do lado), dragão me
 | Torres, portões e poço de caixa | Montados com peças do kit da vila: postes, assoalho, vigas, parapeito, telhado cônico de telhas, escada de mão, folhas de porta, travessa de vigas, anel de tijolos, telhadinho e balde. O poço novo vale também para os povoados. | [olhei] fotos do portão leste, da torre e do poço; [rodei] `auditoria_logica`, `teste_rotinas` |
 | Som de ambiente, porta e interface | Portas rangem ao abrir e fechar, botões clicam, e há três camadas de fundo CC0: pássaros de dia, grilos à noite e vento no alto. A chuva cala os bichos. | [rodei] `teste_som` (16 verificações) |
 
+**Fotos desta rodada:** `docs/validacao/rodada2_30-11/` (mapa em 3 aproximações, portão, torre, poço, dragão montado, em curva e na bancada de voo).
+
 **Teste ajustado:** em `teste_montaria_dano`, a verificação "Ovelha tocou Death" olhava a animação no instante exato. Com a máquina carregada, a animação às vezes já tinha terminado. Agora confere a última animação tocada (`assigned_animation`). Rodando sozinho, passou com a animação ainda em andamento.
 
 **Achado corrigido:** com a Estrada Imperial na diagonal, a mesa do Posto da Estrada Imperial caiu dentro da pegada da estalagem. A pegada é medida em caixa alinhada aos eixos e cresce com a casa girada. A mesa foi afastada 2,5 m.

@@ -69,9 +69,9 @@
 		"nome": "Mara",
 		"papel": "Cuidadora do curral",
 		"posicao": [
-			-0.53,
+			-0.55,
 			0.0,
-			30.09
+			30.1
 		],
 		"tipo": "npc"
 	},
@@ -99,9 +99,9 @@
 		"nome": "Nilo",
 		"papel": "Menino curioso",
 		"posicao": [
-			-1.52,
+			-1.51,
 			0.0,
-			-5.62
+			-5.56
 		],
 		"tipo": "npc"
 	},
@@ -129,9 +129,9 @@
 		"nome": "Mira",
 		"papel": "Caçadora",
 		"posicao": [
-			-15.45,
+			-15.47,
 			0.0,
-			15.57
+			15.58
 		],
 		"tipo": "npc"
 	},
@@ -337,7 +337,7 @@
 		"nome": "Tarn",
 		"papel": "Trabalhador da forja",
 		"posicao": [
-			546.0,
+			642.0,
 			0.0,
 			-1340.0
 		],
@@ -351,7 +351,7 @@
 		"nome": "Trabalhador Cansado",
 		"papel": "Trabalhador",
 		"posicao": [
-			554.0,
+			650.0,
 			0.0,
 			-1356.0
 		],
@@ -364,7 +364,7 @@
 		"nome": "Operário da Fornalha",
 		"papel": "Trabalhador",
 		"posicao": [
-			614.0,
+			710.0,
 			0.0,
 			-1366.0
 		],
@@ -379,7 +379,7 @@
 		"nome": "Miro",
 		"papel": "Vendedor de poções",
 		"posicao": [
-			614.0,
+			530.0,
 			0.0,
 			-1849.6
 		],
@@ -394,7 +394,7 @@
 		"nome": "Lena",
 		"papel": "Comerciante de alimentos",
 		"posicao": [
-			632.0,
+			548.0,
 			0.0,
 			-1849.6
 		],
@@ -409,7 +409,7 @@
 		"nome": "Darrik",
 		"papel": "Vendedor de armas usadas",
 		"posicao": [
-			650.0,
+			566.0,
 			0.0,
 			-1849.6
 		],
@@ -424,7 +424,7 @@
 		"nome": "Suri",
 		"papel": "Contrabandista de chaves e mapas",
 		"posicao": [
-			614.0,
+			530.0,
 			0.0,
 			-1872.4
 		],
@@ -437,7 +437,7 @@
 		"nome": "Freguês Apressado",
 		"papel": "Comprador",
 		"posicao": [
-			624.54,
+			540.54,
 			0.0,
 			-1861.0
 		],
@@ -450,7 +450,7 @@
 		"nome": "Hobb",
 		"papel": "Ferreiro",
 		"posicao": [
-			560.0,
+			476.0,
 			0.0,
 			-1790.0
 		],
@@ -464,7 +464,7 @@
 		"nome": "Rurik",
 		"papel": "Carpinteiro",
 		"posicao": [
-			560.0,
+			476.0,
 			0.0,
 			-1814.0
 		],
@@ -477,7 +477,7 @@
 		"nome": "Yara",
 		"papel": "Curtidora",
 		"posicao": [
-			608.0,
+			524.0,
 			0.0,
 			-1792.0
 		],
@@ -491,7 +491,7 @@
 		"nome": "Pim",
 		"papel": "Tecelão",
 		"posicao": [
-			608.0,
+			524.0,
 			0.0,
 			-1814.0
 		],
@@ -505,7 +505,7 @@
 		"nome": "Jessa",
 		"papel": "Varredora",
 		"posicao": [
-			590.0,
+			506.0,
 			0.0,
 			-1868.0
 		],
@@ -518,7 +518,7 @@
 		"nome": "Bram",
 		"papel": "Carregador",
 		"posicao": [
-			635.94,
+			551.94,
 			0.0,
 			-1919.34
 		],
@@ -531,7 +531,7 @@
 		"nome": "Ollo",
 		"papel": "Tratador de animais",
 		"posicao": [
-			623.0,
+			539.0,
 			0.0,
 			-1904.0
 		],
@@ -544,7 +544,7 @@
 		"nome": "Corretor Ágil",
 		"papel": "Discutindo preços",
 		"posicao": [
-			580.0,
+			496.0,
 			0.0,
 			-1850.0
 		],
@@ -557,7 +557,7 @@
 		"nome": "Comprador Zangado",
 		"papel": "Discutindo preços",
 		"posicao": [
-			588.0,
+			504.0,
 			0.0,
 			-1850.0
 		],
@@ -570,9 +570,9 @@
 		"nome": "Tico",
 		"papel": "Menino curioso",
 		"posicao": [
-			579.53,
+			495.6,
 			0.0,
-			-1778.57
+			-1778.56
 		],
 		"tipo": "npc"
 	},
@@ -583,7 +583,7 @@
 		"nome": "Prisioneiro de Valdoria",
 		"papel": "Preso",
 		"posicao": [
-			618.0,
+			534.0,
 			3.0,
 			-2286.0
 		],
@@ -597,7 +597,7 @@
 		"nome": "Garth",
 		"papel": "Mestre de Armas",
 		"posicao": [
-			628.0,
+			544.0,
 			3.0,
 			-2228.0
 		],
@@ -610,7 +610,7 @@
 		"nome": "Tom",
 		"papel": "Estribeiro",
 		"posicao": [
-			544.0,
+			460.0,
 			3.0,
 			-2230.0
 		],
@@ -624,7 +624,7 @@
 		"nome": "Arauto",
 		"papel": "Arauto do Império",
 		"posicao": [
-			584.0,
+			500.0,
 			3.0,
 			-2270.0
 		],
@@ -637,7 +637,7 @@
 		"nome": "Lis",
 		"papel": "Criada do castelo",
 		"posicao": [
-			564.0,
+			480.0,
 			3.0,
 			-2260.4
 		],
@@ -820,9 +820,9 @@
 		"nome": "Estalajadeiro Brum",
 		"papel": "Estalajadeiro",
 		"posicao": [
-			638.08,
-			1.11,
-			-1595.68
+			674.07,
+			1.49,
+			-1643.87
 		],
 		"tipo": "npc"
 	},
@@ -833,9 +833,9 @@
 		"nome": "Carroceiro Edu",
 		"papel": "Carroceiro",
 		"posicao": [
-			641.03,
-			1.1,
-			-1610.25
+			667.11,
+			1.49,
+			-1657.01
 		],
 		"tipo": "npc"
 	},
@@ -847,9 +847,9 @@
 		"nome": "Hugo",
 		"papel": "Lavrador",
 		"posicao": [
-			519.86,
-			1.49,
-			-1586.68
+			575.51,
+			1.43,
+			-1566.85
 		],
 		"tipo": "npc"
 	},
@@ -860,9 +860,9 @@
 		"nome": "Marta",
 		"papel": "Lavrador",
 		"posicao": [
-			514.8,
-			1.49,
-			-1595.3
+			565.92,
+			1.43,
+			-1569.69
 		],
 		"tipo": "npc"
 	},
@@ -873,9 +873,9 @@
 		"nome": "Caio",
 		"papel": "Pastor",
 		"posicao": [
-			545.05,
-			1.49,
-			-1585.22
+			594.89,
+			1.43,
+			-1583.01
 		],
 		"tipo": "npc"
 	},
@@ -1528,7 +1528,7 @@
 		"papel": "Lavrador",
 		"posicao": [
 			763.0,
-			0.44,
+			2.7,
 			-1940.0
 		],
 		"tipo": "npc"
@@ -1541,7 +1541,7 @@
 		"papel": "Lavrador",
 		"posicao": [
 			759.0,
-			0.44,
+			2.7,
 			-1876.0
 		],
 		"tipo": "npc"
@@ -1554,7 +1554,7 @@
 		"papel": "Taverneiro",
 		"posicao": [
 			794.0,
-			0.44,
+			2.7,
 			-1900.0
 		],
 		"tipo": "npc"
@@ -1567,7 +1567,7 @@
 		"papel": "Ferreiro",
 		"posicao": [
 			784.0,
-			0.44,
+			2.7,
 			-1914.0
 		],
 		"tipo": "npc"
@@ -1580,7 +1580,7 @@
 		"papel": "Moleca",
 		"posicao": [
 			785.0,
-			0.44,
+			2.7,
 			-1892.0
 		],
 		"tipo": "npc"
@@ -1593,7 +1593,7 @@
 		"papel": "Mercador de feira",
 		"posicao": [
 			791.0,
-			0.44,
+			2.7,
 			-1890.0
 		],
 		"tipo": "npc"
@@ -1607,7 +1607,7 @@
 		"papel": "Lavrador",
 		"posicao": [
 			428.0,
-			2.93,
+			2.42,
 			-1614.0
 		],
 		"tipo": "npc"
@@ -1620,7 +1620,7 @@
 		"papel": "Lavrador",
 		"posicao": [
 			428.0,
-			2.93,
+			2.42,
 			-1624.0
 		],
 		"tipo": "npc"
@@ -1633,7 +1633,7 @@
 		"papel": "Pastor",
 		"posicao": [
 			407.0,
-			2.93,
+			2.42,
 			-1600.0
 		],
 		"tipo": "npc"
@@ -1652,9 +1652,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			3.28,
+			3.9,
 			0.0,
-			32.3
+			31.12
 		],
 		"tipo": "animal"
 	},
@@ -1662,9 +1662,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
+			-0.72,
 			0.0,
-			0.0,
-			28.5
+			28.78
 		],
 		"tipo": "animal"
 	},
@@ -1672,9 +1672,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
-			-4.39,
+			-3.73,
 			0.0,
-			34.12
+			32.74
 		],
 		"tipo": "animal"
 	},
@@ -1682,9 +1682,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
-			5.99,
+			5.01,
 			0.0,
-			29.5
+			28.75
 		],
 		"tipo": "animal"
 	},
@@ -1692,9 +1692,9 @@
 		"especie": "porco",
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
-			-16.0,
+			-15.99,
 			0.0,
-			-28.0
+			-27.99
 		],
 		"tipo": "animal"
 	},
@@ -1702,9 +1702,9 @@
 		"especie": "porco",
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
-			-14.22,
+			-15.16,
 			0.0,
-			-29.04
+			-29.45
 		],
 		"tipo": "animal"
 	},
@@ -1712,9 +1712,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			-30.81,
+			-31.55,
 			0.0,
-			11.86
+			12.55
 		],
 		"tipo": "animal"
 	},
@@ -1722,9 +1722,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			-29.8,
+			-29.19,
 			0.0,
-			15.75
+			14.63
 		],
 		"tipo": "animal"
 	},
@@ -1732,9 +1732,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			10.5,
+			10.31,
 			0.0,
-			20.5
+			21.07
 		],
 		"tipo": "animal"
 	},
@@ -1742,9 +1742,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			11.1,
+			11.37,
 			0.0,
-			22.0
+			21.61
 		],
 		"tipo": "animal"
 	},
@@ -1752,9 +1752,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			11.6,
+			11.69,
 			0.0,
-			19.42
+			20.0
 		],
 		"tipo": "animal"
 	},
@@ -1762,9 +1762,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			12.25,
+			13.16,
 			0.0,
-			21.97
+			21.49
 		],
 		"tipo": "animal"
 	},
@@ -1792,9 +1792,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			36.72,
+			37.3,
 			0.0,
-			-3.37
+			-4.77
 		],
 		"tipo": "animal"
 	},
@@ -1802,9 +1802,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			32.61,
+			33.96,
 			0.0,
-			-7.85
+			-7.03
 		],
 		"tipo": "animal"
 	},
@@ -1922,7 +1922,7 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			612.0,
+			528.0,
 			0.0,
 			-1908.0
 		],
@@ -1932,7 +1932,7 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			616.5,
+			532.5,
 			0.0,
 			-1906.5
 		],
@@ -1942,7 +1942,7 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			547.0,
+			463.0,
 			3.0,
 			-2238.0
 		],
@@ -1952,7 +1952,7 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			550.0,
+			466.0,
 			3.0,
 			-2238.0
 		],
@@ -1962,7 +1962,7 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			553.0,
+			469.0,
 			3.0,
 			-2238.0
 		],
@@ -2082,9 +2082,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			658.82,
-			1.09,
-			-1572.75
+			705.56,
+			1.49,
+			-1638.06
 		],
 		"tipo": "animal"
 	},
@@ -2092,9 +2092,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			657.04,
-			1.09,
-			-1570.1
+			703.78,
+			1.49,
+			-1635.41
 		],
 		"tipo": "animal"
 	},
@@ -2102,9 +2102,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			543.34,
-			1.49,
-			-1571.45
+			601.18,
+			1.43,
+			-1572.31
 		],
 		"tipo": "animal"
 	},
@@ -2112,9 +2112,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			545.52,
-			1.49,
-			-1574.97
+			603.37,
+			1.43,
+			-1575.83
 		],
 		"tipo": "animal"
 	},
@@ -2122,9 +2122,9 @@
 		"especie": "ovelha",
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
-			542.61,
-			1.49,
-			-1575.58
+			600.46,
+			1.43,
+			-1576.44
 		],
 		"tipo": "animal"
 	},
@@ -2132,9 +2132,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			561.05,
-			1.49,
-			-1607.36
+			591.44,
+			1.43,
+			-1610.11
 		],
 		"tipo": "animal"
 	},
@@ -2142,9 +2142,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			559.54,
-			1.49,
-			-1609.95
+			588.57,
+			1.43,
+			-1610.96
 		],
 		"tipo": "animal"
 	},
@@ -2152,9 +2152,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			558.02,
-			1.49,
-			-1612.53
+			585.69,
+			1.43,
+			-1611.81
 		],
 		"tipo": "animal"
 	},
@@ -2162,9 +2162,9 @@
 		"especie": "galinha",
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
-			556.5,
-			1.49,
-			-1615.12
+			582.81,
+			1.43,
+			-1612.66
 		],
 		"tipo": "animal"
 	},
@@ -2573,7 +2573,7 @@
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
 			758.74,
-			0.44,
+			2.7,
 			-1899.24
 		],
 		"tipo": "animal"
@@ -2583,7 +2583,7 @@
 		"modelo": "res://assets/models/criaturas/porco/porco.glb",
 		"posicao": [
 			762.98,
-			0.44,
+			2.7,
 			-1899.42
 		],
 		"tipo": "animal"
@@ -2593,7 +2593,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			761.34,
-			0.44,
+			2.7,
 			-1901.1
 		],
 		"tipo": "animal"
@@ -2603,7 +2603,7 @@
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
 			416.36,
-			2.93,
+			2.42,
 			-1592.32
 		],
 		"tipo": "animal"
@@ -2613,7 +2613,7 @@
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
 			416.86,
-			2.93,
+			2.42,
 			-1587.88
 		],
 		"tipo": "animal"
@@ -2623,7 +2623,7 @@
 		"modelo": "res://assets/models/criaturas/ovelha/ovelha.glb",
 		"posicao": [
 			410.81,
-			2.93,
+			2.42,
 			-1591.09
 		],
 		"tipo": "animal"
@@ -2633,7 +2633,7 @@
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
 			382.0,
-			2.93,
+			2.42,
 			-1611.0
 		],
 		"tipo": "animal"
@@ -2643,7 +2643,7 @@
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
 			382.0,
-			2.93,
+			2.42,
 			-1614.0
 		],
 		"tipo": "animal"
@@ -2653,7 +2653,7 @@
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
 			382.0,
-			2.93,
+			2.42,
 			-1617.0
 		],
 		"tipo": "animal"
@@ -2663,7 +2663,7 @@
 		"modelo": "res://assets/models/criaturas/galinha/galinha.glb",
 		"posicao": [
 			382.0,
-			2.93,
+			2.42,
 			-1620.0
 		],
 		"tipo": "animal"
@@ -2892,7 +2892,7 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			554.82,
+			470.82,
 			0.0,
 			-1928.16
 		],
@@ -2902,7 +2902,7 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			583.86,
+			499.86,
 			0.0,
 			-1828.46
 		],
@@ -2912,7 +2912,7 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			606.52,
+			522.52,
 			0.0,
 			-1895.65
 		],
@@ -2922,7 +2922,7 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			616.21,
+			532.21,
 			0.0,
 			-1840.95
 		],
@@ -3252,49 +3252,29 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			582.54,
-			1.49,
-			-1569.41
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "cavalo",
-		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
-		"posicao": [
-			603.79,
-			1.48,
-			-1574.43
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "cavalo",
-		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
-		"posicao": [
-			546.61,
-			1.49,
-			-1674.21
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "vaca",
-		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
-		"posicao": [
-			573.44,
-			1.49,
-			-1660.78
-		],
-		"tipo": "animal"
-	},
-	{
-		"especie": "vaca",
-		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
-		"posicao": [
-			614.17,
+			655.29,
 			1.41,
-			-1580.59
+			-1580.86
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			665.97,
+			1.49,
+			-1601.62
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "cavalo",
+		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
+		"posicao": [
+			522.15,
+			1.36,
+			-1641.36
 		],
 		"tipo": "animal"
 	},
@@ -3302,9 +3282,29 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			574.33,
-			1.48,
-			-1555.27
+			548.2,
+			1.43,
+			-1660.18
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			667.41,
+			1.49,
+			-1615.68
+		],
+		"tipo": "animal"
+	},
+	{
+		"especie": "vaca",
+		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
+		"posicao": [
+			659.32,
+			0.21,
+			-1560.24
 		],
 		"tipo": "animal"
 	},
@@ -3312,9 +3312,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			624.01,
-			1.09,
-			-1545.08
+			705.61,
+			0.87,
+			-1581.48
 		],
 		"tipo": "animal"
 	},
@@ -3322,9 +3322,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			585.4,
-			1.3,
-			-1672.77
+			533.81,
+			0.31,
+			-1678.47
 		],
 		"tipo": "animal"
 	},
@@ -3672,9 +3672,9 @@
 		"especie": "coelho",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			-75.64,
+			-75.67,
 			-0.07,
-			159.12
+			159.17
 		],
 		"tipo": "animal"
 	},
@@ -3773,7 +3773,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			259.4,
-			12.57,
+			4.59,
 			-2150.09
 		],
 		"tipo": "animal"
@@ -3893,7 +3893,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			183.57,
-			6.16,
+			4.97,
 			-2194.79
 		],
 		"tipo": "animal"
@@ -3913,7 +3913,7 @@
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
 			205.92,
-			4.05,
+			3.51,
 			-1628.41
 		],
 		"tipo": "animal"
@@ -4033,7 +4033,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			254.89,
-			8.29,
+			9.13,
 			-1433.61
 		],
 		"tipo": "animal"
@@ -4063,7 +4063,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			260.63,
-			8.75,
+			3.01,
 			-2321.11
 		],
 		"tipo": "animal"
@@ -4173,7 +4173,7 @@
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
 			249.88,
-			6.23,
+			6.85,
 			-1500.11
 		],
 		"tipo": "animal"
@@ -4362,9 +4362,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			766.56,
-			0.0,
-			-2393.77
+			847.59,
+			2.7,
+			-1905.59
 		],
 		"tipo": "animal"
 	},
@@ -4372,9 +4372,9 @@
 		"especie": "cavalo",
 		"modelo": "res://assets/models/criaturas/cavalo/cavalo.glb",
 		"posicao": [
-			359.15,
-			1.34,
-			-2560.85
+			854.55,
+			2.7,
+			-1901.99
 		],
 		"tipo": "animal"
 	},
@@ -4382,9 +4382,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			601.16,
-			1.17,
-			-2572.9
+			551.54,
+			0.0,
+			-2461.06
 		],
 		"tipo": "animal"
 	},
@@ -4392,9 +4392,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			391.34,
-			0.06,
-			-2218.79
+			481.86,
+			0.18,
+			-2097.63
 		],
 		"tipo": "animal"
 	},
@@ -4402,9 +4402,9 @@
 		"especie": "vaca",
 		"modelo": "res://assets/models/criaturas/vaca/vaca.glb",
 		"posicao": [
-			803.09,
-			0.58,
-			-1808.84
+			479.59,
+			0.9,
+			-2554.64
 		],
 		"tipo": "animal"
 	},
@@ -4412,9 +4412,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			587.54,
-			0.81,
-			-2535.94
+			449.06,
+			0.0,
+			-2051.43
 		],
 		"tipo": "animal"
 	},
@@ -4422,9 +4422,9 @@
 		"especie": "cao",
 		"modelo": "res://assets/models/criaturas/cao/cao.glb",
 		"posicao": [
-			352.34,
-			7.0,
-			-2126.29
+			702.24,
+			0.2,
+			-2290.2
 		],
 		"tipo": "animal"
 	},
@@ -4885,7 +4885,7 @@
 		"especie": "guarda_cratera",
 		"nome": "Guarda da Cratera",
 		"posicao": [
-			576.0,
+			672.0,
 			0.2,
 			-1292.0
 		],
@@ -4900,7 +4900,7 @@
 		"especie": "guarda_cratera",
 		"nome": "Guarda da Cratera",
 		"posicao": [
-			596.0,
+			692.0,
 			0.2,
 			-1308.0
 		],
@@ -4915,7 +4915,7 @@
 		"especie": "cao_guerra",
 		"nome": "Cão de Guerra",
 		"posicao": [
-			584.0,
+			680.0,
 			0.3,
 			-1298.0
 		],
@@ -4930,7 +4930,7 @@
 		"especie": "arqueiro",
 		"nome": "Arqueiro Imperial",
 		"posicao": [
-			524.0,
+			620.0,
 			6.6,
 			-1316.0
 		],
@@ -4945,7 +4945,7 @@
 		"especie": "guarda_cratera",
 		"nome": "Guarda da Cratera",
 		"posicao": [
-			578.0,
+			674.0,
 			0.2,
 			-1352.0
 		],
@@ -4960,7 +4960,7 @@
 		"especie": "guarda_cratera",
 		"nome": "Guarda da Cratera",
 		"posicao": [
-			592.0,
+			688.0,
 			0.2,
 			-1368.0
 		],
@@ -4975,7 +4975,7 @@
 		"especie": "guarda_valdoria",
 		"nome": "Guarda de Valdoria",
 		"posicao": [
-			576.0,
+			492.0,
 			0.0,
 			-1776.0
 		],
@@ -4990,7 +4990,7 @@
 		"especie": "guarda_valdoria",
 		"nome": "Guarda de Valdoria",
 		"posicao": [
-			592.0,
+			508.0,
 			0.0,
 			-1776.0
 		],
@@ -5005,7 +5005,7 @@
 		"especie": "guarda_valdoria",
 		"nome": "Guarda de Valdoria",
 		"posicao": [
-			534.0,
+			450.0,
 			0.0,
 			-1924.0
 		],
@@ -5020,7 +5020,7 @@
 		"especie": "guarda_valdoria",
 		"nome": "Guarda de Valdoria",
 		"posicao": [
-			534.0,
+			450.0,
 			0.0,
 			-1936.0
 		],
@@ -5035,7 +5035,7 @@
 		"especie": "guarda_elite",
 		"nome": "Guarda de Elite",
 		"posicao": [
-			574.0,
+			490.0,
 			0.0,
 			-1910.0
 		],
@@ -5050,7 +5050,7 @@
 		"especie": "guarda_elite",
 		"nome": "Guarda de Elite",
 		"posicao": [
-			594.0,
+			510.0,
 			0.0,
 			-1910.0
 		],
@@ -5065,7 +5065,7 @@
 		"especie": "guarda_elite",
 		"nome": "Guarda de Elite",
 		"posicao": [
-			576.0,
+			492.0,
 			0.0,
 			-1946.0
 		],
@@ -5080,7 +5080,7 @@
 		"especie": "guarda_elite",
 		"nome": "Guarda de Elite",
 		"posicao": [
-			592.0,
+			508.0,
 			0.0,
 			-1946.0
 		],
@@ -5095,7 +5095,7 @@
 		"especie": "guarda_real",
 		"nome": "Guarda Real",
 		"posicao": [
-			572.0,
+			488.0,
 			3.0,
 			-2210.0
 		],
@@ -5110,7 +5110,7 @@
 		"especie": "guarda_real",
 		"nome": "Guarda Real",
 		"posicao": [
-			596.0,
+			512.0,
 			3.0,
 			-2210.0
 		],
@@ -5125,7 +5125,7 @@
 		"especie": "guarda_real",
 		"nome": "Guarda Real",
 		"posicao": [
-			570.0,
+			486.0,
 			3.0,
 			-2234.0
 		],
@@ -5140,7 +5140,7 @@
 		"especie": "guarda_real",
 		"nome": "Guarda Real",
 		"posicao": [
-			598.0,
+			514.0,
 			3.0,
 			-2234.0
 		],
@@ -5155,7 +5155,7 @@
 		"especie": "arqueiro",
 		"nome": "Arqueiro Real",
 		"posicao": [
-			564.0,
+			480.0,
 			10.3,
 			-2250.0
 		],
@@ -5170,7 +5170,7 @@
 		"especie": "arqueiro",
 		"nome": "Arqueiro Real",
 		"posicao": [
-			604.0,
+			520.0,
 			10.3,
 			-2250.0
 		],
@@ -5185,7 +5185,7 @@
 		"especie": "guarda_real",
 		"nome": "Carcereiro Real",
 		"posicao": [
-			624.0,
+			540.0,
 			3.0,
 			-2280.0
 		],
@@ -5200,7 +5200,7 @@
 		"especie": "vane_duelo",
 		"nome": "Vane",
 		"posicao": [
-			584.0,
+			500.0,
 			3.0,
 			-2308.0
 		],
@@ -5215,9 +5215,9 @@
 		"especie": "guarda_posto",
 		"nome": "Guarda do Posto",
 		"posicao": [
-			628.05,
-			1.22,
-			-1588.17
+			671.08,
+			1.49,
+			-1631.7
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5230,9 +5230,9 @@
 		"especie": "guarda_posto",
 		"nome": "Guarda do Posto",
 		"posicao": [
-			626.05,
-			1.33,
-			-1602.02
+			660.75,
+			1.49,
+			-1641.15
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5455,9 +5455,9 @@
 		"especie": "cao_guerra",
 		"nome": "Cão de Guerra",
 		"posicao": [
-			607.15,
-			0.31,
-			-1175.55
+			689.45,
+			0.45,
+			-1162.75
 		],
 		"tipo": "inimigo",
 		"velocidade": 5.6,
@@ -5470,9 +5470,9 @@
 		"especie": "cao_guerra",
 		"nome": "Cão de Guerra",
 		"posicao": [
-			568.69,
-			0.76,
-			-1143.33
+			638.59,
+			0.39,
+			-1164.94
 		],
 		"tipo": "inimigo",
 		"velocidade": 5.6,
@@ -5485,9 +5485,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			595.06,
-			1.07,
-			-1128.92
+			643.17,
+			0.91,
+			-1133.07
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5500,9 +5500,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			598.26,
-			0.6,
-			-1149.15
+			662.11,
+			0.69,
+			-1145.96
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5515,9 +5515,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			594.67,
-			1.62,
-			-1082.81
+			626.84,
+			1.75,
+			-1087.51
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5530,9 +5530,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			588.72,
-			1.32,
-			-1546.22
+			676.13,
+			0.48,
+			-1558.98
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5545,9 +5545,24 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			578.44,
-			1.79,
-			-1639.58
+			508.77,
+			0.61,
+			-1670.72
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			577.92,
+			1.73,
+			-1646.64
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -5831,7 +5846,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			177.46,
-			3.01,
+			2.59,
 			-2447.26
 		],
 		"tipo": "inimigo",
@@ -5846,7 +5861,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			273.66,
-			8.61,
+			10.18,
 			-1502.07
 		],
 		"tipo": "inimigo",
@@ -5906,7 +5921,7 @@
 		"nome": "Lobo-cinza",
 		"posicao": [
 			218.86,
-			7.79,
+			4.95,
 			-2101.94
 		],
 		"tipo": "inimigo",
@@ -5921,7 +5936,7 @@
 		"nome": "Javali Couraçado",
 		"posicao": [
 			266.41,
-			11.85,
+			4.16,
 			-1923.33
 		],
 		"tipo": "inimigo",
@@ -6250,148 +6265,73 @@
 		"especie": "cao_guerra",
 		"nome": "Cão de Guerra",
 		"posicao": [
-			797.25,
-			0.74,
-			-1468.92
-		],
-		"tipo": "inimigo",
-		"velocidade": 5.6,
-		"vida": 55
-	},
-	{
-		"alcance_ataque": 1.7,
-		"alcance_visao": 14.0,
-		"dano": 9,
-		"especie": "cao_guerra",
-		"nome": "Cão de Guerra",
-		"posicao": [
-			606.45,
-			0.36,
-			-1525.84
-		],
-		"tipo": "inimigo",
-		"velocidade": 5.6,
-		"vida": 55
-	},
-	{
-		"alcance_ataque": 1.7,
-		"alcance_visao": 14.0,
-		"dano": 9,
-		"especie": "cao_guerra",
-		"nome": "Cão de Guerra",
-		"posicao": [
-			561.75,
-			1.0,
-			-1130.66
-		],
-		"tipo": "inimigo",
-		"velocidade": 5.6,
-		"vida": 55
-	},
-	{
-		"alcance_ataque": 1.7,
-		"alcance_visao": 14.0,
-		"dano": 9,
-		"especie": "cao_guerra",
-		"nome": "Cão de Guerra",
-		"posicao": [
-			746.13,
-			0.3,
-			-1194.38
-		],
-		"tipo": "inimigo",
-		"velocidade": 5.6,
-		"vida": 55
-	},
-	{
-		"alcance_ataque": 1.7,
-		"alcance_visao": 14.0,
-		"dano": 9,
-		"especie": "cao_guerra",
-		"nome": "Cão de Guerra",
-		"posicao": [
-			427.94,
-			0.55,
-			-1049.82
-		],
-		"tipo": "inimigo",
-		"velocidade": 5.6,
-		"vida": 55
-	},
-	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
-		"posicao": [
 			756.56,
-			1.0,
+			0.87,
 			-1573.77
 		],
 		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
+		"velocidade": 5.6,
+		"vida": 55
 	},
 	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
 		"posicao": [
 			507.56,
-			1.15,
+			1.21,
 			-1111.64
 		],
 		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
+		"velocidade": 5.6,
+		"vida": 55
 	},
 	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
 		"posicao": [
 			459.37,
-			0.82,
+			0.81,
 			-1668.19
 		],
 		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
+		"velocidade": 5.6,
+		"vida": 55
 	},
 	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
 		"posicao": [
 			428.06,
-			0.3,
+			1.42,
 			-1537.17
 		],
 		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
+		"velocidade": 5.6,
+		"vida": 55
 	},
 	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
+		"alcance_ataque": 1.7,
+		"alcance_visao": 14.0,
+		"dano": 9,
+		"especie": "cao_guerra",
+		"nome": "Cão de Guerra",
 		"posicao": [
 			394.31,
-			0.34,
+			4.07,
 			-1410.68
 		],
 		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
+		"velocidade": 5.6,
+		"vida": 55
 	},
 	{
 		"alcance_ataque": 1.9,
@@ -6445,9 +6385,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			352.16,
-			4.95,
-			-2209.62
+			837.22,
+			0.9,
+			-1555.89
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -6460,9 +6400,129 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			551.54,
+			669.35,
+			0.55,
+			-1045.97
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			529.31,
+			1.16,
+			-1115.7
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			391.34,
+			4.04,
+			-1355.03
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			803.09,
+			0.9,
+			-1027.07
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			352.34,
+			25.29,
+			-1281.03
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			728.53,
+			1.22,
+			-1958.12
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			763.38,
+			3.24,
+			-1776.71
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			742.41,
+			0.94,
+			-2276.88
+		],
+		"tipo": "inimigo",
+		"velocidade": 3.6,
+		"vida": 90
+	},
+	{
+		"alcance_ataque": 1.9,
+		"alcance_visao": 16.0,
+		"dano": 10,
+		"especie": "guarda_patrulha",
+		"nome": "Guarda Imperial",
+		"posicao": [
+			402.01,
 			0.3,
-			-2461.06
+			-2473.56
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -6475,9 +6535,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			358.15,
-			8.01,
-			-2437.78
+			696.0,
+			0.42,
+			-1857.11
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,
@@ -6490,24 +6550,9 @@
 		"especie": "guarda_patrulha",
 		"nome": "Guarda Imperial",
 		"posicao": [
-			481.86,
-			0.48,
-			-2097.63
-		],
-		"tipo": "inimigo",
-		"velocidade": 3.6,
-		"vida": 90
-	},
-	{
-		"alcance_ataque": 1.9,
-		"alcance_visao": 16.0,
-		"dano": 10,
-		"especie": "guarda_patrulha",
-		"nome": "Guarda Imperial",
-		"posicao": [
-			479.59,
-			1.19,
-			-2554.64
+			551.41,
+			1.22,
+			-2535.99
 		],
 		"tipo": "inimigo",
 		"velocidade": 3.6,

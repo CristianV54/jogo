@@ -8,18 +8,18 @@ Tudo aqui sai do jogo do Godot como ele está. O código (GDScript) não vai: os
 
 ## Terreno (Landscape)
 - Arquivo: `relevo/relevo_2m.r16` (RAW 16 bits), 821 x 1506 pixels, 2 m por pixel, de norte a sul.
-- Altura: de -4.99 m a 37.85 m (faixa de 42.84 m).
+- Altura: de -4.99 m a 43.30 m (faixa de 48.29 m).
 - Na Unreal: Landscape Mode > Import from File > `relevo_2m.r16`, resolução 821 x 1506.
   - Escala X e Y: **200** (2 m por pixel = 200 cm).
-  - Escala Z: **8.368** (assim os 65535 níveis cobrem a faixa de 42.84 m).
+  - Escala Z: **9.432** (assim os 65535 níveis cobrem a faixa de 48.29 m).
   - Posição Z do Landscape: **-499 cm** (altura mínima, para o zero bater com o do jogo).
 - Se a versão da Unreal pedir tamanho padrão de Landscape, complete as bordas com a altura do mar (preto).
 
 ## Posições (`mundo/`)
 - `regioes.json`, `estradas.json` (pontos do eixo, tipo pedra/terra/trilha), `rios.json`, `povoados.json`, `barreiras.json`, `cristas.json`.
-- `objetos.json`: 7370 modelos .glb postos no mundo (caminho do arquivo em `assets/`), com posição, giro em graus e escala.
-- `vegetacao.json`: 156988 árvores, pedras e arbustos (tipo, x, y, z, giro, escala). Os tipos estão em `modelos_gerados/*.glb`.
-- `seres.json`: 540 NPCs (com falas), animais e inimigos.
+- `objetos.json`: 8413 modelos .glb postos no mundo (caminho do arquivo em `assets/`), com posição, giro em graus e escala.
+- `vegetacao.json`: 156906 árvores, pedras e arbustos (tipo, x, y, z, giro, escala). Os tipos estão em `modelos_gerados/*.glb`.
+- `seres.json`: 543 NPCs (com falas), animais e inimigos.
 
 ## Jogo (`jogo/`)
 - `missoes.json`: as 20 missões, objetivos, recompensas e diálogos.
