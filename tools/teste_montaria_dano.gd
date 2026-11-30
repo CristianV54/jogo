@@ -91,7 +91,7 @@ func _rodar() -> void:
 	await esperar(0.7)
 	await esperar(0.8)
 	marcar("Ovelha morreu (22 de dano, 20 de vida)", ovelha.morto, "vida %d" % ovelha.vida)
-	marcar("Ovelha tocou Death", ovelha._anim.current_animation == "Death", ovelha._anim.current_animation)
+	marcar("Ovelha tocou Death", ovelha._anim.assigned_animation == "Death", "atual '%s', última tocada '%s'" % [ovelha._anim.current_animation, ovelha._anim.assigned_animation])
 	await foto("ovelha_morta")
 	for pk in jogo.area.find_children("*", "Pickup", false, false):   # recolhe o que caiu fora do alcance
 		if not is_instance_valid(pk):

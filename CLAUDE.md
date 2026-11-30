@@ -101,28 +101,27 @@ ReinoDeCinzas/
 
 ## Estado atual (30/11/2026)
 
-O histórico até 24/11 está em `docs/HISTORICO.md`. A auditoria e o que foi feito em 29 e 30/11 estão em `docs/AUDITORIA-2026-11-29.md` (seções 8 a 10).
+O histórico até 24/11 está em `docs/HISTORICO.md`. A auditoria e o que foi feito em 29 e 30/11 estão em `docs/AUDITORIA-2026-11-29.md` (seções 8 a 11).
 
 - **Destino:** o jogo vai para a Unreal Engine. Daqui vai o jogo decidido, testado e exportável. O código (GDScript) não vai. Pacote: `tools/exportar_unreal.gd` grava `exportar_unreal/` (ver `exportar_unreal/LEIA-ME.md`).
 - **Branches:** `reconstrucao` é a base no GitHub. Não existem `main` nem `fundacao`, nem tags. Trabalho destas sessões: `claude/blissful-hamilton-x79asp`.
-- **Jogável do início ao fim:** 20 missões, 8 regiões, 21 povoados ligados por estradas, serras com montanha de verdade (até ~38 m), Fagulha em 3 fases, montaria, clima, NPCs com rotina e medo.
+- **Jogável do início ao fim:** 20 missões, 8 regiões (o Império em zigue-zague, não mais em fila), 21 povoados ligados por estradas, serras com montanha de verdade (até ~38 m), Fagulha em 3 fases, montaria, clima, NPCs com rotina e medo.
+- **Dragão:** escala 0,7 / 1,0 / 1,5 por fase. No voo tem inércia, inclina nas curvas e deita o corpo para a frente (a animação Fly do modelo é de pairar), com o rabo abaixado. Bancada: `tools/ver_fagulha_voo.gd`.
 - **Combate:**
   - Golpes de espada reais da UAL2: combo A-B-C (J), golpe pesado (L), bloqueio (H), rolamento (K), mira travada (Q), com fôlego.
   - Os chefes têm silhueta e golpe próprios: Gorath com picareta, Kaelor com escudo, Solon com ombreiras douradas e investida.
   - Inimigos enxergam, contornam, desistem e avisam (!) antes do golpe.
 - **Progresso:** salvar e carregar, morte que volta ao último ponto salvo, forja da Brenn.
-- **Som:** efeitos e música CC0 (`assets/audio/`, `scripts/audio/sons.gd`).
+- **Som:** efeitos, música e ambiente (pássaros, grilos, vento) CC0 (`assets/audio/`, `scripts/audio/sons.gd`). Portas rangem e botões clicam.
 - **Visual:**
   - Árvores, pedras e arbustos do Stylized Nature MegaKit (CC0), no lugar dos facetados.
-  - Carroças do kit no lugar das caixas.
+  - Carroças do kit no lugar das caixas; torres, portões e poço do Refúgio montados com peças do kit.
   - Animais com a cor certa (o defeito que os deixava brancos foi corrigido) e com sombra suave; lobo com proporção de lobo.
-- **Interface:** menu principal, pausa, opções, tela de morte e mapa com zoom. Sem arte final, porque será refeita na Unreal.
+- **Interface:** menu principal, pausa, opções e tela de morte (sem arte final, refeitos na Unreal). O mapa é ilustrado em tela cheia (aquarela em pergaminho, com zoom e névoa do que não foi explorado).
 - **Assets novos:** tudo CC0, baixado pelo itch.io da Quaternius e pelo OpenGameArt, com origem em `assets/ASSETS.md` e `assets/audio/LICENCAS.md`.
 - **Testes:** `tools/rodar_suite.sh` (40 testes, sem janela). Varredura: `tools/drone_auditoria.gd` (última: 0 achados). Bancadas de foto: `tools/ver_chefes.gd`.
 - **Pendências:**
-  - Flecha (`PLACEHOLDER_Flecha`): o pacote com flecha está no Google Drive, que recusou o download.
+  - Flecha (`PLACEHOLDER_Flecha`): o pacote com flecha está no Google Drive; o Cristian pediu para não usar por enquanto.
   - Licença dos dragões.
-  - Regiões do Império ainda em fila (cada área tem entrada ao sul e saída ao norte).
-  - Torres, portões e poço do Refúgio feitos de caixa.
+  - Torres de pedra das áreas do Império (`area_aberta.gd`) ainda de caixa.
   - Armadura de placas, elmo e coroa: não existem no pacote gratuito.
-  - Som de ambiente, porta e interface.

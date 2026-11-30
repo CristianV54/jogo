@@ -277,7 +277,7 @@ func _vila() -> void:
 	_lavrador("Tomás", "oren", c1, PackedStringArray(["Esta vila vive do campo e da estrada. Quem passa para o leste costuma voltar assustado."]))
 	_lavrador("Ana", "tessa", c2, PackedStringArray(["Colhemos antes da tempestade. O trovão assusta as ovelhas."]))
 	_npc("Bento", "Taverneiro", "dorn", _p(0.0, 11.0), PackedStringArray(["Pão, cerveja e boatos de graça. Dizem que o Vane montou acampamento a leste, e que ele mudou."]),
-		[{"fazer": "Interact", "seg": 7.0, "olhar": _p(0.0, 14.0)}, {"esperar": 5.0, "anim": "Idle_Talking", "olhar": _p(0.0, 18.0)}])
+		[{"fazer": "Interact", "seg": 7.0, "olhar": _p(-3.0, 16.5)}, {"esperar": 5.0, "anim": "Idle_Talking", "olhar": _p(0.0, 18.0)}])
 	_npc("Ferreiro Orlo", "Ferreiro", "orin", _p(-14.0, 21.0), PackedStringArray(["Ferradura, enxada, foice. Espada só para quem prova que não é do Império."]),
 		[{"fazer": "Sword_Attack", "seg": 9.0, "olhar": _p(-19.0, 21.0)}, {"esperar": 4.0, "anim": "Idle", "olhar": _p(0.0, 16.0)}])
 	_npc("Lia", "Moleca", "mira", _p(8.0, 20.0), PackedStringArray(["Meu pai disse que tem um dragão no Refúgio. É verdade?"]), [])
@@ -451,9 +451,9 @@ func _posto_imperial() -> void:
 		VilaRefugio._caixa(Vector3(q.x, _y(q) + 1.6, q.y), Vector3(1.4, 0.9, 1.6), VilaRefugio._mat(Color(0.45, 0.35, 0.2)))
 	_curral(_p(-26.0, 26.0), 12.0, 9.0, [["cavalo", "Cavalo de carga", "cavalo", 1.0, {"carne": [2, 3], "couro": [1, 1]}], ["cavalo", "Cavalo de carga", "cavalo", 1.0, {"carne": [2, 3], "couro": [1, 1]}]])
 	_fogueira(_p(2.0, 18.0), 0.8)
-	_movel("Table_Large", _p(-2.0, 14.0))
+	_movel("Table_Large", _p(-3.0, 16.5))
 	_npc("Estalajadeiro Brum", "Estalajadeiro", "orin", _p(0.0, 11.0), PackedStringArray(["Quarto, comida e conversa. Valdoria fecha a estrada ao primeiro sinal de rebelião."]),
-		[{"fazer": "Interact", "seg": 7.0, "olhar": _p(0.0, 14.0)}, {"esperar": 5.0, "anim": "Idle_Talking", "olhar": _p(0.0, 18.0)}])
+		[{"fazer": "Interact", "seg": 7.0, "olhar": _p(-3.0, 16.5)}, {"esperar": 5.0, "anim": "Idle_Talking", "olhar": _p(0.0, 18.0)}])
 	_npc("Carroceiro Edu", "Carroceiro", "soldado_rebelde", _p(14.0, 16.0), PackedStringArray(["Levo trigo à cidade. Os soldados revistam tudo, até o que não existe."]),
 		[{"esperar": 6.0, "anim": "Idle", "olhar": _p(14.0, 20.0)}, {"ir": _p(22.0, 16.0), "vel": 1.2}, {"fazer": "Interact", "seg": 5.0, "olhar": _p(22.0, 20.0)}, {"ir": _p(14.0, 16.0), "vel": 1.2}])
 	for p in [_p(-6.0, 0.0), _p(8.0, 0.0)]:   # guardas imperiais do posto: hostis

@@ -454,3 +454,25 @@ auditoria_buracos | PASSOU | 29s
 auditoria_logica | PASSOU | 28s
 SUITE TUDO PASSOU
 ```
+
+## 11. Mapa, dragão e o que faltava (30/11/2026, segunda rodada)
+
+O Cristian pediu: mapa bonito como mapa de jogo (sem painel do lado), dragão melhor (modelo, montaria, voo) e fazer tudo o que faltava, menos o modelo do Google Drive.
+
+| Pedido | O que foi feito | Prova |
+|---|---|---|
+| Mapa feio, com painel do lado | Mapa em tela cheia, pintado como aquarela sobre pergaminho: relevo sombreado, mata com arvorezinhas, rios e estradas desenhados, serras em tinta, casinhas com nome, rosa dos ventos, escala, cartuchos de título e missão, dica ao passar o mouse (região e por que está trancada). A parte não explorada fica pergaminho liso. Pintura em pedaços de 4 ms por quadro na thread principal (o jogo não trava ao abrir). | [olhei] fotos do mapa nas 3 aproximações; [rodei] `teste_salvar`, `teste_mundo` |
+| Império em fila | Cratera de Ignis foi para leste (x=680); Valdoria e Castelo para oeste (x=500). Estrada Queimada e Estrada Imperial fazem curva; o vão da serra e as barreiras seguem a estrada. | [rodei] `drone_auditoria etapa_zigue` (0 achados), `auditoria_cercos` (todas as regiões e os 21 povoados se alcançam a pé), suíte |
+| Dragão "em pé" no voo | A animação `Fly` do modelo é de pairar (tronco ~35° empinado, rabo enrolado para cima). Em voo para a frente o corpo deita até 0,5 rad girando na barriga, e um modificador de esqueleto abaixa o rabo junto. Parado no ar continua pairando. | [olhei] bancada `tools/ver_fagulha_voo.gd` (lado, frente, costas, cima) e fotos no jogo |
+| Montaria e voo | Escala por fase 0,7 / 1,0 / 1,5. Voo com inércia (acelera e freia suave), curva mais lenta no ar, inclinação nas curvas, bico sobe e desce com a subida, asas batem mais rápido em velocidade, câmera abre e o campo de visão cresce com a velocidade. No chão, a câmera fica mais baixa e mais perto (não entra na copa). Voando alto, a névoa abre. | [rodei] `teste_fagulha`, `teste_montaria_dano`, `teste_fagulha_ambientes`; [olhei] fotos montado e voando |
+| Torres, portões e poço de caixa | Montados com peças do kit da vila: postes, assoalho, vigas, parapeito, telhado cônico de telhas, escada de mão, folhas de porta, travessa de vigas, anel de tijolos, telhadinho e balde. O poço novo vale também para os povoados. | [olhei] fotos do portão leste, da torre e do poço; [rodei] `auditoria_logica`, `teste_rotinas` |
+| Som de ambiente, porta e interface | Portas rangem ao abrir e fechar, botões clicam, e há três camadas de fundo CC0: pássaros de dia, grilos à noite e vento no alto. A chuva cala os bichos. | [rodei] `teste_som` (16 verificações) |
+
+**Teste ajustado:** em `teste_montaria_dano`, a verificação "Ovelha tocou Death" olhava a animação no instante exato. Com a máquina carregada, a animação às vezes já tinha terminado. Agora confere a última animação tocada (`assigned_animation`). Rodando sozinho, passou com a animação ainda em andamento.
+
+**Achado corrigido:** com a Estrada Imperial na diagonal, a mesa do Posto da Estrada Imperial caiu dentro da pegada da estalagem. A pegada é medida em caixa alinhada aos eixos e cresce com a casa girada. A mesa foi afastada 2,5 m.
+
+**Ainda não feito:**
+- **Flecha:** o modelo está no Google Drive (o Cristian pediu para não usar por enquanto).
+- **Licença dos dragões.**
+- **Torres de pedra das áreas do Império** (`area_aberta.gd`): ainda são caixa.
